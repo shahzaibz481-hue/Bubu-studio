@@ -7261,7 +7261,8 @@
         "readers": 41546,
         "languages": 25,
         "new": true,
-        "since": ""
+        "since": "",
+        "refused": "2027-01-01"
       },
       {
         "title": "Pioneer Corporation",
@@ -7548,7 +7549,8 @@
         "about": "American multi-role fighter aircraft",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 99327,
-        "languages": 81
+        "languages": 81,
+        "refused": "2027-01-01"
       },
       {
         "title": "Microsoft",
@@ -7653,7 +7655,8 @@
         "about": "Currency",
         "kind": "Currencies of Asia",
         "readers": 63214,
-        "languages": 177
+        "languages": 177,
+        "refused": "2027-01-01"
       },
       {
         "title": "Oracle Corporation",
@@ -7718,7 +7721,8 @@
         "about": "Currency of the European Union",
         "kind": "Currencies of Asia",
         "readers": 57747,
-        "languages": 216
+        "languages": 216,
+        "refused": "2027-01-01"
       },
       {
         "title": "BMW",
@@ -7814,7 +7818,8 @@
         "about": "American aerospace, defense, security, and technology company",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 50399,
-        "languages": 67
+        "languages": 67,
+        "refused": "2027-01-01"
       },
       {
         "title": "Nike, Inc.",
@@ -7974,14 +7979,16 @@
         "about": "American fast food restaurant chain",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 40795,
-        "languages": 96
+        "languages": 96,
+        "refused": "2027-01-01"
       },
       {
         "title": "Indian Rebellion of 1857",
         "about": "Uprising against British Company rule",
         "kind": "Trading companies",
         "readers": 40494,
-        "languages": 79
+        "languages": 79,
+        "refused": "2027-01-01"
       },
       {
         "title": "Honda Civic",
@@ -9192,7 +9199,8 @@
         "about": "Austrian motorcycle and sports car manufacturer",
         "kind": "Conglomerate companies of India",
         "readers": 16574,
-        "languages": 45
+        "languages": 45,
+        "refused": "2027-01-01"
       },
       {
         "title": "Oyo Rooms",
@@ -9344,7 +9352,8 @@
         "about": "Indian stock exchange in Mumbai",
         "kind": "Conglomerate companies of India",
         "readers": 14677,
-        "languages": 36
+        "languages": 36,
+        "refused": "2027-01-01"
       },
       {
         "title": "ABB",
@@ -9501,14 +9510,16 @@
         "about": "Multinational IT services and consulting company",
         "kind": "Multinational companies headquartered in India",
         "readers": 13476,
-        "languages": 25
+        "languages": 25,
+        "refused": "2027-01-01"
       },
       {
         "title": "Ashok Leyland",
         "about": "Indian multinational automotive company",
         "kind": "Multinational companies headquartered in India",
         "readers": 13427,
-        "languages": 25
+        "languages": 25,
+        "refused": "2027-01-01"
       },
       {
         "title": "Henry Clay Frick",

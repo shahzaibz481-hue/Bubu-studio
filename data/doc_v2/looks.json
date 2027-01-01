@@ -6158,5 +6158,724 @@
       "48005800fc00fe00f800f221fa31f911641bf0cad84a990af0303122d833ec11",
       "90009000b801b801b831f211f319e509e981e481e240e2624c29de20d2187918"
     ]
+  },
+  {
+    "pid": "doc2-20270101-hidden-world-34d55d26",
+    "pack_id": "khewra-salt-mine-secret",
+    "title": "Khewra: The Sea Inside a Mountain",
+    "palette": "ember",
+    "ways": "pic_tiles+pic_hall",
+    "scenes": [
+      "drying_sea",
+      "lahore_fort",
+      "pink_salt",
+      "salt_horses",
+      "salt_mine"
+    ],
+    "pictures": [
+      "Khewra Salt Mines Pakistan (206)",
+      "SaltMosque",
+      "Khewra Salt Mine - Mined area from Mughal Times",
+      "KhewRa Mines Salt and Water",
+      "Tunnel @ Khewra Salt Mine (15297735829)",
+      "Tunnel @ Khewra Salt Mine (15481468781)",
+      "Pink Salt 150723-Z-MD562-004",
+      "Swike A Jewel in Salt Range (8064410107)",
+      "Khewra Salt Mine (15298055877)"
+    ],
+    "shots": [
+      [
+        {
+          "scene": "salt_mine",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pink_salt",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.786
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p03.jpg",
+            "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "drying_sea",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "center": [
+              31.5,
+              71.5
+            ],
+            "span": 16,
+            "highlight": [
+              "Pakistan"
+            ],
+            "markers": [
+              {
+                "label": "Khewra",
+                "lat": 32.65,
+                "lon": 73.01,
+                "main": true
+              },
+              {
+                "label": "Lahore",
+                "lat": 31.55,
+                "lon": 74.34
+              },
+              {
+                "label": "Islamabad",
+                "lat": 33.69,
+                "lon": 73.05
+              }
+            ]
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "salt_horses",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "salt_horses",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p09.jpg",
+            "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "lahore_fort",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pink_salt",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.467
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p04.jpg",
+            "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p09.jpg",
+              "look/p01.jpg"
+            ]
+          },
+          "at": 3.462
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "events": [
+              {
+                "when": "326 BC",
+                "label": "Alexander's horses"
+              },
+              {
+                "when": "1872",
+                "label": "Warth's tunnel"
+              },
+              {
+                "when": "2003",
+                "label": "385,000 tons a year"
+              }
+            ]
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "salt_mine",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "drying_sea",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "salt_horses",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.429
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p05.jpg",
+            "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "salt_mine",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.4,
+          "params": {
+            "title": "Khewra in metres",
+            "values": [
+              75,
+              25
+            ],
+            "labels": [
+              "Height of the hall",
+              "Depth of the pond"
+            ],
+            "unit": "m"
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "pink_salt",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p02.jpg",
+            "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "salt_mine",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pink_salt",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.462
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.769
+        },
+        {
+          "scene": "drying_sea",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p06.jpg",
+            "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "drying_sea",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.611
+        },
+        {
+          "scene": "drying_sea",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.0
+        },
+        {
+          "scene": "salt_horses",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 4.0
+        },
+        {
+          "scene": "pic_hall",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p07.jpg",
+            "credit": "Maj. Andy Thaggard, public domain, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust",
+            "more": [
+              "look/p01.jpg",
+              "look/p02.jpg",
+              "look/p03.jpg",
+              "look/p04.jpg"
+            ]
+          },
+          "at": 5.562
+        }
+      ],
+      [
+        {
+          "scene": "salt_mine",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "pic_tiles",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p28.jpg",
+            "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust"
+          },
+          "at": 1.0
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.0
+        },
+        {
+          "scene": "salt_horses",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.4
+        },
+        {
+          "scene": "drying_sea",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 5.0
+        }
+      ],
+      [
+        {
+          "scene": "pic_depth",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "file": "look/p01.jpg",
+            "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+            "tone": [
+              0.761,
+              0.318,
+              0.169
+            ],
+            "mood": "dust",
+            "hook": true
+          },
+          "at": 0.0
+        },
+        {
+          "scene": "salt_mine",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {
+            "mirror": true,
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 1.385
+        },
+        {
+          "scene": "salt_horses",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 2.538
+        },
+        {
+          "scene": "drying_sea",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "sky": "dusk",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 3.5
+        },
+        {
+          "scene": "salt_horses",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "sky": "gold",
+            "fine": {
+              "rain": 0,
+              "cinema": 1,
+              "matter": 1
+            }
+          },
+          "at": 5.0
+        }
+      ]
+    ]
   }
 ]

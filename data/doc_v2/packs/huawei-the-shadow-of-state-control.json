@@ -1,0 +1,709 @@
+{
+  "id": "huawei-the-shadow-of-state-control",
+  "subject": "Huawei",
+  "category_slug": "business-billionaires",
+  "title_en": "Huawei: The Shadow of State Control",
+  "summary_en": "The documentary explores the deep ties between Huawei and the Chinese government, highlighting allegations of espionage, forced labor, and mass surveillance technology. It examines how national security laws and corporate structures may compel the company to serve as a tool for state intelligence.",
+  "keywords": [
+    "Huawei",
+    "Huawei surveillance technology",
+    "Ren Zhengfei biography",
+    "Chinese intelligence laws",
+    "Huawei espionage allegations",
+    "Xinjiang facial recognition",
+    "cybersecurity and state control"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Huawei",
+      "url": "https://en.wikipedia.org/wiki/Huawei"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.co.uk: Huawei: The world's most controversial company - BBC News",
+      "url": "https://www.bbc.co.uk/news/resources/idt-sh/Huawei"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "The company developed a technology to identify Han and Uyghur pedestrians for the surveillance and detention of Uyghurs in re-education camps.",
+      "quote": "The technology was used for the surveillance and detention of Uyghurs in re-education camps.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The National Security Agency broke into the corporate network to watch the founder's accounts.",
+      "quote": "In 2014, the National Security Agency penetrated Huawei's corporate networks in China to search for links. They monitored accounts belonging to Huawei employees and its founder Ren Zhengfei.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Ren Zhengfei states that the management philosophy and strategy of Huawei are commercial applications of Maoism.",
+      "quote": "management philosophy and strategy are commercial applications of Maoism",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Ren Zhengfei stated that the company never participates in espionage and never installs backdoors.",
+      "quote": "\"we never participate in espionage and we do not allow any of our employees to do any act like that.\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He stated that the company would firmly reject requirements by Chinese law to participate in espionage.",
+      "quote": "\"Even if we were required by Chinese law, we would firmly reject that\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "New laws now compel Chinese businesses to work with Chinese intelligence and security agencies.",
+      "quote": "compel Chinese businesses to work with Chinese intelligence and security agencies",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Chinese businesses cannot refuse to cooperate with Chinese intelligence.",
+      "quote": "could not refuse to cooperate with Chinese intelligence",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Jerome Cohen says the Party is embedded in Huawei and controls it.",
+      "quote": "The Party is embedded in Huawei and controls it",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A former worker said everyone has to listen to the state and you can't talk about it.",
+      "quote": "Everyone has to listen to the state. Every person.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The new law requires companies to use equipment so their data is visible to the Cybersecurity Bureau.",
+      "quote": "data and communications are fully visible to China's Cybersecurity Bureau",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Martin Thorley says Huawei would have no recourse to oppose the Party's request in court.",
+      "quote": "Huawei would have no recourse to oppose the CCP's request in court",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The company and its suppliers have been accused of using forced labor.",
+      "quote": "suppliers have also been accused of using forced labor",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Huawei denied operating such technology.",
+      "quote": "Huawei denied operating such technology",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They gathered so much data that one document admitted, \"we don't know what to do with it\".",
+      "quote": "we don't know what to do with it",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The White House intelligence coordinator and the FBI joined the operation.",
+      "quote": "The White House intelligence coordinator and the FBI were also involved.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Network's Shadow",
+      "lines": [
+        {
+          "ur": "company نے ایک technology تیار کی تاکہ Han اور Uyghur پیدل چلنے والوں کو پہچان سکیں، تاکہ re-education camps میں Uyghurs کی surveillance اور انہیں قید کیا جا سکے۔",
+          "hi": "कंपनी ने एक टेक्नोलॉजी तैयार की ताकि हान और उइघुर पैदल चलने वालों को पहचान सकें, ताकि री-एजुकेशन कैम्प्स में उइघर्स की सरवेलन्स और उन्हें कैद किया जा सके।",
+          "en": "The company developed a technology to identify Han and Uyghur pedestrians for the surveillance and detention of Uyghurs in re-education camps."
+        },
+        {
+          "ur": "ایک software update نے China میں malicious code بھیج دیا اور پھر خود کو delete کر دیا۔",
+          "hi": "एक सॉफ्टवेयर अपडेट ने चीन में मैलिशियस कोड भेज दिया और फिर ख़ुद को डिलीट कर दिया।",
+          "en": "A software update sent malicious code to China and then deleted itself."
+        },
+        {
+          "ur": "National Security Agency نے corporate network میں گھس کر founder کے accounts پر نظر رکھنی شروع کر دی۔",
+          "hi": "नेशनल सिक्योरिटी एजेंसी ने कॉर्पोरेट नेटवर्क में घुसकर फाउंडर के अकाउंट्स पर नज़र रखनी शुरू कर दी।",
+          "en": "The National Security Agency broke into the corporate network to watch the founder's accounts."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Communist Code",
+      "lines": [
+        {
+          "ur": "Ren Zhengfei، People's Liberation Army میں ایک veteran officer کے طور پر کام کرتے تھے۔",
+          "hi": "रेन झेंगफेई, पीपल्स लिबरेशन फ़ौज में एक वेटरन ऑफ़िसर के तौर पर काम करते थे।",
+          "en": "Ren Zhengfei served as a veteran officer in the People's Liberation Army."
+        },
+        {
+          "ur": "Ren Zhengfei نے انیس سو ستاسی میں Huawei Technologies نام کی ایک company بنائی۔",
+          "hi": "रेन झेंगफेई ने उन्नीस सौ सत्तासी में हुवावे टेक्नोलॉजीज नाम की एक कंपनी बनाई।",
+          "en": "Ren Zhengfei founded a company called Huawei Technologies in 1987."
+        },
+        {
+          "ur": "Ren Zhengfei کہتے ہیں کہ Huawei کی management philosophy اور strategy، Maoism کی commercial applications ہیں۔",
+          "hi": "रेन झेंगफेई कहते हैं कि हुवावे की मैनेजमेंट फिलॉसफी और स्ट्रेटेजी, माओइज़्म की कमर्शियल एप्लिकेशन्स हैं।",
+          "en": "Ren Zhengfei states that the management philosophy and strategy of Huawei are commercial applications of Maoism."
+        },
+        {
+          "ur": "Ren Zhengfei کے لیے، لوگوں کی دل سے خدمت کرنے کا مطلب ہے customer-centric ہونا اور society کے لیے ذمہ دار ہونا۔",
+          "hi": "रेन झेंगफेई के लिए, लोगों की दिल से खि़दमत करने का मतलब है कस्टमर-सेंट्रिक होना और सोसाइटी के लिए ज़िम्मेदार होना।",
+          "en": "To Ren Zhengfei, serving the people wholeheartedly means being customer-centric and responsible to society."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Shadow of Law",
+      "lines": [
+        {
+          "ur": "Open Source Enterprise کی ایک report میں Huawei اور Chinese Government کے بیچ گہرے کنیکشن کے شک کا زکر کیا گیا ہے۔",
+          "hi": "ओपन सोर्स एंटरप्राइज़ की एक रिपोर्ट में हुवावे और चाइनीज़ गवर्नमेंट के बीच गहरे कनेक्शन के शक का ज़िक्र किया गया है।",
+          "en": "A report by Open Source Enterprise detailed suspicions of close links between Huawei and the Chinese Government."
+        },
+        {
+          "ur": "اس میں Sun Yafang کی طرف اشارہ کیا گیا، جو پہلے chairwoman تھیں اور Ministry of State Security میں کام کرتی تھیں۔",
+          "hi": "इसमें सन याफांग की तरफ़ इशारा किया गया, जो पहले चेयरवुमन थीं और मिनिस्ट्री ऑफ़ स्टेट सिक्योरिटी में काम करती थीं।",
+          "en": "It pointed to Sun Yafang, a former chairwoman who was employed by the Ministry of State Security."
+        },
+        {
+          "ur": "Ren Zhengfei نے کہا کہ company کبھی بھی espionage میں شامل نہیں ہوتی اور نہ ہی کبھی backdoors install کرتی ہے۔",
+          "hi": "रेन झेंगफेई ने कहा कि कंपनी कभी भी एस्पियोनेज में शामिल नहीं होती और न ही कभी बैकडोर्स इंस्टॉल करती है।",
+          "en": "Ren Zhengfei stated that the company never participates in espionage and never installs backdoors."
+        },
+        {
+          "ur": "دو ہزار سترہ کا national intelligence-gathering activities law کہتا ہے کہ تمام Chinese organizations کو intelligence operations میں cooperate کرنا ہوگا۔",
+          "hi": "दो हज़ार सत्रह का नेशनल इंटेलिजेंस-गेदरिंग एक्टिविटीज लॉ कहता है कि तमाम चाइनीज़ ऑर्गेनाइजेशन्स को इंटेलिजेंस ऑपरेशंस में कोऑपरेट करना होगा।",
+          "en": "The 2017 national intelligence-gathering activities law says all Chinese organizations must cooperate with intelligence operations."
+        },
+        {
+          "ur": "Tim Rühlig نے گور کیا کہ یہ legal opinion کوئی guarantee نہیں دیتا کہ Huawei Chinese intelligence کے ساتھ cooperate کرنے سے منع کر سکتا ہے۔",
+          "hi": "टिम रुहलिग ने गौर किया कि ये लीगल ओपिनियन कोई गारंटी नहीं देता कि हुवावे चाइनीज़ इंटेलिजेंस के साथ कोऑपरेट करने से मना कर सकता है।",
+          "en": "Tim Rühlig observed that the legal opinion does not provide reassurance that Huawei could decline to cooperate with Chinese intelligence."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The State's Grip",
+      "lines": [
+        {
+          "ur": "اب نئے laws کے مطابق Chinese businesses کے لیے Chinese intelligence اور security agencies کے ساتھ کام کرنا ضروری ہو گیا ہے۔",
+          "hi": "अब नए लॉज़ के मुताबिक़ चाइनीज़ बिज़नेसेस के लिए चाइनीज़ इंटेलिजेंस और सिक्योरिटी एजेंसिस के साथ काम करना ज़रूरी हो गया है।",
+          "en": "New laws now compel Chinese businesses to work with Chinese intelligence and security agencies."
+        },
+        {
+          "ur": "Chinese businesses Chinese intelligence کے ساتھ coop کرنا منع نہیں کر سکتے۔",
+          "hi": "चाइनीज़ बिज़नेसेस चाइनीज़ इंटेलिजेंस के साथ कोऑप करना मना नहीं कर सकते।",
+          "en": "Chinese businesses cannot refuse to cooperate with Chinese intelligence."
+        },
+        {
+          "ur": "اب سوچو: company کو control کون کر رہا ہے؟",
+          "hi": "अब सोचो: कंपनी को कंट्रोल कौन कर रहा है?",
+          "en": "Now think: who controls the company?"
+        },
+        {
+          "ur": "Jerome Cohen کہتے ہیں کہ Party، Huawei کے اندر گھسی ہوئی ہے اور اسے control کرتی ہے۔",
+          "hi": "जेरोम कोहेन कहते हैं कि पार्टी, हुवावे के अंदर घुसी हुई है और उसे कंट्रोल करती है।",
+          "en": "Jerome Cohen says the Party is embedded in Huawei and controls it."
+        },
+        {
+          "ur": "نئے law میں companies کے لیے ایسا equipment use کرنا ضروری ہے تاکہ ان کا data Cybersecurity Bureau کو دکھ سکے۔",
+          "hi": "नए लॉ में कंपनियों के लिए ऐसा इक्विपमेंट यूज़ करना ज़रूरी है ताकि उनका डेटा साइबर सिक्योरिटी ब्यूरो को दिख सके।",
+          "en": "The new law requires companies to use equipment so their data is visible to the Cybersecurity Bureau."
+        },
+        {
+          "ur": "Martin Thorley کہتے ہیں کہ Huawei کے پاس court میں Party کی request کے خلاف جانے کا کوئی راستہ نہیں ہوگا۔",
+          "hi": "मार्टिन थॉर्ली कहते हैं कि हुवावे के पास कोर्ट में पार्टी की रिक्वेस्ट के ख़िलाफ़ जाने का कोई रास्ता नहीं होगा।",
+          "en": "Martin Thorley says Huawei would have no recourse to oppose the Party's request in court."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Invisible Backdoor",
+      "lines": [
+        {
+          "ur": "دو ہزار بارہ میں، Australian intelligence کو ملک کے telecom network میں ایک backdoor مل گیا۔",
+          "hi": "दो हज़ार बारह में, ऑस्ट्रेलियन इंटेलिजेंस को मुल्क के टेलीकॉम नेटवर्क में एक बैकडोर मिल गया।",
+          "en": "In 2012, Australian intelligence detected a backdoor in the country's telecom network."
+        },
+        {
+          "ur": "وہ code خود کو delete کرنے سے پہلے data China بھیج دیتا تھا۔",
+          "hi": "वो कोड ख़ुद को डिलीट करने से पहले डेटा चीन भेज देता था।",
+          "en": "The code transmitted data to China before deleting itself."
+        },
+        {
+          "ur": "Technicians نے ملک کی spy agencies کے لیے یہ update پکا push کیا ہوگا۔",
+          "hi": "टेक्नीशियन्स ने मुल्क की स्पाइ एजेंसिस के लिए ये अपडेट पक्का पुश किया होगा।",
+          "en": "Technicians must have pushed this update on behalf of the country's spy agencies."
+        },
+        {
+          "ur": "دو ہزار چودہ میں، National Security Agency نے links ڈھونڈنے کے لیے China میں Huawei کے corporate networks کے اندر گھسپیٹھ کی۔",
+          "hi": "दो हज़ार चौदह में, नेशनल सिक्योरिटी एजेंसी ने लिंक्स ढूंढने के लिए चीन में हुवावे के कॉर्पोरेट नेटवर्क्स के अंदर घुसपैठ की।",
+          "en": "In 2014, the National Security Agency penetrated Huawei's corporate networks in China to search for links."
+        },
+        {
+          "ur": "انہوں نے Huawei کے employees اور اس کے founder Ren Zhengfei کے accounts پر نظر رکھی۔",
+          "hi": "उन्होंने हुवावे के एम्प्लॉईज़ और इसके फाउंडर रेन झेंगफेई के अकाउंट्स पर नज़र रखी।",
+          "en": "They monitored accounts belonging to Huawei employees and its founder Ren Zhengfei."
+        },
+        {
+          "ur": "Taiwan میں ایک Huawei Mediapad M پانچ apps delete ہونے کے بعد بھی China data کیسے بھیجتا رہا؟",
+          "hi": "ताइवान में एक हुवावे मीडियापैड एम पाँच ऐप्स डिलीट होने के बाद भी चीन डेटा कैसे भेजता रहा?",
+          "en": "How did a Huawei Mediapad M5 in Taiwan keep sending data to China after the apps were deleted?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1987",
+                "label": "Company Founded"
+              },
+              {
+                "when": "2012",
+                "label": "Largest Equipment Manufacturer"
+              },
+              {
+                "when": "2020",
+                "label": "Sold Honor Brand"
+              },
+              {
+                "when": "2025",
+                "label": "Largest Chinese Smartphone Vendo"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Watchful Lens",
+      "lines": [
+        {
+          "ur": "company اور اس کے suppliers پر زبردستی مزدوری کروانے کا الزام لگا ہے۔",
+          "hi": "कंपनी और उसके सप्लायर्स पर ज़बरदस्ती मज़दूरी करवाने का इल्ज़ाम लगा है।",
+          "en": "The company and its suppliers have been accused of using forced labor."
+        },
+        {
+          "ur": "company نے China میں ایک نئی technology کے لیے patent file کیا۔",
+          "hi": "कंपनी ने चीन में एक नई टेक्नोलॉजी के लिए पेटेंट फ़ाइल किया।",
+          "en": "The company filed a patent in China for a new technology."
+        },
+        {
+          "ur": "Huawei نے ایسی technology use کرنے سے انکار کر دیا۔",
+          "hi": "हुवावे ने ऐसी टेक्नोलॉजी यूज़ करने से इनकार कर दिया।",
+          "en": "Huawei denied operating such technology."
+        },
+        {
+          "ur": "United States Department of State نے اس mass surveillance کی وجہ سے sanctions لگا دیے۔",
+          "hi": "यूनाइटेड स्टेट्स डिपार्टमेंट ऑफ़ स्टेट ने इस मास सरवेलन्स की वजह से सैंक्शन्स लगा दिए।",
+          "en": "The United States Department of State issued sanctions because of this mass surveillance."
+        },
+        {
+          "ur": "یہ facial recognition software Xinjiang region میں نسل کے حساب سے خاص features کو پہچان سکتا ہے۔",
+          "hi": "ये फेशियल रिकॉग्निशन सॉफ्टवेयर शिनजियांग रीजन में नस्ल के हिसाब से ख़ास फीचर्स को पहचान सकता है।",
+          "en": "This facial recognition software could spot ethnicity-specific features in the Xinjiang region."
+        }
+      ],
+      "grown": 1,
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Shadow Archive",
+      "lines": [
+        {
+          "ur": "Operation کے ذریعے Huawei کی customer list اور internal training کے papers مل گئے۔",
+          "hi": "ऑपरेशन के ज़रिए हुवावे की कस्टमर लिस्ट और इंटरनल ट्रेनिंग के पेपर्स मिल गए।",
+          "en": "The operation obtained Huawei's customer list and internal training documents."
+        },
+        {
+          "ur": "Operation نے founder Ren Zhengfei کے messages بھی دیکھ لیے۔",
+          "hi": "ऑपरेशन ने फाउंडर रेन झेंगफेई के मैसेजेस भी देख लिए।",
+          "en": "The operation accessed messages from founder Ren Zhengfei."
+        },
+        {
+          "ur": "انہوں نے اتنا سارا data اکٹھا کر لیا کہ ایک document میں خود مانا گیا، \"ہمیں نہیں پتا کہ اس کا کیا کرنا ہے\"۔",
+          "hi": "उन्होंने इतना सारा डेटा इकट्ठा कर लिया कि एक डॉक्यूमेंट में ख़ुद माना गया, \"हमें नहीं पता कि इसका क्या करना है\"।",
+          "en": "They gathered so much data that one document admitted, \"we don't know what to do with it\"."
+        },
+        {
+          "ur": "White House کے intelligence coordinator اور FBI بھی اس operation میں شامل ہو گئے۔",
+          "hi": "व्हाइट हाउस के इंटेलिजेंस कोऑर्डिनेटर और एफ़बीआई भी इस ऑपरेशन में शामिल हो गए।",
+          "en": "The White House intelligence coordinator and the FBI joined the operation."
+        },
+        {
+          "ur": "وہ طریقہ ڈھونڈھنا چاہتے تھے کہ ان products کو اپنے ہی targets کے خلاف کیسے use کریں۔",
+          "hi": "वो तरीक़ा ढूंढना चाहते थे कि इन प्रोडक्ट्स को अपने ही टारगेट्स के ख़िलाफ़ कैसे यूज़ करें।",
+          "en": "They wanted to find a way to use the products against their own targets."
+        },
+        {
+          "ur": "Company کے central email archive کو بھی access کر لیا گیا۔",
+          "hi": "कंपनी के सेंट्रल ईमेल आर्काइव को भी एक्सेस कर लिया गया।",
+          "en": "The central email archive of the company was accessed."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 4,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-ghost-code-in-the-telecom-network",
+      "title_en": "The Ghost Code in the Telecom Network",
+      "lines": [
+        {
+          "ur": "Australian intelligence کو ملک کے telecom network میں ایک backdoor مل گیا۔",
+          "hi": "ऑस्ट्रेलियन इंटेलिजेंस को मुल्क के टेलीकॉम नेटवर्क में एक बैकडोर मिल गया।",
+          "en": "Australian intelligence detected a backdoor in the country's telecom network."
+        },
+        {
+          "ur": "Huawei کی طرف سے ایک software update میں زہریلا code تھا، جو data China بھیج رہا تھا۔",
+          "hi": "हुवावे की तरफ़ से एक सॉफ्टवेयर अपडेट में ज़हरीला कोड था, जो डेटा चीन भेज रहा था।",
+          "en": "A software update from Huawei carried malicious code that transmitted data to China."
+        },
+        {
+          "ur": "اس code نے data بھیج دیا اور پھر خود کو delete کر لیا۔",
+          "hi": "उस कोड ने डेटा भेज दिया और फिर ख़ुद को डिलीट कर लिया।",
+          "en": "The code sent the data and then deleted itself."
+        },
+        {
+          "ur": "Technicians نے ملک کی spy agencies کی طرف سے یہ update push کیا۔",
+          "hi": "टेक्नीशियन्स ने मुल्क की स्पाइ एजेंसिस की तरफ़ से ये अपडेट पुश किया।",
+          "en": "Technicians pushed this update on behalf of the country's spy agencies."
+        },
+        {
+          "ur": "اب سوچو: Taiwan میں ایک tablet apps delete ہونے کے بعد بھی data کیسے بھیج رہا تھا؟",
+          "hi": "अब सोचो: ताइवान में एक टैबलेट ऐप्स डिलीट होने के बाद भी डेटा कैसे भेज रहा था?",
+          "en": "Now think: how did a tablet in Taiwan keep sending data after the apps were deleted?"
+        },
+        {
+          "ur": "National Security Agency نے founder کے accounts پر نظر رکھنے کے لیے corporate network میں گھسپیٹھ کی۔",
+          "hi": "नेशनल सिक्योरिटी एजेंसी ने फाउंडर के अकाउंट्स पर नज़र रखने के लिए कॉर्पोरेट नेटवर्क में घुसपैठ की।",
+          "en": "The National Security Agency broke into the corporate network to watch the founder's accounts."
+        },
+        {
+          "ur": "انہوں نے Huawei Technologies کے founder، Ren Zhengfei کے messages کو monitor کیا۔",
+          "hi": "उन्होंने हुवावे टेक्नोलॉजीज के फाउंडर, रेन झेंगफेई के मैसेजेस को मॉनिटर किया।",
+          "en": "They monitored the messages of Ren Zhengfei, the founder of Huawei Technologies."
+        },
+        {
+          "ur": "اس operation نے اتنا سارا data جمع کر لیا کہ ایک document میں یہ مانا گیا کہ انہیں سمجھ نہیں آ رہا تھا کہ اس کا کیا کریں۔",
+          "hi": "इस ऑपरेशन ने इतना सारा डेटा जमा कर लिया कि एक डॉक्यूमेंट में ये माना गया कि उन्हें समझ नहीं आ रहा था कि इसका क्या करें।",
+          "en": "The operation gathered so much data that one document admitted they did not know what to do with it."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-secret-law-behind-the-smartphone-giant",
+      "title_en": "The Secret Law Behind the Smartphone Giant",
+      "lines": [
+        {
+          "ur": "Huawei Technologies ایک company ہے جو انیس سو ستاسی میں بنی تھی۔",
+          "hi": "हुवावे टेक्नोलॉजीज एक कंपनी है जो उन्नीस सौ सत्तासी में बनी थी।",
+          "en": "Huawei Technologies is a company founded in 1987."
+        },
+        {
+          "ur": "اب ایک نیا قانون Chinese businesses کو intelligence agencies کے ساتھ کام کرنے پر مجبور کرتا ہے۔",
+          "hi": "अब एक नया क़ानून चाइनीज़ बिज़नेसेस को इंटेलिजेंस एजेंसिस के साथ काम करने पर मजबूर करता है।",
+          "en": "A new law now compels Chinese businesses to work with intelligence agencies."
+        },
+        {
+          "ur": "یہ قانون companies کو state کے ساتھ cooperate کرنے اور راز چھپانے پر مجبور کرتا ہے۔",
+          "hi": "ये क़ानून कंपनियों को स्टेट के साथ कोऑपरेट करने और राज़ छुपाने पर मजबूर करता है।",
+          "en": "This law forces companies to cooperate with the state and maintain secrecy."
+        },
+        {
+          "ur": "Ren Zhengfei نے انیس سو ستاسی میں Huawei Technologies بنائی تھی اور وہ Maoism کے philosophy کو مانتا ہے۔",
+          "hi": "रेन झेंगफेई ने उन्नीस सौ सत्तासी में हुवावे टेक्नोलॉजीज बनाई थी और वो माओइज़्म के फिलॉसफी को मानता है।",
+          "en": "Ren Zhengfei founded Huawei Technologies in 1987 and follows a philosophy of Maoism."
+        },
+        {
+          "ur": "حکومت اب companies سے equipment use کرنے کو کہتی ہے تاکہ data کو Cybersecurity Bureau دیکھ سکے۔",
+          "hi": "सरकार अब कंपनियों से इक्विपमेंट यूज़ करने को कहती है ताकि डेटा को साइबर सिक्योरिटी ब्यूरो देख सके।",
+          "en": "The government now requires companies to use equipment so that data is visible to the Cybersecurity Bureau."
+        },
+        {
+          "ur": "Martin Thorley کہتا ہے کہ Huawei کے پاس court میں Party کی demand کے خلاف جانے کا کوئی راستہ نہیں ہوگا۔",
+          "hi": "मार्टिन थॉर्ली कहता है कि हुवावे के पास कोर्ट में पार्टी की डिमांड के ख़िलाफ़ जाने का कोई रास्ता नहीं होगा।",
+          "en": "Martin Thorley says Huawei would have no recourse to oppose the Party's request in court."
+        },
+        {
+          "ur": "United States Department of State نے اس mass surveillance کی وجہ سے sanctions جاری کیے۔",
+          "hi": "यूनाइटेड स्टेट्स डिपार्टमेंट ऑफ़ स्टेट ने इस मास सरवेलन्स की वजह से सैंक्शन्स जारी किए।",
+          "en": "The United States Department of State issued sanctions because of this mass surveillance."
+        },
+        {
+          "ur": "کیا Chinese businesses Chinese intelligence کے ساتھ cooperate کرنے سے منع کر سکتے ہیں؟",
+          "hi": "क्या चाइनीज़ बिज़नेसेस चाइनीज़ इंटेलिजेंस के साथ कोऑपरेट करने से मना कर सकते हैं?",
+          "en": "Can Chinese businesses refuse to cooperate with Chinese intelligence?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model",
+  "cast": [
+    {
+      "name": "Ren Zhengfei",
+      "who": "commander"
+    }
+  ]
+}
