@@ -5401,7 +5401,8 @@
         "readers": 67840,
         "languages": 62,
         "new": true,
-        "since": ""
+        "since": "",
+        "refused": "2027-01-01"
       },
       {
         "title": "Delta Connection Flight 4819",
@@ -5576,7 +5577,8 @@
         "about": "1917 maritime disaster in Halifax, Nova Scotia, Canada",
         "kind": "Tsunamis",
         "readers": 73709,
-        "languages": 41
+        "languages": 41,
+        "refused": "2027-01-01"
       },
       {
         "title": "Hindenburg disaster",
@@ -5639,14 +5641,16 @@
         "about": "Flash flood disaster in Nepal and China",
         "kind": "Floods in China",
         "readers": 51588,
-        "languages": 57
+        "languages": 57,
+        "refused": "2027-01-01"
       },
       {
         "title": "United Airlines Flight 232",
         "about": "1989 aviation accident in Iowa",
         "kind": "Airliner accidents and incidents caused by mechanical failure",
         "readers": 49175,
-        "languages": 27
+        "languages": 27,
+        "refused": "2027-01-01"
       },
       {
         "title": "The Crystal Palace",
@@ -5674,7 +5678,8 @@
         "about": "2011 nuclear accident in Japan",
         "kind": "Megathrust earthquakes",
         "readers": 44601,
-        "languages": 65
+        "languages": 65,
+        "refused": "2027-01-01"
       },
       {
         "title": "1989 Loma Prieta earthquake",
@@ -5751,7 +5756,8 @@
         "about": "Rupture in a planet's crust where material escapes",
         "kind": "Volcanic eruptions",
         "readers": 33969,
-        "languages": 207
+        "languages": 207,
+        "refused": "2027-01-01"
       },
       {
         "title": "Opium",
@@ -5905,7 +5911,8 @@
         "about": "1911 expedition to the South Pole",
         "kind": "Exploration of Antarctica",
         "readers": 24532,
-        "languages": 38
+        "languages": 38,
+        "refused": "2027-01-01"
       },
       {
         "title": "Mount Erebus disaster",
@@ -6290,7 +6297,8 @@
         "about": "Type of adverse event",
         "kind": "Natural disasters",
         "readers": 11809,
-        "languages": 119
+        "languages": 119,
+        "refused": "2027-01-01"
       },
       {
         "title": "Watts riots",
