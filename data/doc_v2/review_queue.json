@@ -34719,12 +34719,24 @@
     "total_parts": null,
     "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20261231-business-bil-170d9266/facebook.mp4",
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:21:34.237403+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.856081+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.856067+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-part-01",
@@ -35323,12 +35335,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:21:34.267312+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-part-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.908240+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.908229+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-part-02",
@@ -35927,12 +35951,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:21:34.297424+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-part-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.924286+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.924276+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-part-03",
@@ -36531,12 +36567,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:21:34.327512+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-part-03",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.940664+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.940653+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-part-04",
@@ -37135,12 +37183,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:21:34.357773+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-part-04",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.956972+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.956962+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-part-05",
@@ -37739,12 +37799,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:21:34.388635+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-part-05",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.973874+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.973863+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-part-06",
@@ -38343,12 +38415,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:21:34.420320+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-part-06",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.990698+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.990687+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-short-01",
@@ -38920,12 +39004,24 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:36:02.948963+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-short-01",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.874165+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.874154+00:00",
+    "approved_by": "shahzaibz481-hue"
   },
   {
     "production_id": "doc2-20261231-business-bil-170d9266-short-02",
@@ -39452,11 +39548,23 @@
     "part_number": null,
     "total_parts": null,
     "is_test_only": false,
-    "status": "ready_for_review",
-    "locked": false,
+    "status": "approved",
+    "locked": true,
     "publishing_enabled": false,
     "publishing_triggered": false,
     "submitted_at": "2026-12-31T19:36:02.993543+00:00",
-    "decision_history": []
+    "decision_history": [
+      {
+        "production_id": "doc2-20261231-business-bil-170d9266-short-02",
+        "action": "approve",
+        "reviewer": "shahzaibz481-hue",
+        "notes": "",
+        "timestamp": "2027-01-01T03:14:56.891157+00:00",
+        "publishing_enabled": false,
+        "publishing_triggered": false
+      }
+    ],
+    "approved_at": "2027-01-01T03:14:56.891145+00:00",
+    "approved_by": "shahzaibz481-hue"
   }
 ]
