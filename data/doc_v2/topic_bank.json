@@ -7415,7 +7415,8 @@
         "about": "American multinational conglomerate holding company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 416878,
-        "languages": 54
+        "languages": 54,
+        "refused": "2027-01-01"
       },
       {
         "title": "Amazon (company)",
@@ -7437,7 +7438,8 @@
         "about": "American business magnate (1839–1937)",
         "kind": "American industrialists",
         "readers": 146950,
-        "languages": 83
+        "languages": 83,
+        "refused": "2027-01-01"
       },
       {
         "title": "FTX",
@@ -7473,7 +7475,8 @@
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 127756,
-        "languages": 157
+        "languages": 157,
+        "refused": "2027-01-01"
       },
       {
         "title": "The Walt Disney Company",
@@ -7670,7 +7673,8 @@
         "about": "German automotive manufacturer",
         "kind": "Multinational companies headquartered in Germany",
         "readers": 56840,
-        "languages": 109
+        "languages": 109,
+        "refused": "2027-01-01"
       },
       {
         "title": "Ted Turner",
@@ -7713,7 +7717,8 @@
         "about": "Japanese multinational conglomerate",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 53964,
-        "languages": 107
+        "languages": 107,
+        "refused": "2027-01-01"
       },
       {
         "title": "McDonnell Douglas F-15 Eagle",
@@ -7895,7 +7900,8 @@
         "about": "Indian multinational conglomerate company",
         "kind": "Multinational companies headquartered in India",
         "readers": 41073,
-        "languages": 19
+        "languages": 19,
+        "refused": "2027-01-01"
       },
       {
         "title": "TWA Flight 800",
@@ -8478,7 +8484,8 @@
         "about": "International airport serving Delhi, India",
         "kind": "Conglomerate companies of India",
         "readers": 25759,
-        "languages": 60
+        "languages": 60,
+        "refused": "2027-01-01"
       },
       {
         "title": "Northrop Grumman",
@@ -8744,7 +8751,8 @@
         "about": "Indian multinational technology company founded in 1981",
         "kind": "Multinational companies headquartered in India",
         "readers": 21328,
-        "languages": 43
+        "languages": 43,
+        "refused": "2027-01-01"
       },
       {
         "title": "Node.js",
@@ -8940,7 +8948,8 @@
         "about": "Indian multinational conglomerate private company",
         "kind": "Corporate scandals",
         "readers": 18797,
-        "languages": 22
+        "languages": 22,
+        "refused": "2027-01-01"
       },
       {
         "title": "Popeyes",
@@ -9220,7 +9229,8 @@
         "about": "1992 aircraft accident in the Netherlands",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 15345,
-        "languages": 25
+        "languages": 25,
+        "refused": "2027-01-01"
       },
       {
         "title": "Four Seasons Hotels and Resorts",
