@@ -582,18 +582,15 @@
     "looked_at": "2026-12-31T09:30:50.573904+00:00"
   },
   "gimli-glider-no-fuel": {
-    "pictures": 7,
+    "pictures": 4,
     "seen": [
       "Terminal building at Winnipeg James Armstrong Richardson International",
       "Montreal, Quebec skyline",
       "C-FNOG - Boeing 787-9 Dreamliner - Air Canada LHR 140423 (cropped)",
-      "PH-1274 Rolladen-Schneider LS-4b",
-      "Air Canada Boeing 767 Heathrow",
-      "Air Canada Boeing 767 C-GHPD",
-      "Air Canada Boeing 767 (5596408489)"
+      "PH-1274 Rolladen-Schneider LS-4b"
     ],
     "busy": 2,
     "tries": 0,
-    "looked_at": "2027-01-01T02:05:07.828061+00:00"
+    "looked_at": "2027-01-01T02:06:25.064663+00:00"
   }
 }
