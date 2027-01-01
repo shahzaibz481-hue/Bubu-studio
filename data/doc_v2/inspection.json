@@ -1,11 +1,11 @@
 {
-  "checked_at": "2027-01-01T12:57:58.627918+00:00",
-  "checks": 694,
-  "passed": 674,
+  "checked_at": "2027-01-01T20:55:36.565054+00:00",
+  "checks": 698,
+  "passed": 680,
   "areas": {
     "Scripts": [
-      190,
-      198
+      194,
+      199
     ],
     "Topics": [
       7,
@@ -28,16 +28,16 @@
       6
     ],
     "Posting": [
-      15,
+      16,
       19
     ],
     "Numbers": [
-      8,
+      7,
       11
     ],
     "Growth": [
       4,
-      6
+      7
     ],
     "Engagement": [
       2,
@@ -48,8 +48,8 @@
       4
     ],
     "Records": [
-      41,
-      41
+      43,
+      43
     ],
     "Safety": [
       21,
@@ -67,53 +67,33 @@
   "found": [
     {
       "area": "Scripts",
+      "should": "Charles Ponzi: both scripts say the same words",
+      "found": "फिर सरकार का हिसाब आया: सत्तर लाख डॉलर का क़र्ज़।"
+    },
+    {
+      "area": "Scripts",
       "should": "Gimli Glider: enough pictures of its own",
       "found": "7 pictures"
     },
     {
       "area": "Scripts",
-      "should": "Hindenburg disaster: strong first line in \"The Final Seconds Of The Hindenburg\"",
-      "found": "too long for a beginning; at most 16 words in the first sentence"
+      "should": "Emu War: enough pictures of its own",
+      "found": "7 pictures"
     },
     {
       "area": "Scripts",
-      "should": "Hindenburg disaster: both scripts say the same words",
-      "found": "आग फैब्रिक की सतह पर हर सेकंड में लगभग उनचास फ़ीट की स्पीड से फैल रही थी।; हाइड्रोजन सिर्फ़ नब्बे सेकंड्स के अंदर जल गया।"
+      "should": "Kola Superdeep Borehole: everyday words only",
+      "found": "دو تہائی is a written word; say آدھے سے زیادہ (صرف اگر facts میں دونوں ہوں) یا تین میں سے دو حصے"
     },
     {
       "area": "Scripts",
-      "should": "Terra Nova Expedition: strong first line in \"The Tragic Hero of the Frozen Waste\"",
-      "found": "too long for a beginning; at most 16 words in the first sentence"
-    },
-    {
-      "area": "Scripts",
-      "should": "Terra Nova Expedition: strong first line in \"The Secret Failure of the Terra Nova\"",
-      "found": "too long for a beginning; at most 16 words in the first sentence"
-    },
-    {
-      "area": "Scripts",
-      "should": "Terra Nova Expedition: both scripts say the same words",
-      "found": "नॉरवेजियन टीम तीस-चार दिन पहले ही साउथ ध्रुव पहुंच चुकी थी।"
-    },
-    {
-      "area": "Scripts",
-      "should": "Great Pyramid of Giza: strong first line in \"The Hidden Void\"",
-      "found": "too long for a beginning; at most 16 words in the first sentence"
-    },
-    {
-      "area": "Scripts",
-      "should": "Great Pyramid of Giza: strong first line in \"The Secret Tunnel Behind the Stones\"",
-      "found": "too long for a beginning; at most 16 words in the first sentence"
-    },
-    {
-      "area": "Posting",
-      "should": "youtube: at least an hour between two posts",
-      "found": "4 किलोमीटर बर्फ़ के नीचे छुपी झील में क्या है? | Lake Vostok Urdu Hindi Documentary and There Is a Giant Lake Under This Ice, 2026-12-28T20:00:00+05:00"
+      "should": "Kola Superdeep Borehole: enough pictures of its own",
+      "found": "2 pictures"
     },
     {
       "area": "Posting",
       "should": "tiktok: not more than 8 a day",
-      "found": "{'2026-12-28': 3, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 8, '2027-01-02': 1}"
+      "found": "{'2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 8, '2027-01-02': 1}"
     },
     {
       "area": "Posting",
@@ -127,6 +107,11 @@
     },
     {
       "area": "Numbers",
+      "should": "the numbers are less than seven hours old",
+      "found": "2027-01-01T13:02:25.396256+00:00"
+    },
+    {
+      "area": "Numbers",
       "should": "YouTube impressions: gives its numbers",
       "found": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)"
     },
@@ -136,9 +121,14 @@
       "found": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
     },
     {
+      "area": "Growth",
+      "should": "facebook: newer films are not seen less than older ones",
+      "found": "15 views a film instead of 66"
+    },
+    {
       "area": "Engagement",
       "should": "facebook: short videos are watched for more than 8 seconds",
-      "found": "4.8 s"
+      "found": "4.9 s"
     },
     {
       "area": "Engagement",
@@ -148,7 +138,7 @@
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "31 views a film instead of 50"
+      "found": "31 views a film instead of 48"
     },
     {
       "area": "Engagement",
@@ -166,13 +156,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 89,
+  "rounds": 90,
   "history": [
-    [
-      "2026-12-29T20:50:39.488625+00:00",
-      749,
-      758
-    ],
     [
       "2026-12-29T20:52:09.454369+00:00",
       758,
@@ -467,6 +452,11 @@
       "2027-01-01T12:57:58.627918+00:00",
       674,
       694
+    ],
+    [
+      "2027-01-01T20:55:36.565054+00:00",
+      680,
+      698
     ]
   ]
 }
