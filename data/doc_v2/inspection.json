@@ -1,11 +1,11 @@
 {
-  "checked_at": "2027-01-01T02:54:17.115192+00:00",
-  "checks": 670,
-  "passed": 658,
+  "checked_at": "2027-01-01T12:57:58.627918+00:00",
+  "checks": 694,
+  "passed": 674,
   "areas": {
     "Scripts": [
-      174,
-      175
+      190,
+      198
     ],
     "Topics": [
       7,
@@ -41,7 +41,7 @@
     ],
     "Engagement": [
       2,
-      4
+      5
     ],
     "Market": [
       4,
@@ -68,7 +68,42 @@
     {
       "area": "Scripts",
       "should": "Gimli Glider: enough pictures of its own",
-      "found": "4 pictures"
+      "found": "7 pictures"
+    },
+    {
+      "area": "Scripts",
+      "should": "Hindenburg disaster: strong first line in \"The Final Seconds Of The Hindenburg\"",
+      "found": "too long for a beginning; at most 16 words in the first sentence"
+    },
+    {
+      "area": "Scripts",
+      "should": "Hindenburg disaster: both scripts say the same words",
+      "found": "आग फैब्रिक की सतह पर हर सेकंड में लगभग उनचास फ़ीट की स्पीड से फैल रही थी।; हाइड्रोजन सिर्फ़ नब्बे सेकंड्स के अंदर जल गया।"
+    },
+    {
+      "area": "Scripts",
+      "should": "Terra Nova Expedition: strong first line in \"The Tragic Hero of the Frozen Waste\"",
+      "found": "too long for a beginning; at most 16 words in the first sentence"
+    },
+    {
+      "area": "Scripts",
+      "should": "Terra Nova Expedition: strong first line in \"The Secret Failure of the Terra Nova\"",
+      "found": "too long for a beginning; at most 16 words in the first sentence"
+    },
+    {
+      "area": "Scripts",
+      "should": "Terra Nova Expedition: both scripts say the same words",
+      "found": "नॉरवेजियन टीम तीस-चार दिन पहले ही साउथ ध्रुव पहुंच चुकी थी।"
+    },
+    {
+      "area": "Scripts",
+      "should": "Great Pyramid of Giza: strong first line in \"The Hidden Void\"",
+      "found": "too long for a beginning; at most 16 words in the first sentence"
+    },
+    {
+      "area": "Scripts",
+      "should": "Great Pyramid of Giza: strong first line in \"The Secret Tunnel Behind the Stones\"",
+      "found": "too long for a beginning; at most 16 words in the first sentence"
     },
     {
       "area": "Posting",
@@ -78,7 +113,7 @@
     {
       "area": "Posting",
       "should": "tiktok: not more than 8 a day",
-      "found": "{'2026-12-28': 6, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 1}"
+      "found": "{'2026-12-28': 3, '2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 8, '2027-01-02': 1}"
     },
     {
       "area": "Posting",
@@ -102,23 +137,28 @@
     },
     {
       "area": "Engagement",
+      "should": "facebook: short videos are watched for more than 8 seconds",
+      "found": "4.8 s"
+    },
+    {
+      "area": "Engagement",
       "should": "facebook: one reaction or more in fifty views",
-      "found": "7 on 614 views"
+      "found": "8 on 650 views"
     },
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "35 views a film instead of 53"
+      "found": "31 views a film instead of 50"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "27 on 1409 views"
+      "found": "27 on 1417 views"
     },
     {
       "area": "Numbers",
       "should": "instagram: views of every posted film are known",
-      "found": "0 of 43"
+      "found": "0 of 48"
     },
     {
       "area": "Growth",
@@ -126,13 +166,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 88,
+  "rounds": 89,
   "history": [
-    [
-      "2026-12-29T20:49:09.507461+00:00",
-      740,
-      749
-    ],
     [
       "2026-12-29T20:50:39.488625+00:00",
       749,
@@ -427,6 +462,11 @@
       "2027-01-01T02:54:17.115192+00:00",
       658,
       670
+    ],
+    [
+      "2027-01-01T12:57:58.627918+00:00",
+      674,
+      694
     ]
   ]
 }
