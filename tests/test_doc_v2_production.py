@@ -269,6 +269,7 @@ class Writer(unittest.TestCase):
     def test_a_short_story_grows_instead_of_being_thrown_away(self):
         line = lambda *t: [{"en": x} for x in t]; film = [{"lines": line("One jet glided.")}, {"lines": line("The engines stopped above the frozen lakes near Winnipeg.", "Is anybody afraid?", "Pearson remembered his old glider and pulled the nose up.", "Quintal counted the miles on a sheet of paper.")}]
         out = W.longer(line("The engines of a jet stopped above the lakes.", "Would you have stayed calm?"), film, 30); self.assertEqual([x["en"] for x in out], ["The engines of a jet stopped above the lakes.", "Pearson remembered his old glider and pulled the nose up.", "Quintal counted the miles on a sheet of paper.", "Would you have stayed calm?"])
+        self.assertEqual(len(W.longer(line("The engines stopped."), [{"lines": []}, {"lines": line("He left the engines tagged.", "Go back to the afternoon.")}], 30)), 1)
         asked = []
         class Years:
             def json(self, prompt, schema, **k): asked.append(prompt); return {"events": [{"year": y, "label": f"Year {y}", "bce": False, "fact": 1000 + i} for i, y in enumerate(("1901", "1911", "1921"))]}

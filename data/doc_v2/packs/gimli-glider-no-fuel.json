@@ -1,0 +1,846 @@
+{
+ "id": "gimli-glider-no-fuel",
+ "subject": "Gimli Glider",
+ "category_slug": "real-stories-events",
+ "title_en": "The Gimli Glider: A Boeing With No Fuel",
+ "title_hi": "41,000 फ़ीट पर दोनों इंजन बंद: अब क्या?",
+ "summary_en": "In 1983 both engines of an Air Canada Boeing 767 stopped in the sky. The story of Flight 143, a wrong number and a captain who knew how to glide.",
+ "keywords": [
+  "Gimli Glider",
+  "Gimli Glider accident",
+  "Air Canada Boeing 767",
+  "aviation fuel mistake",
+  "emergency landing racetrack",
+  "aviation safety documentary",
+  "Captain Pearson Quintal"
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Gimli Glider",
+   "url": "https://en.wikipedia.org/wiki/Gimli_Glider"
+  },
+  {
+   "id": "src1",
+   "title": "bbc.com: Great miscalculations: The French railway error and 10 others - BBC News",
+   "url": "https://www.bbc.com/news/magazine-27509559"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "On July 23, 1983, Air Canada Flight 143, a Boeing 767, ran out of fuel midway through the flight.",
+   "quote": "the Boeing 767 servicing the route ran out of fuel midway through the flight",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "No checklist section existed for flying with both engines out.",
+   "quote": "only to find that no such section existed",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Captain Pearson was an experienced sailplane pilot.",
+   "quote": "Captain Pearson was an experienced sailplane pilot",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The plane glided for 17 minutes without engine power.",
+   "quote": "The aircraft then glided for 17 minutes without engine power",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Part of the closed runway at Gimli was used for a car race that day.",
+   "quote": "The area around the decommissioned runway was full of cars and campers",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The density in pounds per litre was used where kilograms per litre was needed.",
+   "quote": "This figure, used for all other aircraft in the fleet, stated the density in pounds/litre",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The computer was given 20,400 kg, but the tanks held 9,250 kg.",
+   "quote": "he actually had just 9,250 kg (20,400 lb) of fuel",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "No serious injuries occurred among the 61 passengers or the people on the ground.",
+   "quote": "No serious injuries occurred among the 61 passengers or the people on the ground",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Crews given the same circumstances in a simulator crashed.",
+   "quote": "Several attempts by other crews who were given the same circumstances in a simulator at Vancouver resulted in crashes",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The plane flew for another 25 years and was retired in 2008.",
+   "quote": "It continued flying for Air Canada for another 25 years, before finally being retired in 2008",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "silence",
+   "title_en": "The Silence",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اکتالیس ہزار feet کی height پر، ایک Boeing کا engine اچانک چپ ہو گیا۔",
+     "hi": "इकतालीस हज़ार फ़ीट की हाइट पर, एक बोइंग का इंजन अचानक चुप हो गया।",
+     "en": "At 41,000 feet, one engine of a Boeing suddenly went silent."
+    },
+    {
+     "ur": "کچھ second بعد دوسرا بھی۔",
+     "hi": "कुछ सेकंड बाद दूसरा भी।",
+     "en": "Seconds later, so did the other."
+    },
+    {
+     "ur": "اندر اکسٹھ passengers بیٹھے تھے، اور زمین بارہ kilometre نیچے تھی۔",
+     "hi": "अंदर इकसठ पैसेंजर्स बैठे थे, और ज़मीन बारह किलोमीटर नीचे थी।",
+     "en": "Sixty-one passengers sat inside, and the ground was twelve kilometres below."
+    },
+    {
+     "ur": "Pilots نے کتاب کھولی: دونوں engines بند ہوں تو کیا کریں؟",
+     "hi": "पायलट ने किताब खोली: दोनों इंजन बंद हों तो क्या करें?",
+     "en": "The pilots opened the book: what do you do when both engines stop?"
+    },
+    {
+     "ur": "کتاب میں یہ page تھا ہی نہیں۔",
+     "hi": "किताब में ये पेज था ही नहीं।",
+     "en": "The book had no such page."
+    },
+    {
+     "ur": "اور جہاز company میں نیا-نیا آیا تھا۔ Engines بھی ٹھیک تھے۔",
+     "hi": "और जहाज़ कंपनी में नया-नया आया था। इंजन भी ठीक थे।",
+     "en": "And this kind of plane was new to the company. Its engines were fine."
+    },
+    {
+     "ur": "بس fuel ختم ہو چکا تھا۔ آخر اتنے بڑے جہاز کا fuel ہوا میں کیسے ختم ہوا؟",
+     "hi": "बस फ़्यूल ख़त्म हो चुका था। आख़िर इतने बड़े जहाज़ का फ़्यूल हवा में कैसे ख़त्म हुआ?",
+     "en": "It had simply run out of fuel. How does such a big plane run dry in the sky?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "globe",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "alarm",
+   "title_en": "The Alarm",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "تئیس جولائی انیس سو تراسی۔ Air Canada کا یہ جہاز Montreal سے Edmonton جا رہا تھا۔",
+     "hi": "तेईस जुलाई उन्नीस सौ तिरासी। एयर कनाडा का ये जहाज़ मॉन्ट्रियल से एडमंटन जा रहा था।",
+     "en": "July 23, 1983. This Air Canada plane was flying from Montreal to Edmonton."
+    },
+    {
+     "ur": "Captain تھے Bob Pearson، اور ساتھ میں co-pilot Maurice Quintal۔",
+     "hi": "कैप्टन थे बॉब पियरसन, और साथ में को-पायलट मॉरिस क्विंटल।",
+     "en": "The captain was Bob Pearson, and beside him sat co-pilot Maurice Quintal."
+    },
+    {
+     "ur": "شام کے آٹھ بجے cockpit میں پہلا alarm بجا: left طرف fuel کا pressure کم ہے۔",
+     "hi": "शाम के आठ बजे कॉकपिट में पहला अलार्म बजा: लेफ़्ट तरफ़ फ़्यूल का प्रेशर कम है।",
+     "en": "Around eight in the evening the first alarm rang: low fuel pressure on the left side."
+    },
+    {
+     "ur": "دونوں کو لگا ایک pump خراب ہے۔ انہوں نے alarm بند کر دیا۔",
+     "hi": "दोनों को लगा एक पंप ख़राब है। उन्होंने अलार्म बंद कर दिया।",
+     "en": "Both thought a pump had failed. They switched the alarm off."
+    },
+    {
+     "ur": "چند second بعد right طرف سے بھی وہی alarm۔",
+     "hi": "चंद सेकंड बाद राइट तरफ़ से भी वही अलार्म।",
+     "en": "A few seconds later the same alarm came from the right."
+    },
+    {
+     "ur": "اب Pearson نے جہاز Winnipeg کی طرف موڑ دیا۔",
+     "hi": "अब पियरसन ने जहाज़ विनिपेग की तरफ़ मोड़ दिया।",
+     "en": "Now Pearson turned the plane towards Winnipeg."
+    },
+    {
+     "ur": "مگر تبھی ایک ایسی آواز آئی جو دونوں کو یاد نہیں تھا کہ پہلے کبھی سنی ہو۔",
+     "hi": "मगर तभी एक ऐसी आवाज़ आई जो दोनों को याद नहीं था कि पहले कभी सुनी हो।",
+     "en": "But then came a sound that neither of them remembered ever hearing."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       50,
+       -92
+      ],
+      "span": 34,
+      "highlight": [
+       "Canada"
+      ],
+      "markers": [
+       {
+        "label": "Gimli",
+        "lat": 50.63,
+        "lon": -97.04,
+        "main": true
+       },
+       {
+        "label": "Montreal",
+        "lat": 45.5,
+        "lon": -73.6
+       },
+       {
+        "label": "Edmonton",
+        "lat": 53.55,
+        "lon": -113.5
+       }
+      ]
+     }
+    },
+    {
+     "scene": "airplane",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "dark",
+   "title_en": "The Dark Screens",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "وہ ایک تیز گھنٹی تھی۔ مطلب: سارے engines بند۔",
+     "hi": "वो एक तेज़ घंटी थी। मतलब: सारे इंजन बंद।",
+     "en": "It was a sharp bong. It meant: all engines out."
+    },
+    {
+     "ur": "Cockpit کی screens کالی پڑ گئیں، کیونکہ ان کی بجلی بھی engines سے آتی تھی۔",
+     "hi": "कॉकपिट की स्क्रीनें काली पड़ गईं, क्योंकि उनकी बिजली भी इंजन से आती थी।",
+     "en": "The cockpit screens went dark, because their power came from the engines too."
+    },
+    {
+     "ur": "بس چند چھوٹے gauges بچے، جو battery پر چلتے تھے۔",
+     "hi": "बस चंद छोटे गेज बचे, जो बैटरी पर चलते थे।",
+     "en": "Only a few small gauges were left, running on a battery."
+    },
+    {
+     "ur": "اس کی training کسی کو نہیں ملی تھی۔ سب سمجھتے تھے کہ ایسا کبھی ہوگا ہی نہیں۔",
+     "hi": "इसकी ट्रेनिंग किसी को नहीं मिली थी। सब समझते थे कि ऐसा कभी होगा ही नहीं।",
+     "en": "Nobody had been trained for this. It was never expected to happen."
+    },
+    {
+     "ur": "اب سات سو سڑسٹھ ایک بہت بھاری glider تھا، جو ہر minute نیچے آ رہا تھا۔",
+     "hi": "अब सात सौ सड़सठ एक बहुत भारी glider था, जो हर मिनट नीचे आ रहा था।",
+     "en": "Now the 767 was a very heavy glider, sinking every minute."
+    },
+    {
+     "ur": "لیکن captain کی ایک بات اب بہت کام آنے والی تھی۔",
+     "hi": "लेकिन कैप्टन की एक बात अब बहुत काम आने वाली थी।",
+     "en": "But one thing about the captain was about to matter a great deal."
+    },
+    {
+     "ur": "Pearson بنا engine والے glider اڑانا بھی جانتے تھے۔",
+     "hi": "पियरसन बिना इंजन वाले glider उड़ाना भी जानते थे।",
+     "en": "Pearson was an experienced pilot of gliders, planes with no engine at all."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "race",
+   "title_en": "A Race Below",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Quintal نے حساب لگایا۔ Winnipeg تک وہ نہیں پہنچ سکتے تھے۔",
+     "hi": "क्विंटल ने हिसाब लगाया। विनिपेग तक वो नहीं पहुँच सकते थे।",
+     "en": "Quintal worked it out. They were not going to reach Winnipeg."
+    },
+    {
+     "ur": "پھر انہیں ایک پرانا air-base یاد آیا: Gimli۔ وہاں وہ کبھی خود نوکری کرتے تھے۔",
+     "hi": "फिर उन्हें एक पुराना एयर-बेस याद आया: गिमली। वहाँ वो कभी ख़ुद नौकरी करते थे।",
+     "en": "Then he remembered an old air base: Gimli. He had once served there himself."
+    },
+    {
+     "ur": "وہ base بند ہو چکا تھا، مگر runway تو ہوگا۔",
+     "hi": "वो बेस बंद हो चुका था, मगर रनवे तो होगा।",
+     "en": "The base was closed, but the runway had to be there."
+    },
+    {
+     "ur": "Runway تھا۔ لیکن Quintal کو یہ معلوم نہیں تھا کہ اب وہاں car race ہوتی ہے۔",
+     "hi": "रनवे था। लेकिन क्विंटल को ये मालूम नहीं था कि अब वहाँ कार रेस होती है।",
+     "en": "It was. But Quintal did not know that cars now raced on it."
+    },
+    {
+     "ur": "اور اسی دن race چل رہی تھی۔",
+     "hi": "और उसी दिन रेस चल रही थी।",
+     "en": "And on that very day there was a race."
+    },
+    {
+     "ur": "Runway کے آسپاس cars کھڑی تھیں، اور لوگ camp لگا کر بیٹھے تھے۔",
+     "hi": "रनवे के आसपास कारें खड़ी थीं, और लोग कैंप लगाकर बैठे थे।",
+     "en": "Around the runway stood cars and campers, full of people."
+    },
+    {
+     "ur": "اور اوپر سے ایک جہاز آ رہا تھا، بنا engine کے، سیدھا ان کی طرف۔",
+     "hi": "और ऊपर से एक जहाज़ आ रहा था, बिना इंजन के, सीधा उनकी तरफ़।",
+     "en": "And a plane with no engines was coming down, straight towards them."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mission_control",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "sideways",
+   "title_en": "Sideways",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب ایک نئی مشکل۔ جہاز بہت اونچا تھا، اور بہت تیز۔",
+     "hi": "अब एक नई मुश्किल। जहाज़ बहुत ऊँचा था, और बहुत तेज़।",
+     "en": "Now a new problem. The plane was too high, and too fast."
+    },
+    {
+     "ur": "Speed کم کرنے والے flaps بنا engine کے کھل نہیں رہے تھے۔",
+     "hi": "स्पीड कम करने वाले फ़्लैप्स बिना इंजन के खुल नहीं रहे थे।",
+     "en": "The flaps that slow a plane would not open without the engines."
+    },
+    {
+     "ur": "گول چکر لگانے جتنی height بھی نہیں بچی تھی۔",
+     "hi": "गोल चक्कर लगाने जितनी हाइट भी नहीं बची थी।",
+     "en": "There was not enough height left to fly a circle."
+    },
+    {
+     "ur": "دوسرا موقع ملنے والا نہیں تھا۔",
+     "hi": "दूसरा मौक़ा मिलने वाला नहीं था।",
+     "en": "There would be no second try."
+    },
+    {
+     "ur": "تب Pearson نے وہ کیا جو glider والے کرتے ہیں۔",
+     "hi": "तब पियरसन ने वो किया जो glider वाले करते हैं।",
+     "en": "So Pearson did what glider pilots do."
+    },
+    {
+     "ur": "انہوں نے اتنے بڑے جہاز کو ہوا میں ترچھا کر دیا، تاکہ ہوا خود اسے روکے۔",
+     "hi": "उन्होंने इतने बड़े जहाज़ को हवा में तिरछा कर दिया, ताकि हवा ख़ुद उसे रोके।",
+     "en": "He turned the huge plane sideways in the air, so that the air itself would brake it."
+    },
+    {
+     "ur": "اور تبھی انہیں runway کے پاس بچے cycles پر نظر آئے۔",
+     "hi": "और तभी उन्हें रनवे के पास बच्चे साइकिलों पर नज़र आए।",
+     "en": "And then he saw children on bicycles, close to where the plane would come down."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "number",
+   "title_en": "The Wrong Number",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ذرا ٹھہرو۔ یہ fuel گیا کہاں؟",
+     "hi": "ज़रा ठहरो। ये फ़्यूल गया कहाँ?",
+     "en": "Wait a moment. Where had the fuel gone?"
+    },
+    {
+     "ur": "جواب کچھ گھنٹے پہلے، زمین پر تھا۔ جہاز کا fuel gauge خراب تھا۔",
+     "hi": "जवाब कुछ घंटे पहले, ज़मीन पर था। जहाज़ का फ़्यूल गेज ख़राब था।",
+     "en": "The answer lay on the ground, hours before. The plane's fuel gauge was not working."
+    },
+    {
+     "ur": "اسلئے fuel ایک stick ڈال کر ناپا گیا، اور پھر kilo میں بدلنا تھا۔",
+     "hi": "इसलिए फ़्यूल एक स्टिक डालकर नापा गया, और फिर किलो में बदलना था।",
+     "en": "So the fuel was measured with a stick, and then turned into kilos."
+    },
+    {
+     "ur": "یہ Air Canada کا پہلا ایسا جہاز تھا جو kilo میں حساب رکھتا تھا۔",
+     "hi": "ये एयर कनाडा का पहला ऐसा जहाज़ था जो किलो में हिसाब रखता था।",
+     "en": "This new plane was the first in the fleet to count in kilos."
+    },
+    {
+     "ur": "مگر slip پر جو number لکھا تھا، وہ pound کا تھا۔",
+     "hi": "मगर स्लिप पर जो नंबर लिखा था, वो पाउंड का था।",
+     "en": "But the number on the fuel slip was for pounds."
+    },
+    {
+     "ur": "ایک kilo میں دو pound سے زیادہ ہوتے ہیں۔",
+     "hi": "एक किलो में दो पाउंड से ज़्यादा होते हैं।",
+     "en": "One kilo is more than two pounds."
+    },
+    {
+     "ur": "Computer کو بتایا گیا بیس ہزار چار سو kilo۔ Tanks میں تھا صرف نو ہزار دو سو پچاس۔",
+     "hi": "कंप्यूटर को बताया गया बीस हज़ार चार सौ किलो। टैंक में था सिर्फ़ नौ हज़ार दो सौ पचास।",
+     "en": "The computer was told 20,400 kilos. In the tanks there were only 9,250."
+    },
+    {
+     "ur": "حساب دو شہروں میں دو بار ہوا۔ دونوں بار وہی غلطی۔",
+     "hi": "हिसाब दो शहरों में दो बार हुआ। दोनों बार वही ग़लती।",
+     "en": "It was worked out twice, in two cities. Both times with the same mistake."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Fuel in the tanks (kg)",
+      "values": [
+       20400,
+       9250
+      ],
+      "labels": [
+       "In the computer",
+       "In the tanks"
+      ],
+      "unit": "kg"
+     }
+    },
+    {
+     "scene": "archive",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "down",
+   "title_en": "Seventeen Minutes",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جہاز runway سے ٹکرایا، اور اگلا پہیہ اندر مڑ گیا۔",
+     "hi": "जहाज़ रनवे से टकराया, और अगला पहिया अंदर मुड़ गया।",
+     "en": "The plane hit the runway, and the front wheel folded in."
+    },
+    {
+     "ur": "ناک زمین پر رگڑنے لگی، اور جہاز لوگوں سے پہلے رک گیا۔",
+     "hi": "नाक ज़मीन पर रगड़ने लगी, और जहाज़ लोगों से पहले रुक गया।",
+     "en": "The nose scraped along the ground, and the plane stopped before it reached the people."
+    },
+    {
+     "ur": "سترہ minute کی خاموش اڑان، اور کوئی سخت زخمی نہیں ہوا۔",
+     "hi": "सत्रह मिनट की ख़ामोश उड़ान, और कोई सख़्त ज़ख़्मी नहीं हुआ।",
+     "en": "Seventeen minutes of silent flight, and nobody was badly hurt."
+    },
+    {
+     "ur": "Company نے پہلے Pearson کا rank کم کیا، اور Quintal کو دو ہفتے کام سے روک دیا۔",
+     "hi": "कंपनी ने पहले पियरसन का रैंक कम किया, और क्विंटल को दो हफ़्ते काम से रोक दिया।",
+     "en": "The company first lowered Pearson's rank, and sent Quintal home for two weeks."
+    },
+    {
+     "ur": "پھر دوسرے crews کو simulator میں یہی مشکل دی گئی۔ کئی crash ہو گئے۔",
+     "hi": "फिर दूसरे क्रू को सिम्युलेटर में यही मुश्किल दी गई। कई क्रैश हो गए।",
+     "en": "Then other crews got the same trouble in a simulator. Several attempts ended in a crash."
+    },
+    {
+     "ur": "دو سال بعد دونوں کو دنیا کا ایک بڑا award ملا۔",
+     "hi": "दो साल बाद दोनों को दुनिया का एक बड़ा अवॉर्ड मिला।",
+     "en": "Two years later both men received a world award for their flying."
+    },
+    {
+     "ur": "اور وہ جہاز؟ مرمت کے بعد وہ پچیس سال اور اڑتا رہا۔",
+     "hi": "और वो जहाज़? मरम्मत के बाद वो पच्चीस साल और उड़ता रहा।",
+     "en": "And the plane? It was repaired, and flew for 25 more years."
+    },
+    {
+     "ur": "اب بتاؤ: آپ ہوتے تو Pearson کو سزا دیتے، یا award؟",
+     "hi": "अब बताओ: आप होते तो पियरसन को सज़ा देते, या अवॉर्ड?",
+     "en": "So tell us: would you have punished Pearson, or given him the award?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1983",
+        "label": "Engines stop"
+       },
+       {
+        "when": "1985",
+        "label": "World award"
+       },
+       {
+        "when": "2008",
+        "label": "Last flight"
+       }
+      ]
+     }
+    },
+    {
+     "scene": "airplane",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "gimli-no-page",
+   "title_en": "Both Engines Stopped. The Book Had No Page for It",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اکتالیس ہزار feet پر ایک Boeing کے دونوں engines بند ہو گئے۔ Pilots کی کتاب میں اس کا کوئی page نہیں تھا۔",
+     "hi": "इकतालीस हज़ार फ़ीट पर एक बोइंग के दोनों इंजन बंद हो गए। पायलट की किताब में इसका कोई पेज नहीं था।",
+     "en": "At 41,000 feet both engines of a Boeing stopped. The pilots' book had no page for it."
+    },
+    {
+     "ur": "Screens کالی پڑ گئیں۔ بڑا airport بہت دور تھا۔",
+     "hi": "स्क्रीनें काली पड़ गईं। बड़ा एयरपोर्ट बहुत दूर था।",
+     "en": "The screens went dark. The big airport was too far."
+    },
+    {
+     "ur": "اکسٹھ passengers، اور ایک captain: Bob Pearson۔",
+     "hi": "इकसठ पैसेंजर्स, और एक कैप्टन: बॉब पियरसन।",
+     "en": "Sixty-one passengers, and one captain: Bob Pearson."
+    },
+    {
+     "ur": "ہر minute جہاز نیچے آ رہا تھا۔",
+     "hi": "हर मिनट जहाज़ नीचे आ रहा था।",
+     "en": "Every minute the plane came lower."
+    },
+    {
+     "ur": "Co-pilot کو ایک پرانا بند runway یاد آیا۔",
+     "hi": "को-पायलट को एक पुराना बंद रनवे याद आया।",
+     "en": "The co-pilot remembered an old, closed runway."
+    },
+    {
+     "ur": "مگر اس runway پر اب car race ہوتی تھی، اور اسی دن لوگ وہاں جمع تھے۔",
+     "hi": "मगर उस रनवे पर अब कार रेस होती थी, और उसी दिन लोग वहाँ जमा थे।",
+     "en": "But cars now raced on that runway, and that very day people were there."
+    },
+    {
+     "ur": "جہاز بہت اونچا تھا اور بہت تیز۔ دوسرا موقع نہیں تھا۔",
+     "hi": "जहाज़ बहुत ऊँचा था और बहुत तेज़। दूसरा मौक़ा नहीं था।",
+     "en": "The plane was too high and too fast. There was no second try."
+    },
+    {
+     "ur": "Pearson glider اڑانا جانتے تھے۔ انہوں نے Boeing کو ہوا میں ترچھا کر دیا۔",
+     "hi": "पियरसन glider उड़ाना जानते थे। उन्होंने बोइंग को हवा में तिरछा कर दिया।",
+     "en": "Pearson knew how to fly gliders. He turned the Boeing sideways in the air."
+    },
+    {
+     "ur": "سامنے runway تھا، اور اس کے پاس بچے cycles پر۔",
+     "hi": "सामने रनवे था, और उसके पास बच्चे साइकिलों पर।",
+     "en": "Ahead lay the runway, and near it children on bicycles."
+    },
+    {
+     "ur": "آگے کیا ہوا؟ پوری کہانی ہماری film میں ہے۔",
+     "hi": "आगे क्या हुआ? पूरी कहानी हमारी फ़िल्म में है।",
+     "en": "What happened next? The whole story is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 10,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 11,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       50,
+       -92
+      ],
+      "span": 34,
+      "highlight": [
+       "Canada"
+      ],
+      "markers": [
+       {
+        "label": "Gimli",
+        "lat": 50.63,
+        "lon": -97.04,
+        "main": true
+       },
+       {
+        "label": "Montreal",
+        "lat": 45.5,
+        "lon": -73.6
+       },
+       {
+        "label": "Edmonton",
+        "lat": 53.55,
+        "lon": -113.5
+       }
+      ]
+     }
+    },
+    {
+     "scene": "airplane",
+     "cam": 12,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "gimli-wrong-number",
+   "title_en": "The Wrong Number That Emptied a Plane",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک Boeing آدھے سے بھی کم fuel لے کر اڑ گیا، اور اندر کسی کو خبر نہیں تھی۔",
+     "hi": "एक बोइंग आधे से भी कम फ़्यूल लेकर उड़ गया, और अंदर किसी को ख़बर नहीं थी।",
+     "en": "A Boeing took off with less than half its fuel, and nobody on board knew."
+    },
+    {
+     "ur": "سال انیس سو تراسی۔ Canada کا نیا Boeing، جس کا fuel gauge خراب تھا۔",
+     "hi": "साल उन्नीस सौ तिरासी। कनाडा का नया बोइंग, जिसका फ़्यूल गेज ख़राब था।",
+     "en": "The year 1983. A new Boeing in Canada, with a fuel gauge that did not work."
+    },
+    {
+     "ur": "تو fuel ایک stick سے ناپا گیا۔",
+     "hi": "तो फ़्यूल एक स्टिक से नापा गया।",
+     "en": "So the fuel was measured with a stick."
+    },
+    {
+     "ur": "اب اسے kilo میں بدلنا تھا۔",
+     "hi": "अब उसे किलो में बदलना था।",
+     "en": "Now it had to be turned into kilos."
+    },
+    {
+     "ur": "مگر slip پر pound والا number لکھا تھا، اور کسی نے دھیان نہیں دیا۔",
+     "hi": "मगर स्लिप पर पाउंड वाला नंबर लिखा था, और किसी ने ध्यान नहीं दिया।",
+     "en": "But the slip carried the number for pounds, and nobody noticed."
+    },
+    {
+     "ur": "ایک kilo دو pound سے بھی زیادہ ہوتا ہے۔",
+     "hi": "एक किलो दो पाउंड से भी ज़्यादा होता है।",
+     "en": "One kilo is more than two pounds."
+    },
+    {
+     "ur": "Computer میں لکھا گیا بیس ہزار چار سو kilo۔ Tanks میں تھا نو ہزار دو سو پچاس۔",
+     "hi": "कंप्यूटर में लिखा गया बीस हज़ार चार सौ किलो। टैंक में था नौ हज़ार दो सौ पचास।",
+     "en": "The computer was told 20,400 kilos. The tanks held 9,250."
+    },
+    {
+     "ur": "حساب دو بار ہوا، اور دونوں بار وہی جواب آیا۔",
+     "hi": "हिसाब दो बार हुआ, और दोनों बार वही जवाब आया।",
+     "en": "The sum was done twice, and both times it gave the same wrong answer."
+    },
+    {
+     "ur": "پھر اکتالیس ہزار feet پر پہلا alarm بجا۔",
+     "hi": "फिर इकतालीस हज़ार फ़ीट पर पहला अलार्म बजा।",
+     "en": "Then, at 41,000 feet, the first alarm rang."
+    },
+    {
+     "ur": "بتاؤ، آپ نے کبھی ایسی چھوٹی سی غلطی کی ہے جو بہت مہنگی پڑی؟",
+     "hi": "बताओ, आपने कभी ऐसी छोटी सी ग़लती की है जो बहुत महँगी पड़ी?",
+     "en": "Tell us: have you ever made a small mistake that cost you dearly?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "bars",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "title": "Fuel in the tanks (kg)",
+      "values": [
+       20400,
+       9250
+      ],
+      "labels": [
+       "In the computer",
+       "In the tanks"
+      ],
+      "unit": "kg"
+     }
+    },
+    {
+     "scene": "airplane",
+     "cam": 13,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "airplane",
+     "cam": 14,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Pearson",
+   "who": "commander"
+  },
+  {
+   "name": "Quintal",
+   "who": ""
+  }
+ ],
+ "priority": 2
+}

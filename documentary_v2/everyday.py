@@ -16,7 +16,7 @@ def stiff(ur: str) -> str:
 
 
 # Zaib, 31 December 2026: the hook starts inside the event and never tells that all went well ("tape and cardboard saved three men" did).
-ENDING_TOLD = re.compile(r"\b(saved|survived|rescued|alive|unhurt|came (back )?home|got home|reached home|got out)\b", re.I)
+ENDING_TOLD = re.compile(r"\b(saved|survived|rescued|alive|unhurt|came (back )?home|got home|reached home|got out|landed (?!on the moon)|made it (back|down|home))\b", re.I)
 
 
 def weak_hook(line: dict[str, str]) -> str:

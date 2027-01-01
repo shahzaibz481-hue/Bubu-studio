@@ -12,7 +12,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-FIRM = {"हवाई": "ہوائی", "एकदम": "ایک دم", "जिन्होंने": "جنہوں نے", "जिन्होनें": "جنہوں نے", "किन्होंने": "کنہوں نے"}      # one script says Hawaii, the islands, which the writer spells in Latin letters
+FIRM = {"सबसे": "سب سے", "सबको": "سب کو", "सबका": "سب کا", "सबकी": "سب کی", "सबके": "سب کے", "सबने": "سب نے", "ज़्यादातर": "زیادہ تر", "छानबीन": "چھان بین", "ज़िम्मेदार": "ذمہ دار", "ज़िम्मेदारी": "ذمہ داری", "तादाद": "تعداد", "वादा": "وعدہ", "वादे": "وعدے", "ख़ुदकुशी": "خودکشی", "लापता": "لاپتہ", "इस्तीफ़ा": "استعفیٰ", "इस्तीफ़े": "استعفے", "झूठा": "جھوٹا", "झूठे": "جھوٹے", "झूठी": "جھوٹی", "चाहिए": "چاہیے", "शाहजहां": "شاہجہاں", "शाहजहाँ": "شاہجہاں", "हैरानी": "حیرانی", "जमा": "جمع", "इल्म": "علم", "शुरुआती": "شروعاتی", "हवाई": "ہوائی", "एकदम": "ایک دم", "जिन्होंने": "جنہوں نے", "जिन्होनें": "جنہوں نے", "किन्होंने": "کنہوں نے"}      # one script says Hawaii, the islands, which the writer spells in Latin letters
 SPELT = {"उन्होंने": "انہوں نے", "इन्होंने": "انہوں نے", "नज़रअंदाज़": "نظر انداز"} | dict(x.split("=") for x in """इस्तेमाल=استعمال फ़ेल=فیل फ़सल=فصل फ़सलें=فصلیں फ़सलों=فصلوں ख़ौफ़=خوف शेख़ी=شیخی अफ़रा=افرا तफ़री=تفری बेरुख़ी=بے‌رخی असलियत=اصلیت सुझाव=سجھاؤ मसला=مسئلہ मसले=مسئلے बजाय=بجائے एकदम=ایکدم लिक्विड=لیکوئڈ ख़रीद=خرید समुद्र=سمندر समंदर=سمندر गड्ढा=گڑھا गड्ढे=گڑھے भूख=بھوک भूखे=بھوکے झूठ=جھوٹ सरहद=سرحد मज़हब=مذہب मज़हबी=مذہبی लफ़्ज़=لفظ औरत=عورت औरतें=عورتیں औरतों=عورتوں इबादत=عبادت क़ाफ़िला=قافلہ इज़्ज़त=عزت आदत=عادت साहब=صاحب अक्सर=اکثر
 सादा=سادہ हाल=حال हैरत=حیرت इनाम=انعام तोहफ़ा=تحفہ सदर=صدر दिल्ली=دہلی साया=سایہ मज़ा=مزہ अंदाज़ा=اندازہ हिस्सा=حصہ हमला=حملہ हफ़्ता=ہفتہ हिसाब=حساب हिफ़ाज़त=حفاظت हक़ीक़त=حقیقت हुक्म=حکم हाथ=ہاتھ हालत=حالت हादसा=حادثہ हल=حل मौसम=موسم मौत=موت वक़्त=وقت वाक़ई=واقعی वाक़िया=واقعہ वजह=وجہ
 इलाज=علاج इलाक़ा=علاقہ इलाक़े=علاقے इमारत=عمارت इमारतें=عمارتیں उम्र=عمر आम=عام आलम=عالم अरब=عرب अजीब=عجیب अक़्ल=عقل अलावा=علاوہ अमल=عمل अज़ाब=عذاب मालूम=معلوم मुताबिक़=مطابق मतलब=مطلب ख़तरा=خطرہ ख़तरनाक=خطرناک ख़त=خط तूफ़ान=طوفان ताक़त=طاقت ताक़तवर=طاقتور तरफ़=طرف तरह=طرح तरीक़ा=طریقہ तबीयत=طبیعت
@@ -45,12 +45,39 @@ def by_sound(word: str) -> str:
             if nxt == "़": out += DOT.get(ch, C[ch]); i += 1
             else: out += C[ch]
         elif ch in FREE: out += (FREE[ch] if not out else {"आ": "ا", "अ": "", "ई": "ئی", "इ": "ئ", "ए": "ئے", "ओ": "ؤ", "ऊ": "ؤ", "उ": "ؤ", "औ": "ؤ", "ऐ": "ئے", "ऑ": "ا", "ऋ": "ر"}[ch])
+        elif ch == "ु" and nxt and nxt in "आईएओ": out += "و"          # रुई is روئی, धुआँ is دھواں
         elif ch in SIGN: out += SIGN[ch]
-        elif ch == "ं": out += "ں" if i == len(w) - 1 else "ن"
+        elif ch == "ं": out += "ں" if i == len(w) - 1 else "م" if nxt and nxt in "पफबभ" else "ن"
         elif ch == "ः": out += "ہ"
         i += 1
+    if len(w) > 3 and w.endswith("कि"): return out[:-1] + "کہ"          # ताकि, क्योंकि
     if re.search(r"[ेै]$", w): out = out[:-1] + "ے"
     return out.replace("ئےں", "ئیں")
+
+
+ALIKE = str.maketrans({"ص": "س", "ث": "س", "ذ": "ز", "ض": "ز", "ظ": "ز", "ط": "ت", "ح": "ہ", "ع": None, "ق": "ک", "غ": "گ", "ئ": "ی", "ء": None, "آ": "ا", "ۃ": "ہ", "ۓ": "ے", "أ": "ا", "ؤ": "و", "\u200c": None})
+
+
+def sound(ur: str) -> str:
+    """What a word sounds like, so that the same word in two spellings can be found."""
+    s = re.sub("^ع", "ا", ur).translate(ALIKE).replace("خ", "کھ"); s = re.sub("([ای])\\1", r"\1", s); return s[:-1] + "ا" if len(s) > 2 and s.endswith("ہ") else s
+
+
+@functools.lru_cache(maxsize=1)
+def lexicon() -> tuple[frozenset[str], dict[str, str]]:
+    """The 20,000 most used Urdu words as they are really written, and the most used one for each sound."""
+    words = [w for w in (PACKS.parent / "urdu_words.txt").read_text(encoding="utf-8").split("\n")[1:] if w]; by: dict[str, str] = {}
+    for w in words: by.setdefault(sound(w), w)
+    return frozenset(words), by
+
+
+def written(word: str) -> str:
+    """Spelt as it is heard, and then as Urdu really writes it: फ़ायदा is فائدہ, not فایدا."""
+    out = by_sound(word); real, by = lexicon()
+    if out in real or len(out) < 3: return out
+    if found := by.get(sound(out)): return found
+    if len(out) > 4 and out.endswith(("وں", "یں")) and (head := by.get(sound(out[:-2]))) and len(head) > 2: return (head[:-1] if head.endswith(("ہ", "ا")) else head) + out[-2:]
+    return out
 
 
 def pairs(ur: str, hi: str) -> list[tuple[str, str]]:
@@ -116,6 +143,6 @@ def urdu(hi: str, known: dict[str, str] | None = None) -> str:
     def one(w: str) -> str:
         for e in ENDS:          # उसने is اس نے
             if w[:-len(e)] in WHO and w.endswith(e) and (head := known.get(w[:-len(e)])): return f"{head} {known.get(e) or by_sound(e)}"
-        if len(w) > 3 and w.endswith("कर") and w not in NOT_DONE: head = w[:-2]; return ("لے" if head == "ले" else "دے" if head == "दे" else known.get(head) or by_sound(head)) + " کر"      # पहनकर is پہن کر
-        return known.get(w) or by_sound(w)
+        if len(w) > 3 and w.endswith("कर") and w not in NOT_DONE: head = w[:-2]; return ("لے" if head == "ले" else "دے" if head == "दे" else known.get(head) or written(head)) + " کر"      # पहनकर is پہن کر
+        return known.get(w) or written(w)
     return WORD.sub(lambda m: one(plain(m[0])), hi).translate(MARKS)

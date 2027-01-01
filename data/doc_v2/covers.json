@@ -362,5 +362,6 @@
    "सब से दूर",
    "*चीज़"
   ]
- }
+ },
+ "gimli-glider-no-fuel": {"tag": "GIMLI", "lines": ["DONO ENGINE", "*BAND"], "hi": ["दोनों इंजन", "*बंद"]}
 }

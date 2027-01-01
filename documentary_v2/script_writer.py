@@ -41,9 +41,22 @@ REFUSED: list[str] = []      # subjects of the topic bank that could not carry a
 def fresh_grief(art: dict[str, Any], now: datetime) -> bool:
     """A deadly event of the last eight years, or an unsolved loss or crime of the last thirty, is not yet a story: its facts still change, and its families watch."""
     about = f"{art['title']} {art.get('description', '')}"; years = [int(y) for y in re.findall(r"\b20\d\d\b", about)]
-    first = " ".join(x for _, x in art.get("sections", [])[:1])[:900]
-    if years and max(years) > now.year - 30 and re.search(r"disappear|went missing|murder|killing|massacre|shooting|bombing|hijack|abduct|terror", f"{about} {first}", re.I): return True          # families still search, and living people are suspected
-    return bool(years) and max(years) > now.year - 8 and bool(re.search(r"crash|accident|disaster|attack|shooting|bombing|\bwar\b|murder|killing|flood|earthquake|fire\b|sinking|stampede|collapse|flight \d", about, re.I))
+    first = " ".join(x for _, x in art.get("sections", [])[:1])[:1500]; text = f"{about} {first}"
+    if years and max(years) > now.year - 30 and re.search(r"disappear|went missing|murder|killing|massacre|shooting|bombing|hijack|abduct|terror", text, re.I): return True          # families still search, and living people are suspected
+    deadly = bool(re.search(r"crash|accident|disaster|attack|shooting|bombing|\bwar\b|murder|killing|flood|earthquake|fire\b|sinking|sank|capsiz|stampede|collapse|flight \d", text, re.I))
+    return bool(years) and deadly and (max(years) > now.year - 8 or max(years) > now.year - 25 and bool(re.search(r"\b(killed|died|dead|deaths?|deadly|drowned)\b", text, re.I)) and not re.search(r"no (one|deaths|fatalities)|nobody (was killed|died)", text, re.I))
+
+
+CRUEL = re.compile(r"cannibal|anthropophag|human (flesh|meat)|(ate|eat|eating) (the )?(dead|hearts|bodies|corpses)|meat of the dead|eating (?:\w+ ){0,6}(?:corpses|bodies|remains|dead|died)|survival cannib|suicide|(killed|hanged|hanging) (him|her)self|\brap(e|ed|ist)\b|sexual|tortur|genocid|behead|decapitat|dismember", re.I)      # not for all ages, and every platform holds such a film back
+TRADE = re.compile(r"compan|business|\bbank|money|market|found(ed|er)|factory|brand|invest|product|\bsold\b|\bsales?\b|fraud|price|trade|illion|merchant|patent|industr", re.I)
+
+
+def not_for_us(art: dict[str, Any], slug: str) -> str:
+    """A subject that a list names but that is no film for everybody, or none for this day."""
+    first = f"{art['title']} {art.get('description', '')} " + " ".join(x for _, x in art["sections"][:1])[:4000]
+    if m := CRUEL.search(first): return f"not for all ages ({m[0]})"
+    if slug == "business-billionaires" and len(TRADE.findall(first)) < 3: return "no story of business"
+    return ""
 
 
 def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manual: str = "", bank: tuple[str, ...] = ()) -> list[tuple[dict[str, Any], list[dict[str, str]]]]:
@@ -63,6 +76,7 @@ def choose(w: Any, slug: str, history: list[dict[str, Any]], avoided: Any, manua
         except (OSError, ValueError, KeyError): continue      # no answer now is not the subject's fault
         if not art or avoided(art["title"]): continue
         if fresh_grief(art, datetime.now()): log(f"skipped {art['title']}: people still mourn, and courts still ask"); REFUSED.extend([n] if n in bank else []); continue
+        if why := not_for_us(art, slug): log(f"skipped {art['title']}: {why}"); REFUSED.extend([n] if n in bank else []); continue
         size = sum(len(t) for _, t in art["sections"]); second: list[dict[str, str]] = []; cited = len({R.urlparse(u).netloc for u in art["links"] if R.trusted(u)})
         if any(packs.same_subject(art["title"], str(h.get("subject", ""))) for h in history if h.get("status") not in {"failed_qc", "superseded"} and packs.resting(h)): continue
         c = TopicCandidate(art["title"], slug, art["description"], [{"title": "Wikipedia", "url": art["url"]}, {"title": "Cited", "url": art["url"] + "#References"}], {"storytelling": min(100, 50 + size / 900), "verified_sources": min(100, cited * 14), "visual_potential": 90 if art["coordinates"] else 65})
@@ -119,6 +133,7 @@ def line_faults(line: dict[str, Any], allowed: set[str], source: str) -> str:
     en = line["en"].strip()
     if extra := {n for n in R.numbers(en) if n not in allowed}: return f"the number {', '.join(sorted(extra))} is not in the facts"
     if new := [n for n in dict.fromkeys(CAPITAL.findall(en)) if n not in KNOWN and n.lower() not in source]: return f"the name {', '.join(new)} is not in the facts"
+    if CRUEL.search(en): return "not for all ages; leave it out and tell what was done or seen instead"
     if geography.needs_owner(en): return "leave this place out; the owner decides about it"
     if WE.search(re.sub(r"[\"'“].*?[\"'”](?!\w)", "", en)): return "nobody tells this about himself; say who it was, from the facts"
     if packs.VAGUE.search(en): return "it says nothing in particular; name the person, thing, place or number from the facts"
@@ -347,14 +362,25 @@ def fill(w: Any, art: dict[str, Any], chapters: list[dict[str, Any]], least: int
     for c in chapters: c.pop("grown", None)
 
 
+LEANS = re.compile(r"(?:He|She|It|They|His|Her|Its|Their|This|That|These|Those|But|So|Then|And|Now|Go back)\b")          # such a line means nothing without the one before it
+
+
 def longer(lines: list[dict[str, Any]], chapters: list[dict[str, Any]], least: int = 92) -> list[dict[str, Any]]:
     """A Short with too few words takes the next true lines of the chapter that it is closest to, before its last line."""
     mine = stems(" ".join(x["en"] for x in lines))
     for c in sorted(chapters[1:], key=lambda c: -len(mine & stems(" ".join(x["en"] for x in c["lines"])))):
         for x in c["lines"]:
             if count(lines) >= least: return lines
-            if not asks(x) and not told(x, lines) and not retold(x, lines): lines = [*lines[:-1], dict(x), lines[-1]]
+            if not asks(x) and not LEANS.match(x["en"]) and not told(x, lines) and not retold(x, lines): lines = [*lines[:-1], dict(x), lines[-1]]
     return lines
+
+
+def shorten(chapters: list[dict[str, Any]], most: int = packs.MOST - 10) -> None:
+    """A film that got too long loses lines that nothing else needs, from its longest chapters."""
+    while sum(packs.words(c["lines"]) for c in chapters) > most:
+        free = [(packs.words(c["lines"]), packs.words([c["lines"][i]]), c, i) for c in chapters for i in range(1, len(c["lines"]) - 1) if len(c["lines"]) > 4 and not asks(c["lines"][i]) and not asks(c["lines"][i - 1]) and not LEANS.match(c["lines"][i + 1]["en"])]
+        if not free: return
+        _, _, c, i = max(free, key=lambda f: f[:2]); del c["lines"][i]
 
 
 def tidy(chapters: list[dict[str, Any]]) -> None:
@@ -378,6 +404,7 @@ def build(w: Any, slug: str, art: dict[str, Any], second: list[dict[str, str]]) 
     if len(facts) < 8: raise ValueError(f"only {len(facts)} lines with a word for word source")
     for f in art.get("wikidata", {}).get("facts", []): facts.append({"id": len(facts) + 1, **f, "sources": ["wikidata", "wiki"], "status": "established"})
     title_hi = hindustani.speak(w, chapters + shorts, plan["title_en"], art["title"])
+    shorten(chapters)
     if (total := sum(packs.words(c["lines"]) for c in chapters)) < packs.LEAST["film"]: raise ValueError(f"only {total} words, too short for three minutes")
     data = data_shots(art, w, facts)
     if not data: raise ValueError("no map, timeline or chart can be built from verified data")
