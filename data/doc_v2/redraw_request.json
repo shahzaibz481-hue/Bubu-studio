@@ -1,1 +1,31 @@
-{"pid": "doc2-20261225-business-bil-65565d7f", "step": "apply", "scenes": ["map3d", "globe"], "now": 2, "version": 3, "why": "The map now shows Pakistan as the Government of Pakistan does.", "request": 3, "drawn_run": 51943223149}
+{
+ "pid": "doc2-20270101-hidden-world-7f87cbda",
+ "step": "build",
+ "instead": [
+  {
+   "at": 50,
+   "scene": "salt_horses",
+   "cam": 3,
+   "params": {
+    "sky": "day"
+   }
+  },
+  {
+   "at": 144.5,
+   "scene": "salt_mine",
+   "cam": 5
+  },
+  {
+   "at": 148,
+   "scene": "salt_mine",
+   "cam": 5,
+   "params": {
+    "mirror": true
+   }
+  }
+ ],
+ "now": 1,
+ "version": 2,
+ "why": "The horses and the salt bridge are now shown while they are spoken of.",
+ "request": 4
+}

@@ -136,7 +136,7 @@ def spare(words: str, spoken: list[str], film: str, out: list[dict[str, Any]], v
     """The same view for the third time: rather something this sentence, the last ones or the whole film speak of, from a camera that did not show it yet. None when the story has nothing else.
     `own`: the text of this video alone; nothing is shown from a sentence that is still to come."""
     from documentary_v2 import story_set
-    if used.get(view, 0) < 2 and not (view[0] in places.FILLER and sum(n for v, n in used.items() if v[0] in places.FILLER) >= 2): return None          # an hourglass or an archive twice in a film, no more
+    if used.get(view, 0) < (3 if places.view_of(view[0], words) == view[1] else 2) and not (view[0] in places.FILLER and sum(n for v, n in used.items() if v[0] in places.FILLER) >= 2): return None          # an hourglass or an archive twice in a film, no more
     last = out[-1]["params"]["things"][0] if out and out[-1]["scene"] == "story_set" else ""; lines = re.split(r"(?<=[.!?])\s+", own); near = " ".join(spoken[-3:]); here = max([own.find(c) for c in re.split(r"(?<=[.!?])\s+", words) if c] or [0])
     far = {x: here - own.find(x) if own.find(x) <= here else 99999 for x in lines}; often = collections.Counter(n for x in lines for n in story_set.named(x, story_set.year_of(film)))
     for text in (words, near, *sorted(lines, key=far.get)):
@@ -213,7 +213,8 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
             name = own if not words.strip() else here if top < .6 and here in stock else own if top < .6 else here if score.get(here, 0) == top else own if score.get(own, 0) == top else max(score, key=lambda n: score[n]); t = s if name == own else stock[name]; base = t["scene"]; n = places.cameras(name) if base != "terrain" else 4
             named = places.view_of(base, words); last = before.get("cam") if before and before["scene"] == base else None; good = [c for c in range(n) if c != last and (base, c) not in casting.CLOSE] or [t.get("cam", 0) % n]
             kept = {c for rule, c in places.VIEWS.get(base, ()) if re.search(rule, whole, re.I)}          # the view of the bridge waits for the words about the bridge
-            cam = named if named is not None and named != last else min(good, key=lambda c: (used.get((base, c), 0) + (c in kept), (c - s.get("cam", 0)) % n)); p = {k: v for k, v in (t.get("params") or {}).items() if k not in ("fine", "mirror")}
+            across = named is not None and named == last and base in places.MIRROR and (base, named) not in ONE_SIDED and not (len(out) > 1 and out[-2]["scene"] == base and out[-2]["cam"] == named)          # still the bridge: from its other side
+            cam = named if named is not None and (named != last or across) else min(good, key=lambda c: (used.get((base, c), 0) + 2 * (c in kept), (c - s.get("cam", 0)) % n)); p = {k: v for k, v in (t.get("params") or {}).items() if k not in ("fine", "mirror")}
             if fine and base not in packs.DATA_SCENES: p["fine"] = (s.get("params") or {}).get("fine", {}) if name == own else finer.told(base, words)
             if name == own and (s.get("params") or {}).get("sky"): p["sky"] = s["params"]["sky"]
             if base in ("secret_base", "spy_plane"): plane = places.craft(words, p.get("style", plane) if base == "spy_plane" else plane); p["style"] = plane          # the aircraft the story is with stands in its hangar too
@@ -225,7 +226,7 @@ def direct(shots: list[dict[str, Any]], cues: list[dict[str, Any]], fps: int, pa
                 hour_ = finer.hour(words) or p.get("sky") or ("gold", "day")[len(out) // 6 % 2]; land = other["params"]["land"]
                 s = {**{k: v for k, v in s.items() if k != "of"}, "scene": "story_set", "cam": other["cam"], "params": {**other["params"], "sky": hour_, **({"fine": finer.told("castle" if land not in ("table", "room", "mine", "sea") else "pink_salt", words)} if fine else {})}}; out.append(s); before = s; spoken.append(words); continue
             s = {**{k: v for k, v in s.items() if k != "of"}, "scene": base, "cam": cam, "params": p}; used[base, cam] = used.get((base, cam), 0) + 1; here = name
-            if base in places.MIRROR and used[base, cam] % 2 == 0 and (base, cam) not in ONE_SIDED: p["mirror"] = True
+            if across and not before["params"].get("mirror") or not across and base in places.MIRROR and used[base, cam] % 2 == 0 and (base, cam) not in ONE_SIDED: p["mirror"] = True
             if (base, cam) in NEARER and (used[base, cam] - 1) // 2 % 2: p["near"] = 1          # the second time from the other side
         elif not s["scene"].startswith("pic_") and s["scene"] != "face": here = ""
         out.append(s); before = s; spoken.append(words)

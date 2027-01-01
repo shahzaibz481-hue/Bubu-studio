@@ -84,6 +84,7 @@ def told(words: str, chapter: str, film: str) -> dict[str, Any] | None:
     if len(re.findall(r"\bmines?\b|\bminers\b", film, re.I)) >= 4:          # the story plays inside a mine
         if under := next((n for rule, n in BELOW if re.search(rule, words, re.I)), ""): return {"land": "mine", "things": [under], **({"act": "run"} if under == "lib:minecart" and re.search(r"\btrain\b", words, re.I) else {}), **({"rock": "salt"} if len(re.findall(r"\bsalt\b", film, re.I)) >= 4 else {}), "year": year}
         things = tuple(n for n in things if n not in NOT_BELOW)
+    if "bed" in things and re.search(r"\b(?:horses?|camels?|dogs?|cows?|sheep|animals?|elephants?|birds?)\b", words + " " + chapter, re.I): things = tuple(n for n in things if n != "bed")          # a sick horse lies in no hospital bed
     if steam(film) and re.search(r"\bships?\b|on board|\baboard\b", words, re.I) and not any(store()[n]["where"] == "sea" for n in things): things = (*things, "lib:titanic" if year < 1950 else "lib:cargo ship")
     if not things: return None
     x = store(); main = next((n for n in things if x[n]["moves"] in ALIVE), things[0]); rest = [n for n in things if n != main]; kind = x[main]["where"]

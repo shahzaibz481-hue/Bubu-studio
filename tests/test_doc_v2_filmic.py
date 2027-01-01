@@ -175,6 +175,10 @@ class Air(unittest.TestCase):
         self.assertTrue(finer.told(scene, "A blizzard hit the camp.").get("snowfall"))
         for words in ("They walked over old snow.", "The sun was hot.", "There was no blizzard that day."): self.assertFalse(finer.told(scene, words).get("snowfall"), words)
 
+    def test_a_sick_horse_gets_no_bed(self):
+        from documentary_v2 import story_set
+        self.assertNotIn("bed", (story_set.told("The story says that the sick horses began to get well.", "", "Horses.") or {}).get("things", [])); self.assertIn("bed", story_set.told("The sick men lay in a hospital bed.", "", "Men.")["things"])
+
     def test_inside_a_mine_things_stay_inside(self):
         from documentary_v2 import story_set
         film = "The salt mine is old. The mines are deep. This mine has salt and salt and salt. Miners cut it."

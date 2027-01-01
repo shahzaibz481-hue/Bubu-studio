@@ -226,11 +226,17 @@ def download(tag: str, pattern: str, folder: Path) -> None:
 
 
 # ------------------------------------------------------------------ stage 1-5: plan
+def staged(plan: dict[str, Any], pack: dict[str, Any]) -> None:
+    """The cameras of a film: every view follows the words spoken while it stands."""
+    from documentary_v2 import filmic
+    plan.update(filmic=True, shots=filmic.direct(filmic.cover(plan["shots"], plan["lines"], plan["fps"], plan["mode"] == "short"), plan["cues"], plan["fps"], pack, " ".join(x["en"] for x in plan["lines"])))
+
+
 def storyboard_all(pack: dict[str, Any], folder: Path, say: Callable[..., dict[str, Any]]) -> list[dict[str, Any]]:
     from documentary_v2 import filmic, storyboard as B
     jobs = [("main", "main", pack["chapters"], pack["title_en"])] + [(f"short-{i:02d}", "short", [s], s["title_en"]) for i, s in enumerate(pack["shorts"], 1)]; out = []
     for k, (vid, mode, sections, title) in enumerate(jobs):
-        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say, long=mode == "main" and pack.get("long") is True), seed=11 + 100 * k); film = filmic.on(DATA) and bool((pack.get("look") or {}).get("fine")); film and plan.update(filmic=True, shots=filmic.direct(filmic.cover(plan["shots"], plan["lines"], plan["fps"], mode == "short"), plan["cues"], plan["fps"], pack, " ".join(x["en"] for x in plan["lines"]))); plan.update(id=vid, title=title, tint=(pack.get("look") or {}).get("tint")); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
+        plan = B.layout(sections, mode, B.narrate(sections, mode, folder / "audio" / vid, say, long=mode == "main" and pack.get("long") is True), seed=11 + 100 * k); filmic.on(DATA) and bool((pack.get("look") or {}).get("fine")) and staged(plan, pack); plan.update(id=vid, title=title, tint=(pack.get("look") or {}).get("tint")); out.append(plan); print(f"[plan] {vid}: {plan['duration']:.1f}s, {plan['frames']} frames, {len(plan['shots'])} shots, pace {plan['speech_rate']:+d}%", flush=True)
     return out
 
 
