@@ -1,0 +1,758 @@
+{
+  "id": "toyota-a-legacy-of-innovation-and-scandal",
+  "subject": "Toyota",
+  "category_slug": "business-billionaires",
+  "title_en": "Toyota: A Legacy of Innovation and Scandal",
+  "summary_en": "The documentary explores Toyota's evolution from its post-war reconstruction and economic growth to modern-day controversies. It highlights the company's struggle with safety recalls, data falsification, and the complexities of global supply chain accountability.",
+  "keywords": [
+    "Toyota",
+    "Toyota corporate history",
+    "automotive manufacturing scandals",
+    "Toyota safety recalls",
+    "Japanese industrial history",
+    "automotive supply chain issues",
+    "Toyota production challenges"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Toyota",
+      "url": "https://en.wikipedia.org/wiki/Toyota"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.com: Toyota recalls electric cars over concerns about loose wheels",
+      "url": "https://www.bbc.com/news/business-61919424"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Toyota cars were documented to have been used by the Taliban and Somali pirates.",
+      "quote": "Toyota cars were documented to have been used by the Taliban and Somali pirates.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The U.S.-led occupying forces banned passenger car production in Japan.",
+      "quote": "The U.S.-led occupying forces banned passenger car production in Japan.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Toyota was allowed to begin building trucks for civilian use.",
+      "quote": "allowed to begin building trucks for civilian use",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The U.S. military contracted with Toyota to repair its vehicles.",
+      "quote": "contracted with Toyota to repair its vehicles",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Japanese automakers were allowed to resume passenger car production in 1949.",
+      "quote": "allowed to resume passenger car production in 1949",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Severe flooding during the 2011 monsoon season in Thailand affected production bases.",
+      "quote": "Severe flooding during the 2011 monsoon season in Thailand affected Japanese automakers",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The workforce was expected to be reduced from 3,900 to 1,300.",
+      "quote": "The workforce was expected to be reduced from 3,900 to 1,300.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The U.S. National Highway Traffic Safety Administration pressured Toyota to conduct recalls.",
+      "quote": "under pressure from the U.S. National Highway Traffic Safety Administration (NHTSA)",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Toyota first recalled cars to prevent floor mats from sliding into the foot pedal well.",
+      "quote": "to prevent a front driver's side floor mat from sliding into the foot pedal well",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Some crashes were caused by the mechanical sticking of the accelerator pedal.",
+      "quote": "may be caused by possible mechanical sticking of the accelerator pedal",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Nine million cars and trucks worldwide were impacted by the recalls.",
+      "quote": "Approximately nine million cars and trucks worldwide were impacted by the recalls",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "They worked with the Treasury to show them the supply chain in the Middle East.",
+      "quote": "it has worked with the U.S. Treasury to brief them on Toyota's supply chain on the Middle East.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Vehicles in production in Thailand had a notch in the interior panel of the front door.",
+      "quote": "a notch in the interior panel of the front door",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The notch avoided a sharp edge from injuring an occupant when the side airbag deployed.",
+      "quote": "avoided the possibility of the collision creating a sharp edge",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The notch was present on the tested vehicles, but not on vehicles sold to the public.",
+      "quote": "This notch was present on the tested vehicles, but not on vehicles sold to the public",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The test speeds and results of headrest impact tests were falsified.",
+      "quote": "the test speeds and results of headrest impact tests were falsified",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Daihatsu halted shipments of 64 models.",
+      "quote": "Daihatsu halted shipments of 64 models",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ministry of Land, Infrastructure, Transport and Tourism announced its intention to revoke the requirement for mass production of three models.",
+      "quote": "intention to revoke the requirement for mass production of three models",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Hino Motors admitted to selling heavy-duty diesel engines that did not meet standards.",
+      "quote": "Hino Motors admitted to selling heavy-duty diesel engines that did not meet standards.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Toyota sold 2.2 million vehicles with defective smog-control computers.",
+      "quote": "Toyota sold 2.2 million vehicles with defective smog-control computers.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Path of the Machine",
+      "lines": [
+        {
+          "ur": "Record میں آیا ہے کہ Taliban اور Somali pirates نے Toyota کی گاڑیاں use کی تھیں۔",
+          "hi": "रिकॉर्ड में आया है कि तालिबान और सोमाली पायरेट्स ने टोयोटा की गाड़ियां यूज़ की थीं।",
+          "en": "Toyota cars were documented to have been used by the Taliban and Somali pirates."
+        },
+        {
+          "ur": "انیس سو چھبیس میں، Sakichi Toyoda نے ایک machine maker شروع کیا جس کا نام تھا Toyota Industries۔",
+          "hi": "उन्नीस सौ छब्बीस में, साकिची टोयोडा ने एक मशीन मेकर शुरू किया जिसका नाम था टोयोटा इंडस्ट्रीज।",
+          "en": "In 1926, Sakichi Toyoda started a machine maker called Toyota Industries."
+        },
+        {
+          "ur": "Company نے U.S. Treasury کو بتایا کہ ان کی policy بہت strict ہے اور وہ terrorists کو کچھ بھی نہیں بیچتے۔",
+          "hi": "कंपनी ने यू.एस. ट्रेजरी को बताया कि उनकी पॉलिसी बहुत स्ट्रिक्ट है और वो टेररिस्ट्स को कुछ भी नहीं बेचते।",
+          "en": "The company told the U.S. Treasury they have a strict policy against selling to terrorists."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Broken Factory",
+      "lines": [
+        {
+          "ur": "اگست انیس سو پینتالیس میں Allied forces نے Koromo Plant پر بمباری کی۔",
+          "hi": "अगस्त उन्नीस सौ पैंतालीस में एलाइड फोर्सेस ने कोरोमो प्लांट पर बमबारी की।",
+          "en": "The Allied forces bombed the Koromo Plant in August 1945."
+        },
+        {
+          "ur": "U.S. کی occupying forces نے Japan میں passenger cars کی production پر پابندی لگا دی۔",
+          "hi": "यू.एस. की ऑक्युपाइंग फोर्सेस ने जापान में पैसेंजर कार्स की प्रोडक्शन पर पाबंदी लगा दी।",
+          "en": "The U.S.-led occupying forces banned passenger car production in Japan."
+        },
+        {
+          "ur": "Toyota کو civilian use کے لیے trucks بنانا شروع کرنے کی اجازت ملی۔",
+          "hi": "टोयोटा को सिविलियन यूज़ के लिए ट्रक्स बनाना शुरू करने की इजाज़त मिली।",
+          "en": "Toyota was allowed to begin building trucks for civilian use."
+        },
+        {
+          "ur": "بہت سے truck owners اپنے loans نہیں چکا پائے۔",
+          "hi": "बहुत से ट्रक ओनर्स अपने लोन्स नहीं चुका पाए।",
+          "en": "Many truck owners defaulted on their loans."
+        },
+        {
+          "ur": "U.S. military نے اپنے vehicles ٹھیک کرنے کے لیے Toyota کے ساتھ contract کیا۔",
+          "hi": "यू.एस. मिलिट्री ने अपने व्हीकल्स ठीक करने के लिए टोयोटा के साथ कॉन्ट्रैक्ट किया।",
+          "en": "The U.S. military contracted with Toyota to repair its vehicles."
+        },
+        {
+          "ur": "انیس سو سینتالیس تک، U.S. کی priorities economy کو دوبارہ بنانے پر شپھٹ ہو گئیں۔",
+          "hi": "उन्नीस सौ सैंतालीस तक, यू.एस. की प्रायोरिटीज इकोनॉमी को दोबारा बनाने पर शिफ्ट हो गईं।",
+          "en": "By 1947, U.S. priorities shifted to rebuilding the economy."
+        },
+        {
+          "ur": "انیس سو انچاس میں Japanese automakers کو passenger cars کی production پھر سے شروع کرنے کی اجازت ملی۔",
+          "hi": "उन्नीस सौ उनचास में जापानीज ऑटोमेकर्स को पैसेंजर कार्स की प्रोडक्शन फिर से शुरू करने की इजाज़त मिली।",
+          "en": "Japanese automakers were allowed to resume passenger car production in 1949."
+        },
+        {
+          "ur": "Bank of Japan نے Toyota کو bail out کر دیا۔",
+          "hi": "बैंक ऑफ़ जापान ने टोयोटा को बेल आउट कर दिया।",
+          "en": "The Bank of Japan bailed out Toyota."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Broken Supply",
+      "lines": [
+        {
+          "ur": "دو ہزار گیارہ میں، Tōhoku earthquake Japan میں آیا۔",
+          "hi": "दो हज़ार ग्यारह में, टीōहोकू अर्थक्वेक जापान में आया।",
+          "en": "In 2011, the Tōhoku earthquake hit Japan."
+        },
+        {
+          "ur": "tsunami کی وجہ سے supplier base پوری طرح سے خراب ہو گیا۔",
+          "hi": "सुनामी की वजह से सप्लायर बेस पूरी तरह से ख़राब हो गया।",
+          "en": "The tsunami disrupted the supplier base."
+        },
+        {
+          "ur": "Thailand میں دو ہزار گیارہ کے monsoon season کے دوران بھاری باڑھ آئی، جس سے production bases پر اثر پڑا۔",
+          "hi": "थाईलैंड में दो हज़ार ग्यारह के मानसून सीजन के दौरान भारी बाढ़ आई, जिससे प्रोडक्शन बेसेस पर असर पड़ा।",
+          "en": "Severe flooding during the 2011 monsoon season in Thailand affected production bases."
+        },
+        {
+          "ur": "دو ہزار چودہ تک، company نے Australian market سے ہاتھ کھینچ لیے۔",
+          "hi": "दो हज़ार चौदह तक, कंपनी ने ऑस्ट्रेलियन बाज़ार से हाथ खींच लिए।",
+          "en": "By 2014, the company pulled out of the Australian market."
+        },
+        {
+          "ur": "امید تھی کہ workforce کو تین ہزار نو سو سے گھٹا کر ایک ہزار تین سو کر دیا جائےگا۔",
+          "hi": "उम्मीद थी कि वर्कफोर्स को तीन हज़ार नौ सौ से घटाकर एक हज़ार तीन सौ कर दिया जाएगा।",
+          "en": "The workforce was expected to be reduced from 3,900 to 1,300."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Hidden Smoke",
+      "lines": [
+        {
+          "ur": "Toyota نے بائیس لاکھ ایسی vehicles بیچیں جن میں smog-control کے computers خراب تھے۔",
+          "hi": "टोयोटा ने बाईस लाख ऐसी व्हीकल्स बेचीं जिनमें स्मॉग-कंट्रोल के कंप्यूटर्स ख़राब थे।",
+          "en": "Toyota sold 2.2 million vehicles with defective smog-control computers."
+        },
+        {
+          "ur": "پھر government نے ان reports کے لیے اب تک کی سب سے بڑی civil penalty لگا دی۔",
+          "hi": "फिर गवर्नमेंट ने इन रिपोर्ट्स के लिए अब तक की सबसे बड़ी सिविल पेनल्टी लगा दी।",
+          "en": "The government then issued the biggest civil penalty ever for these reports."
+        },
+        {
+          "ur": "ایک subsidiary نے مانا کہ انہوں نے ایک دشک سے زیادہ وقت تک test data کے ساتھ چھیڑچھاڑ کی۔",
+          "hi": "एक सबसिडियरी ने माना कि उन्होंने एक दशक से ज़्यादा वक़्त तक टेस्ट डेटा के साथ छेड़छाड़ की।",
+          "en": "A subsidiary admitted to faking test data for over a decade."
+        },
+        {
+          "ur": "Hino Motors نے مانا کہ انہوں نے heavy-duty diesel engines بیچے جو standards پر پورے نہیں اترتے تھے۔",
+          "hi": "हिनो मोटर्स ने माना कि उन्होंने हेवी-ड्यूटी डीजल इंजन बेचे जो स्टैंडर्ड्स पर पूरे नहीं उतरते थे।",
+          "en": "Hino Motors admitted to selling heavy-duty diesel engines that did not meet standards."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Workforce Reduction",
+            "values": [
+              3900,
+              1300
+            ],
+            "labels": [
+              "Original Workforce",
+              "Reduced Workforce"
+            ],
+            "unit": ""
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Acceleration Crisis",
+      "lines": [
+        {
+          "ur": "دو ہزار نو میں، drivers نے report کیا کہ ان کی cars میں اچانک سے speed بڑھ رہی تھی۔",
+          "hi": "दो हज़ार नौ में, ड्राइवर्स ने रिपोर्ट किया कि उनकी कार्स में अचानक से स्पीड बढ़ रही थी।",
+          "en": "In 2009, drivers reported that their cars experienced unintended acceleration."
+        },
+        {
+          "ur": "U.S. National Highway Traffic Safety Administration نے Toyota پر pressure ڈالا کہ وہ recalls کریں۔",
+          "hi": "यू.एस. नेशनल हाईवे ट्रैफिक सेफ्टी एडमिनिस्ट्रेशन ने टोयोटा पर प्रेशर डाला कि वो रिकॉल्स करें।",
+          "en": "The U.S. National Highway Traffic Safety Administration pressured Toyota to conduct recalls."
+        },
+        {
+          "ur": "Toyota نے پہلے cars کو اسلئے recall کیا تاکہ floor mats foot pedal کے پاس نہ پھسلیں۔",
+          "hi": "टोयोटा ने पहले कार्स को इसलिए रिकॉल किया ताकि फ्लोर मैट्स फ़ुट पेडल के पास न फिसलें।",
+          "en": "Toyota first recalled cars to prevent floor mats from sliding into the foot pedal well."
+        },
+        {
+          "ur": "کچھ crashes کی وجہ accelerator pedal کا mechanical روپ سے چپک جانا تھا۔",
+          "hi": "कुछ क्रैशेस की वजह एक्सेलेरेटर पेडल का मैकेनिकल रूप से चिपक जाना था।",
+          "en": "Some crashes were caused by the mechanical sticking of the accelerator pedal."
+        },
+        {
+          "ur": "دنیا بھر میں نوے لاکھ cars اور trucks پر ان recalls کا اثر ہوا۔",
+          "hi": "दुनिया भर में नब्बे लाख कार्स और ट्रक्स पर इन रिकॉल्स का असर हुआ।",
+          "en": "Nine million cars and trucks worldwide were impacted by the recalls."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1936",
+                "label": "First Passenger Car"
+              },
+              {
+                "when": "1937",
+                "label": "Toyota Company Founded"
+              },
+              {
+                "when": "1997",
+                "label": "First Prius Introduced"
+              },
+              {
+                "when": "2012",
+                "label": "Production Record Set"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Trucks of War",
+      "lines": [
+        {
+          "ur": "دو ہزار پندرہ میں، U.S. کے officials نے Toyota سے ایک سوال پوچھا۔",
+          "hi": "दो हज़ार पंद्रह में, यू.एस. के ऑफिशियल्स ने टोयोटा से एक सवाल पूछा।",
+          "en": "In 2015, U.S. officials asked Toyota a question."
+        },
+        {
+          "ur": "Islamic State کے پاس بہت سارے Toyota trucks تھے۔",
+          "hi": "इस्लामिक स्टेट के पास बहुत सारे टोयोटा ट्रक्स थे।",
+          "en": "The Islamic State was in possession of many Toyota trucks."
+        },
+        {
+          "ur": "Toyota کے representatives نے کہا کہ company کی ایک strict policy ہے کہ وہ ان لوگوں کو گاڑیاں نہیں بیچتی جو انہیں آتنکی کاموں کے لیے use کر سکیں۔",
+          "hi": "टोयोटा के रिप्रेजेंटेटिव्स ने कहा कि कंपनी की एक स्ट्रिक्ट पॉलिसी है कि वो उन लोगों को गाड़ियां नहीं बेचती जो उन्हें आतंकी कामों के लिए यूज़ कर सकें।",
+          "en": "Toyota representatives said the company has a strict policy to not sell vehicles to people who may use them for terrorist activities."
+        },
+        {
+          "ur": "Toyota نے officials کو بتایا کہ وہ aftermarket sales کو track نہیں کر سکتے۔",
+          "hi": "टोयोटा ने ऑफिशियल्स को बताया कि वो आफ्टरमार्केट सेल्स को ट्रैक नहीं कर सकते।",
+          "en": "Toyota told officials it cannot track aftermarket sales."
+        },
+        {
+          "ur": "انہوں نے Middle East میں supply chain دکھانے کے لیے Treasury کے ساتھ کام کیا۔",
+          "hi": "उन्होंने मिडल ईस्ट में सप्लाई चेन दिखाने के लिए ट्रेजरी के साथ काम किया।",
+          "en": "They worked with the Treasury to show them the supply chain in the Middle East."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Falsified Safety",
+      "lines": [
+        {
+          "ur": "Thailand میں production والے vehicles کے front door کے اندرونی حصے میں ایک notch تھا۔",
+          "hi": "थाईलैंड में प्रोडक्शन वाले व्हीकल्स के फ्रंट डोर के अंदरूनी हिस्से में एक नॉच था।",
+          "en": "Vehicles in production in Thailand had a notch in the interior panel of the front door."
+        },
+        {
+          "ur": "جب side airbag کھلتا، تو یہ notch کسی passenger کو sharp edge سے چوٹ لگنے سے بچاتا تھا۔",
+          "hi": "जब साइड एयरबैग खुलता, तो ये नॉच किसी पैसेंजर को शार्प एज से चोट लगने से बचाता था।",
+          "en": "The notch avoided a sharp edge from injuring an occupant when the side airbag deployed."
+        },
+        {
+          "ur": "یہ notch tested vehicles میں تو تھا، لیکن پبلک کو بکنے والے vehicles میں نہیں تھا۔",
+          "hi": "ये नॉच टेस्टेड व्हीकल्स में तो था, लेकिन पब्लिक को बिकने वाले व्हीकल्स में नहीं था।",
+          "en": "The notch was present on the tested vehicles, but not on vehicles sold to the public."
+        },
+        {
+          "ur": "headrest impact tests کی speeds اور results کو falsify کر دیا گیا تھا۔",
+          "hi": "हेडरेस्ट इम्पैक्ट टेस्ट्स की स्पीड्स और रिजल्ट्स को फॉल्सिफाई कर दिया गया था।",
+          "en": "The test speeds and results of headrest impact tests were falsified."
+        },
+        {
+          "ur": "Daihatsu نے چونسٹھ models کی shipments روک دیں۔",
+          "hi": "डाइहात्सु ने चौंसठ मॉडल्स की शिपमेंट्स रोक दीं।",
+          "en": "Daihatsu halted shipments of 64 models."
+        },
+        {
+          "ur": "Ministry of Land، Infrastructure، Transport and Tourism نے تین models کی mass production کی requirement کو ختم کرنے کا ارادہ بتایا۔",
+          "hi": "मिनिस्ट्री ऑफ़ लैंड, इन्फ्रास्ट्रक्चर, ट्रांसपोर्ट एंड टूरिझम ने तीन मॉडल्स की मास प्रोडक्शन की रिक्वायरमेंट को ख़त्म करने का इरादा बताया।",
+          "en": "The Ministry of Land, Infrastructure, Transport and Tourism announced its intention to revoke the requirement for mass production of three models."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-secret-cost-of-a-defective-car",
+      "title_en": "The Secret Cost of a Defective Car",
+      "lines": [
+        {
+          "ur": "حکومت نے defective computers کی رپورٹس کی وجہ سے اب تک کا سب سے بڑا civil penalty لگایا۔",
+          "hi": "सरकार ने डिफेक्टिव कंप्यूटर्स की रिपोर्ट्स की वजह से अब तक का सबसे बड़ा सिविल पेनल्टी लगाया।",
+          "en": "A government issued the biggest civil penalty ever for reports of defective computers."
+        },
+        {
+          "ur": "Toyota نے بائیس لاکھ ایسی vehicles بیچیں جن میں smog-control کے خراب computers تھے۔",
+          "hi": "टोयोटा ने बाईस लाख ऐसी व्हीकल्स बेचीं जिनमें स्मॉग-कंट्रोल के ख़राब कंप्यूटर्स थे।",
+          "en": "Toyota sold 2.2 million vehicles with defective smog-control computers."
+        },
+        {
+          "ur": "دنیا بھر میں نوے لاکھ cars اور trucks recalls سے پربھاوت ہوئیں۔",
+          "hi": "दुनिया भर में नब्बे लाख कार्स और ट्रक्स रिकॉल्स से प्रभावित हुईं।",
+          "en": "Nine million cars and trucks worldwide were impacted by the recalls."
+        },
+        {
+          "ur": "Hino Motors نے مانا کہ انہوں نے heavy-duty diesel engines بیچے جو standards پر کھرے نہیں اترتے تھے۔",
+          "hi": "हिनो मोटर्स ने माना कि उन्होंने हेवी-ड्यूटी डीजल इंजन बेचे जो स्टैंडर्ड्स पर खरे नहीं उतरते थे।",
+          "en": "Hino Motors admitted to selling heavy-duty diesel engines that did not meet standards."
+        },
+        {
+          "ur": "دو ہزار نو میں، drivers نے بتایا کہ ان کی cars اچانک سے تیز ہونے لگیں۔",
+          "hi": "दो हज़ार नौ में, ड्राइवर्स ने बताया कि उनकी कार्स अचानक से तेज़ होने लगीं।",
+          "en": "In 2009, drivers reported that their cars experienced unintended acceleration."
+        },
+        {
+          "ur": "U.S. National Highway Traffic Safety Administration نے Toyota پر pressure ڈالا کہ وہ recalls کریں۔",
+          "hi": "यू.एस. नेशनल हाईवे ट्रैफिक सेफ्टी एडमिनिस्ट्रेशन ने टोयोटा पर प्रेशर डाला कि वो रिकॉल्स करें।",
+          "en": "The U.S. National Highway Traffic Safety Administration pressured Toyota to conduct recalls."
+        },
+        {
+          "ur": "Toyota نے پہلے cars کو اسلئے recall کیا تاکہ floor mats پھسل کر foot pedal کے پاس نہ آ جائیں۔",
+          "hi": "टोयोटा ने पहले कार्स को इसलिए रिकॉल किया ताकि फ्लोर मैट्स फिसल कर फ़ुट पेडल के पास न आ जाएं।",
+          "en": "Toyota first recalled cars to prevent floor mats from sliding into the foot pedal well."
+        },
+        {
+          "ur": "ایک subsidiary نے مانا کہ انہوں نے ایک دشک سے زیادہ وقت تک test data کے ساتھ چھیڑچھاڑ کی۔",
+          "hi": "एक सबसिडियरी ने माना कि उन्होंने एक दशक से ज़्यादा वक़्त तक टेस्ट डेटा के साथ छेड़छाड़ की।",
+          "en": "A subsidiary admitted to faking test data for over a decade."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-hidden-truth-behind-the-safety-tests",
+      "title_en": "The Hidden Truth Behind the Safety Tests",
+      "lines": [
+        {
+          "ur": "tested vehicles میں تو وہ notch تھا، لیکن جو گاڑیاں پبلک کو بیچی گئیں، ان میں نہیں تھا۔",
+          "hi": "टेस्टेड व्हीकल्स में तो वो नॉच था, लेकिन जो गाड़ियां पब्लिक को बेची गईं, उनमें नहीं था।",
+          "en": "The notch was present on the tested vehicles, but not on vehicles sold to the public."
+        },
+        {
+          "ur": "Toyota نے یہ گاڑیاں بنائی تھیں۔",
+          "hi": "टोयोटा ने ये गाड़ियां बनाई थीं।",
+          "en": "Toyota produced the vehicles."
+        },
+        {
+          "ur": "یہ tests headrest پر لگنے والے وار اور crash کی speed کے لیے تھے۔",
+          "hi": "ये टेस्ट्स हेडरेस्ट पर लगने वाले वार और क्रैश की स्पीड के लिए थे।",
+          "en": "The tests were for headrest impacts and crash speeds."
+        },
+        {
+          "ur": "Ministry of Land نے ایلان کیا کہ وہ production requirements کو واپس لے لیگا۔",
+          "hi": "मिनिस्ट्री ऑफ़ लैंड ने ऐलान किया कि वो प्रोडक्शन रिक्वायरमेंट्स को वापस ले लेगा।",
+          "en": "The Ministry of Land announced it would revoke production requirements."
+        },
+        {
+          "ur": "Thailand میں جو گاڑیاں بن رہی تھیں، ان کے front door کے اندرونی حصے میں ایک notch تھا۔",
+          "hi": "थाईलैंड में जो गाड़ियां बन रही थीं, उनके फ्रंट डोर के अंदरूनी हिस्से में एक नॉच था।",
+          "en": "Vehicles in production in Thailand had a notch in the interior panel of the front door."
+        },
+        {
+          "ur": "وہ notch اسلئے تھا تاکہ side airbag deploy ہوتے وقت کوئی تیز کنارہ اندر بیٹھے انسان کو چوٹ نہ پہنچائے۔",
+          "hi": "वो नॉच इसलिए था ताकि साइड एयरबैग डिप्लॉय होते वक़्त कोई तेज़ किनारा अंदर बैठे इंसान को चोट न पहुंचाए।",
+          "en": "The notch avoided a sharp edge from injuring an occupant when the side airbag deployed."
+        },
+        {
+          "ur": "Toyota نے بائیس لاکھ ایسی گاڑیاں بیچیں جن میں defective smog-control computers تھے۔",
+          "hi": "टोयोटा ने बाईस लाख ऐसी गाड़ियां बेचीं जिनमें डिफेक्टिव स्मॉग-कंट्रोल कंप्यूटर्स थे।",
+          "en": "Toyota sold 2.2 million vehicles with defective smog-control computers."
+        },
+        {
+          "ur": "Daihatsu نے چونسٹھ models کی shipments روک دیں۔",
+          "hi": "डाइहात्सु ने चौंसठ मॉडल्स की शिपमेंट्स रोक दीं।",
+          "en": "Daihatsu halted shipments of 64 models."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
