@@ -1182,7 +1182,7 @@
     "2027-01-01": {
       "youtube": {
         "videos": 18,
-        "views": 246,
+        "views": 257,
         "likes": 6,
         "comments": 0,
         "shares": 0,
@@ -1191,12 +1191,12 @@
       },
       "tiktok": {
         "videos": 47,
-        "views": 1409,
+        "views": 1412,
         "likes": 23,
         "comments": 0,
         "shares": 4,
         "watch_minutes": null,
-        "followers": 170
+        "followers": 171
       },
       "instagram": {
         "videos": 43,
@@ -1209,11 +1209,11 @@
       },
       "facebook": {
         "videos": 13,
-        "views": 614,
+        "views": 634,
         "likes": 1,
         "comments": 6,
         "shares": null,
-        "watch_minutes": 36.9,
+        "watch_minutes": 38.7,
         "followers": 1020
       }
     }
