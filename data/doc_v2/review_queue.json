@@ -39566,5 +39566,3722 @@
     ],
     "approved_at": "2027-01-01T03:14:56.891145+00:00",
     "approved_by": "shahzaibz481-hue"
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "main_production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "pack_id": "khewra-salt-mine-secret",
+    "mode": "main",
+    "title": "Khewra: The Sea Inside a Mountain",
+    "on_screen_language": "English",
+    "summary": "Under a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 227.46,
+    "size_mb": 90.34,
+    "output_resolution": "1920x1080",
+    "native_resolution": "1920x1080",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 5459,
+      "machine_minutes": 1936
+    },
+    "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/main.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/main.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/main.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/main_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/main_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/main_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/main_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The tunnels of the mine are about 40 km long in total",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is the second largest salt mine in the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The story says the horses of Alexander's army found the salt by licking the stones in 326 BC",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The mine has nineteen storeys, eleven of them below ground",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Only half of the salt is mined, the other half stays to hold up what is above",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The engineer H. Warth developed the main tunnel in 1872",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The output reported in 2003 was 385,000 tons a year, enough for another 350 years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The Assembly Hall is 75 metres high and the salt bridge has no pillars over a pond 25 metres deep",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 250,000 people visit every year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature inside stays about 18 degrees all year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The salt was laid down in the Ediacaran to early Cambrian, more than 500 million years ago",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [
+      {
+        "start": 0.0,
+        "title": "The Horses Found It"
+      },
+      {
+        "start": 33.8,
+        "title": "The Stone They Licked"
+      },
+      {
+        "start": 64.7,
+        "title": "Salt for the Kings"
+      },
+      {
+        "start": 95.8,
+        "title": "Never Take It All"
+      },
+      {
+        "start": 128.9,
+        "title": "A City Made of Salt"
+      },
+      {
+        "start": 163.2,
+        "title": "Enough for 350 Years"
+      },
+      {
+        "start": 191.9,
+        "title": "You Are Eating a Sea"
+      }
+    ],
+    "seo": {
+      "youtube": {
+        "title": "पाकिस्तान के पहाड़ के अंदर नमक का शहर! | Khewra Salt Mine Urdu Hindi Documentary",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "hindi": "पाकिस्तान के पहाड़ के अंदर नमक का शहर! | Khewra Salt Mine Urdu Hindi Documentary"
+        },
+        "description": "Nineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nNarration: Urdu. Subtitles: English.\n\nChapters\n0:00 The Horses Found It\n0:33 The Stone They Licked\n1:04 Salt for the Kings\n1:35 Never Take It All\n2:08 A City Made of Salt\n2:43 Enough for 350 Years\n3:11 You Are Eating a Sea\n\nHave you ever been to Khewra? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary #Documentary #HimalayanPinkSalt #Khewra\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Khewra: The Sea Inside a Mountain #Shorts",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain #Shorts",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain #Shorts"
+        },
+        "description": "Nineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nHave you ever been to Khewra? Tell us in the comments.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#Shorts #KhewraSaltMine #UrduDocumentary #HimalayanPinkSalt\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Pahaar ke andar unnees manzilen, aur poore pahaar ko sirf namak ne utha rakha hai! | Khewra Salt Mine: Khewra: The Sea Inside a Mountain\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nKya aap kabhi khewra gaye hain? Comment mein batao.\nRoz ek nayi kahani ke liye follow karo.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Pahaar ke andar unnees manzilen, aur poore pahaar ko sirf namak ne utha rakha hai! | Khewra Salt Mine: Khewra: The Sea Inside a Mountain\n\nNineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nKya aap kabhi khewra gaye hain? Comment mein batao.\nFollow for a new documentary every day.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Khewra: The Sea Inside a Mountain",
+        "caption": "Pahaar ke andar unnees manzilen, aur poore pahaar ko sirf namak ne utha rakha hai!\n\nNineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nKya aap kabhi khewra gaye hain? Comment mein batao.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "hindi",
+      "subject": "Khewra Salt Mine",
+      "searches": [
+        "khewra salt mine",
+        "khewra salt mine documentary",
+        "khewra salt mine video pakistan",
+        "khewra salt mine video",
+        "khewra salt mine history in urdu",
+        "khewra salt mine video in urdu",
+        "khewra salt mine pakistan"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        },
+        {
+          "name": "Chapters start at 0:00",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1920x1080",
+      "output_resolution": "1920x1080",
+      "duration_seconds": 227.46,
+      "render_engine": "blender_3d",
+      "is_main_production": true,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": true,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/main/main.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 90.34 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_3_to_4_min",
+          "passed": true,
+          "detail": "Detected 227.46s; required 180-240s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1920x1080; required 1920x1080.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_srt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_en_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_hi_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "translation_complete",
+          "passed": true,
+          "detail": "All requested translations complete.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 2+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=56/56; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Data-driven graphics declared present.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "5459 of 5459 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "147 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.2 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "78 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "95% of the script recognised by independent speech recognition",
+          "severity": "error"
+        },
+        {
+          "name": "own_pictures",
+          "passed": true,
+          "detail": "7% of the pictures look like an earlier film (Lake Vostok: The Lake Buried Under 4 km of Ice)",
+          "severity": "error"
+        },
+        {
+          "name": "modelled_3d",
+          "passed": true,
+          "detail": "79% of the running time is modelled 3D, the rest photographs of the subject shown in 3D space",
+          "severity": "error"
+        },
+        {
+          "name": "director_hook",
+          "passed": true,
+          "detail": "The story starts after 0.7s: \"Nineteen storeys inside a mountain, and only salt holds the mountain up!\"",
+          "severity": "warning"
+        },
+        {
+          "name": "director_cutting",
+          "passed": true,
+          "detail": "56 shots, 4.1s each on average, the longest 7.5s",
+          "severity": "warning"
+        },
+        {
+          "name": "director_no_repeats",
+          "passed": true,
+          "detail": "1 of 56 shots show a view for the third time or more",
+          "severity": "warning"
+        },
+        {
+          "name": "director_no_filler",
+          "passed": true,
+          "detail": "0% of the time shows places that fit any story",
+          "severity": "warning"
+        },
+        {
+          "name": "director_people",
+          "passed": false,
+          "detail": "0 shots with a person who acts",
+          "severity": "warning"
+        },
+        {
+          "name": "director_chapters_pull",
+          "passed": true,
+          "detail": "2 chapters end on an open question",
+          "severity": "warning"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Khewra Salt Mines Pakistan (206)",
+        "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mines_Pakistan_(206).jpg"
+      },
+      {
+        "title": "SaltMosque",
+        "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:SaltMosque.JPG"
+      },
+      {
+        "title": "Khewra Salt Mine - Mined area from Mughal Times",
+        "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Mined_area_from_Mughal_Times.jpg"
+      },
+      {
+        "title": "KhewRa Mines Salt and Water",
+        "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KhewRa_Mines_Salt_and_Water.jpg"
+      },
+      {
+        "title": "Swike A Jewel in Salt Range (8064410107)",
+        "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Swike_A_Jewel_in_Salt_Range_(8064410107).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15484694895)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15484694895).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15298100577)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15298100577).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15481534241)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15481534241).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15297894690)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15297894690).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "tall_video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/facebook.mp4",
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2027-01-01T22:03:14.887006+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-7f87cbda-part-01",
+    "main_production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "pack_id": "khewra-salt-mine-secret",
+    "mode": "clip",
+    "title": "Khewra: The Sea Inside a Mountain | Part 1/6",
+    "part": 1,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Under a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 40.17,
+    "size_mb": 27.78,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 964,
+      "machine_minutes": 1936
+    },
+    "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-01.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-01.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-01.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-01_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-01_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-01_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-01_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The tunnels of the mine are about 40 km long in total",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is the second largest salt mine in the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The story says the horses of Alexander's army found the salt by licking the stones in 326 BC",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The mine has nineteen storeys, eleven of them below ground",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Only half of the salt is mined, the other half stays to hold up what is above",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The engineer H. Warth developed the main tunnel in 1872",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The output reported in 2003 was 385,000 tons a year, enough for another 350 years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The Assembly Hall is 75 metres high and the salt bridge has no pillars over a pond 25 metres deep",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 250,000 people visit every year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature inside stays about 18 degrees all year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The salt was laid down in the Ediacaran to early Cambrian, more than 500 million years ago",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary"
+        },
+        "description": "Nineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary #Documentary #HimalayanPinkSalt #Khewra\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Khewra: The Sea Inside a Mountain #Shorts",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain #Shorts",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain #Shorts"
+        },
+        "description": "Nineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#Shorts #KhewraSaltMine #UrduDocumentary #HimalayanPinkSalt\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Khewra Salt Mine: The Horses Found It | Part 1/6\n\nNineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 2: The Stone They Licked.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Pahaar ke andar unnees manzilen, aur poore pahaar ko sirf namak ne utha rakha hai! | Khewra Salt Mine: The Horses Found It | Part 1/6\n\nNineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nFollow so you do not miss Part 2: The Stone They Licked.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Khewra: The Sea Inside a Mountain | Part 1/6",
+        "caption": "Pahaar ke andar unnees manzilen, aur poore pahaar ko sirf namak ne utha rakha hai!\n\nNineteen storeys inside a mountain, and only salt holds the mountain up!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\n\nپہاڑ کے اندر انیس منزلیں، اور پورے پہاڑ کو صرف نمک نے اٹھا رکھا ہے!\nपहाड़ के अंदर उन्नीस मंज़िलें, और पूरे पहाड़ को सिर्फ़ नमक ने उठा रखा है!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Khewra Salt Mine",
+      "searches": [
+        "khewra salt mine",
+        "khewra salt mine documentary",
+        "khewra salt mine video pakistan",
+        "khewra salt mine video",
+        "khewra salt mine history in urdu",
+        "khewra salt mine video in urdu",
+        "khewra salt mine pakistan"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 40.17,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-01/part-01.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 27.78 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 40.17s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "964 of 964 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "30 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.02s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.0 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "16 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Khewra Salt Mines Pakistan (206)",
+        "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mines_Pakistan_(206).jpg"
+      },
+      {
+        "title": "SaltMosque",
+        "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:SaltMosque.JPG"
+      },
+      {
+        "title": "Khewra Salt Mine - Mined area from Mughal Times",
+        "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Mined_area_from_Mughal_Times.jpg"
+      },
+      {
+        "title": "KhewRa Mines Salt and Water",
+        "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KhewRa_Mines_Salt_and_Water.jpg"
+      },
+      {
+        "title": "Swike A Jewel in Salt Range (8064410107)",
+        "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Swike_A_Jewel_in_Salt_Range_(8064410107).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15484694895)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15484694895).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15298100577)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15298100577).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15481534241)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15481534241).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15297894690)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15297894690).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2027-01-01T22:03:14.920620+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-7f87cbda-part-02",
+    "main_production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "pack_id": "khewra-salt-mine-secret",
+    "mode": "clip",
+    "title": "Khewra: The Sea Inside a Mountain | Part 2/6",
+    "part": 2,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Under a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 46.38,
+    "size_mb": 27.73,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1113,
+      "machine_minutes": 1936
+    },
+    "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-02.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-02.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-02.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-02_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-02_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-02_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-02_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The tunnels of the mine are about 40 km long in total",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is the second largest salt mine in the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The story says the horses of Alexander's army found the salt by licking the stones in 326 BC",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The mine has nineteen storeys, eleven of them below ground",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Only half of the salt is mined, the other half stays to hold up what is above",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The engineer H. Warth developed the main tunnel in 1872",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The output reported in 2003 was 385,000 tons a year, enough for another 350 years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The Assembly Hall is 75 metres high and the salt bridge has no pillars over a pond 25 metres deep",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 250,000 people visit every year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature inside stays about 18 degrees all year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The salt was laid down in the Ediacaran to early Cambrian, more than 500 million years ago",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary"
+        },
+        "description": "The horses were tired, and some of them were sick.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nگھوڑے تھکے ہوئے تھے، اور کچھ بیمار بھی تھے۔\nघोड़े थके हुए थे, और कुछ बीमार भी थे।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary #Documentary #HimalayanPinkSalt #Khewra\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Khewra: The Sea Inside a Mountain #Shorts",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain #Shorts",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain #Shorts"
+        },
+        "description": "The horses were tired, and some of them were sick.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nگھوڑے تھکے ہوئے تھے، اور کچھ بیمار بھی تھے۔\nघोड़े थके हुए थे, और कुछ बीमार भी थे।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#Shorts #KhewraSaltMine #UrduDocumentary #HimalayanPinkSalt\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Khewra Salt Mine: The Stone They Licked | Part 2/6\n\nThe horses were tired, and some of them were sick.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 3: Never Take It All.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Ghore thake hue the, aur kuch beemaar bhi the. | Khewra Salt Mine: The Stone They Licked | Part 2/6\n\nThe horses were tired, and some of them were sick.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nگھوڑے تھکے ہوئے تھے، اور کچھ بیمار بھی تھے۔\nघोड़े थके हुए थे, और कुछ बीमार भी थे।\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow so you do not miss Part 3: Never Take It All.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Khewra: The Sea Inside a Mountain | Part 2/6",
+        "caption": "Ghore thake hue the, aur kuch beemaar bhi the.\n\nThe horses were tired, and some of them were sick.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nگھوڑے تھکے ہوئے تھے، اور کچھ بیمار بھی تھے۔\nघोड़े थके हुए थे, और कुछ बीमार भी थे।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Khewra Salt Mine",
+      "searches": [
+        "khewra salt mine",
+        "khewra salt mine documentary",
+        "khewra salt mine video pakistan",
+        "khewra salt mine video",
+        "khewra salt mine history in urdu",
+        "khewra salt mine video in urdu",
+        "khewra salt mine pakistan"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 46.38,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-02/part-02.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 27.73 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 46.38s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1113 of 1113 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "29 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.4 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "22 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Khewra Salt Mines Pakistan (206)",
+        "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mines_Pakistan_(206).jpg"
+      },
+      {
+        "title": "SaltMosque",
+        "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:SaltMosque.JPG"
+      },
+      {
+        "title": "Khewra Salt Mine - Mined area from Mughal Times",
+        "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Mined_area_from_Mughal_Times.jpg"
+      },
+      {
+        "title": "KhewRa Mines Salt and Water",
+        "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KhewRa_Mines_Salt_and_Water.jpg"
+      },
+      {
+        "title": "Swike A Jewel in Salt Range (8064410107)",
+        "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Swike_A_Jewel_in_Salt_Range_(8064410107).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15484694895)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15484694895).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15298100577)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15298100577).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15481534241)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15481534241).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15297894690)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15297894690).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2027-01-01T22:03:14.954154+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-7f87cbda-part-03",
+    "main_production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "pack_id": "khewra-salt-mine-secret",
+    "mode": "clip",
+    "title": "Khewra: The Sea Inside a Mountain | Part 3/6",
+    "part": 3,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Under a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 42.62,
+    "size_mb": 31.66,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1023,
+      "machine_minutes": 1936
+    },
+    "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-03.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-03.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-03.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-03_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-03_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-03_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-03_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The tunnels of the mine are about 40 km long in total",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is the second largest salt mine in the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The story says the horses of Alexander's army found the salt by licking the stones in 326 BC",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The mine has nineteen storeys, eleven of them below ground",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Only half of the salt is mined, the other half stays to hold up what is above",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The engineer H. Warth developed the main tunnel in 1872",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The output reported in 2003 was 385,000 tons a year, enough for another 350 years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The Assembly Hall is 75 metres high and the salt bridge has no pillars over a pond 25 metres deep",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 250,000 people visit every year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature inside stays about 18 degrees all year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The salt was laid down in the Ediacaran to early Cambrian, more than 500 million years ago",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary"
+        },
+        "description": "Because the whole mountain stands above, and only this salt is holding it up.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nکیونکہ اوپر پورا پہاڑ کھڑا ہے، اور اسے صرف یہی نمک روک رہا ہے۔\nक्योंकि ऊपर पूरा पहाड़ खड़ा है, और इसे सिर्फ़ यही नमक रोक रहा है।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary #Documentary #HimalayanPinkSalt #Khewra\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Khewra: The Sea Inside a Mountain #Shorts",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain #Shorts",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain #Shorts"
+        },
+        "description": "Because the whole mountain stands above, and only this salt is holding it up.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nکیونکہ اوپر پورا پہاڑ کھڑا ہے، اور اسے صرف یہی نمک روک رہا ہے۔\nक्योंकि ऊपर पूरा पहाड़ खड़ा है, और इसे सिर्फ़ यही नमक रोक रहा है।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#Shorts #KhewraSaltMine #UrduDocumentary #HimalayanPinkSalt\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Khewra Salt Mine: Never Take It All | Part 3/6\n\nBecause the whole mountain stands above, and only this salt is holding it up.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 4: A City Made of Salt.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Kyonki upar poora pahaar khara hai, aur ise sirf yahi namak rok raha hai. | Khewra Salt Mine: Never Take It All | Part 3/6\n\nBecause the whole mountain stands above, and only this salt is holding it up.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nکیونکہ اوپر پورا پہاڑ کھڑا ہے، اور اسے صرف یہی نمک روک رہا ہے۔\nक्योंकि ऊपर पूरा पहाड़ खड़ा है, और इसे सिर्फ़ यही नमक रोक रहा है।\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\nFollow so you do not miss Part 4: A City Made of Salt.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Khewra: The Sea Inside a Mountain | Part 3/6",
+        "caption": "Kyonki upar poora pahaar khara hai, aur ise sirf yahi namak rok raha hai.\n\nBecause the whole mountain stands above, and only this salt is holding it up.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nKya aap ko yeh pehle se pata tha? Comment mein batao.\n\nکیونکہ اوپر پورا پہاڑ کھڑا ہے، اور اسے صرف یہی نمک روک رہا ہے۔\nक्योंकि ऊपर पूरा पहाड़ खड़ा है, और इसे सिर्फ़ यही नमक रोक रहा है।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Khewra Salt Mine",
+      "searches": [
+        "khewra salt mine",
+        "khewra salt mine documentary",
+        "khewra salt mine video pakistan",
+        "khewra salt mine video",
+        "khewra salt mine history in urdu",
+        "khewra salt mine video in urdu",
+        "khewra salt mine pakistan"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 42.62,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-03/part-03.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 31.66 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 42.62s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1023 of 1023 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "40 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.1 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "15 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Khewra Salt Mines Pakistan (206)",
+        "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mines_Pakistan_(206).jpg"
+      },
+      {
+        "title": "SaltMosque",
+        "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:SaltMosque.JPG"
+      },
+      {
+        "title": "Khewra Salt Mine - Mined area from Mughal Times",
+        "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Mined_area_from_Mughal_Times.jpg"
+      },
+      {
+        "title": "KhewRa Mines Salt and Water",
+        "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KhewRa_Mines_Salt_and_Water.jpg"
+      },
+      {
+        "title": "Swike A Jewel in Salt Range (8064410107)",
+        "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Swike_A_Jewel_in_Salt_Range_(8064410107).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15484694895)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15484694895).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15298100577)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15298100577).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15481534241)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15481534241).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15297894690)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15297894690).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2027-01-01T22:03:14.987256+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-7f87cbda-part-04",
+    "main_production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "pack_id": "khewra-salt-mine-secret",
+    "mode": "clip",
+    "title": "Khewra: The Sea Inside a Mountain | Part 4/6",
+    "part": 4,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Under a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 20.38,
+    "size_mb": 9.75,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 489,
+      "machine_minutes": 1936
+    },
+    "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-04.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-04.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-04.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-04_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-04_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-04_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-04_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The tunnels of the mine are about 40 km long in total",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is the second largest salt mine in the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The story says the horses of Alexander's army found the salt by licking the stones in 326 BC",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The mine has nineteen storeys, eleven of them below ground",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Only half of the salt is mined, the other half stays to hold up what is above",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The engineer H. Warth developed the main tunnel in 1872",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The output reported in 2003 was 385,000 tons a year, enough for another 350 years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The Assembly Hall is 75 metres high and the salt bridge has no pillars over a pond 25 metres deep",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 250,000 people visit every year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature inside stays about 18 degrees all year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The salt was laid down in the Ediacaran to early Cambrian, more than 500 million years ago",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary"
+        },
+        "description": "A hall whose roof is seventy-five metres up. A building of twenty-five storeys would fit in it!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nایک hall جس کی چھت پچھتر میٹر اوپر ہے۔ اس میں پچیس منزل کی building آ جائے!\nएक हॉल जिसकी छत पचहत्तर मीटर ऊपर है। इसमें पच्चीस मंज़िल की बिल्डिंग आ जाए!\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary #Documentary #HimalayanPinkSalt #Khewra\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Khewra: The Sea Inside a Mountain #Shorts",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain #Shorts",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain #Shorts"
+        },
+        "description": "A hall whose roof is seventy-five metres up. A building of twenty-five storeys would fit in it!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nایک hall جس کی چھت پچھتر میٹر اوپر ہے۔ اس میں پچیس منزل کی building آ جائے!\nएक हॉल जिसकी छत पचहत्तर मीटर ऊपर है। इसमें पच्चीस मंज़िल की बिल्डिंग आ जाए!\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#Shorts #KhewraSaltMine #UrduDocumentary #HimalayanPinkSalt\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Ek hol jiski chhat pachahattar meter upar hai. Ismein pachees manzil ki building aa jaye! | Khewra Salt Mine: A City Made of Salt | Part 4/6\n\nPoori kahani Urdu / Hindi mein, sirf asli facts.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nPart 5 bhi dekho, follow karo.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Ek hol jiski chhat pachahattar meter upar hai. Ismein pachees manzil ki building aa jaye! | Khewra Salt Mine: A City Made of Salt | Part 4/6\n\nA hall whose roof is seventy-five metres up. A building of twenty-five storeys would fit in it!\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nایک hall جس کی چھت پچھتر میٹر اوپر ہے۔ اس میں پچیس منزل کی building آ جائے!\nएक हॉल जिसकी छत पचहत्तर मीटर ऊपर है। इसमें पच्चीस मंज़िल की बिल्डिंग आ जाए!\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\nFollow so you do not miss Part 5: Enough for 350 Years.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Khewra: The Sea Inside a Mountain | Part 4/6",
+        "caption": "Ek hol jiski chhat pachahattar meter upar hai. Ismein pachees manzil ki building aa jaye!\n\nA hall whose roof is seventy-five metres up. A building of twenty-five storeys would fit in it!\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nIs kahani ka kaun sa hissa sab se ajeeb laga? Comment mein batao.\n\nایک hall جس کی چھت پچھتر میٹر اوپر ہے۔ اس میں پچیس منزل کی building آ جائے!\nएक हॉल जिसकी छत पचहत्तर मीटर ऊपर है। इसमें पच्चीस मंज़िल की बिल्डिंग आ जाए!\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Khewra Salt Mine",
+      "searches": [
+        "khewra salt mine",
+        "khewra salt mine documentary",
+        "khewra salt mine video pakistan",
+        "khewra salt mine video",
+        "khewra salt mine history in urdu",
+        "khewra salt mine video in urdu",
+        "khewra salt mine pakistan"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 20.38,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-04/part-04.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 9.75 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 20.38s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "489 of 489 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "8 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-9.6 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "7 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Khewra Salt Mines Pakistan (206)",
+        "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mines_Pakistan_(206).jpg"
+      },
+      {
+        "title": "SaltMosque",
+        "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:SaltMosque.JPG"
+      },
+      {
+        "title": "Khewra Salt Mine - Mined area from Mughal Times",
+        "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Mined_area_from_Mughal_Times.jpg"
+      },
+      {
+        "title": "KhewRa Mines Salt and Water",
+        "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KhewRa_Mines_Salt_and_Water.jpg"
+      },
+      {
+        "title": "Swike A Jewel in Salt Range (8064410107)",
+        "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Swike_A_Jewel_in_Salt_Range_(8064410107).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15484694895)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15484694895).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15298100577)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15298100577).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15481534241)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15481534241).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15297894690)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15297894690).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2027-01-01T22:03:15.020868+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-7f87cbda-part-05",
+    "main_production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "pack_id": "khewra-salt-mine-secret",
+    "mode": "clip",
+    "title": "Khewra: The Sea Inside a Mountain | Part 5/6",
+    "part": 5,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Under a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 42.58,
+    "size_mb": 24.49,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 1022,
+      "machine_minutes": 1936
+    },
+    "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-05.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-05.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-05.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-05_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-05_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-05_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-05_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The tunnels of the mine are about 40 km long in total",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is the second largest salt mine in the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The story says the horses of Alexander's army found the salt by licking the stones in 326 BC",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The mine has nineteen storeys, eleven of them below ground",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Only half of the salt is mined, the other half stays to hold up what is above",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The engineer H. Warth developed the main tunnel in 1872",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The output reported in 2003 was 385,000 tons a year, enough for another 350 years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The Assembly Hall is 75 metres high and the salt bridge has no pillars over a pond 25 metres deep",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 250,000 people visit every year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature inside stays about 18 degrees all year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The salt was laid down in the Ediacaran to early Cambrian, more than 500 million years ago",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary"
+        },
+        "description": "In one year 385,000 tons of salt came out of here.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nایک سال میں یہاں سے تین لاکھ پچاسی ہزار ton نمک نکلا۔\nएक साल में यहाँ से तीन लाख पचासी हज़ार टन नमक निकला।\n\nNarration: Urdu. Subtitles: English.\n\nWhich part surprised you most? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary #Documentary #HimalayanPinkSalt #Khewra\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Khewra: The Sea Inside a Mountain #Shorts",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain #Shorts",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain #Shorts"
+        },
+        "description": "In one year 385,000 tons of salt came out of here.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nWhich part surprised you most? Tell us in the comments.\n\nایک سال میں یہاں سے تین لاکھ پچاسی ہزار ton نمک نکلا۔\nएक साल में यहाँ से तीन लाख पचासी हज़ार टन नमक निकला।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#Shorts #KhewraSaltMine #UrduDocumentary #HimalayanPinkSalt\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Khewra Salt Mine: Enough for 350 Years | Part 5/6\n\nIn one year 385,000 tons of salt came out of here.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nWhich part surprised you most? Tell us in the comments.\nFollow so you do not miss Part 6: You Are Eating a Sea.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Ek saal mein yahan se teen laakh pachaasi hazaar ton namak nikla. | Khewra Salt Mine: Enough for 350 Years | Part 5/6\n\nIn one year 385,000 tons of salt came out of here.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nایک سال میں یہاں سے تین لاکھ پچاسی ہزار ton نمک نکلا۔\nएक साल में यहाँ से तीन लाख पचासी हज़ार टन नमक निकला।\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\nFollow so you do not miss Part 6: You Are Eating a Sea.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Khewra: The Sea Inside a Mountain | Part 5/6",
+        "caption": "Ek saal mein yahan se teen laakh pachaasi hazaar ton namak nikla.\n\nIn one year 385,000 tons of salt came out of here.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nAap yeh kis shehar se dekh rahe hain? Comment mein batao.\n\nایک سال میں یہاں سے تین لاکھ پچاسی ہزار ton نمک نکلا۔\nएक साल में यहाँ से तीन लाख पचासी हज़ार टन नमक निकला।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Khewra Salt Mine",
+      "searches": [
+        "khewra salt mine",
+        "khewra salt mine documentary",
+        "khewra salt mine video pakistan",
+        "khewra salt mine video",
+        "khewra salt mine history in urdu",
+        "khewra salt mine video in urdu",
+        "khewra salt mine pakistan"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 42.58,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-05/part-05.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 24.49 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 42.58s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "1022 of 1022 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "25 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-9.9 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "17 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Khewra Salt Mines Pakistan (206)",
+        "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mines_Pakistan_(206).jpg"
+      },
+      {
+        "title": "SaltMosque",
+        "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:SaltMosque.JPG"
+      },
+      {
+        "title": "Khewra Salt Mine - Mined area from Mughal Times",
+        "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Mined_area_from_Mughal_Times.jpg"
+      },
+      {
+        "title": "KhewRa Mines Salt and Water",
+        "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KhewRa_Mines_Salt_and_Water.jpg"
+      },
+      {
+        "title": "Swike A Jewel in Salt Range (8064410107)",
+        "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Swike_A_Jewel_in_Salt_Range_(8064410107).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15484694895)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15484694895).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15298100577)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15298100577).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15481534241)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15481534241).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15297894690)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15297894690).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2027-01-01T22:03:15.069296+00:00",
+    "decision_history": []
+  },
+  {
+    "production_id": "doc2-20270101-hidden-world-7f87cbda-part-06",
+    "main_production_id": "doc2-20270101-hidden-world-7f87cbda",
+    "pack_id": "khewra-salt-mine-secret",
+    "mode": "clip",
+    "title": "Khewra: The Sea Inside a Mountain | Part 6/6",
+    "part": 6,
+    "parts": 6,
+    "on_screen_language": "English",
+    "summary": "Under a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.",
+    "language": "Urdu",
+    "category": "Hidden World & Geography",
+    "category_slug": "hidden-world-geography",
+    "duration_seconds": 35.33,
+    "size_mb": 20.35,
+    "output_resolution": "1080x1920",
+    "native_resolution": "1080x1920",
+    "fps": 24,
+    "render_engine": "blender_3d",
+    "render_evidence": {
+      "software": "Blender 5.0.1",
+      "frames": 848,
+      "machine_minutes": 1936
+    },
+    "video_path": "data/doc_v2/runs/doc2-20270101-hidden-world-7f87cbda/part-06.mp4",
+    "video_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-06.mp4",
+    "thumbnail_url": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-doc2-20270101-hidden-world-7f87cbda/part-06.jpg",
+    "subtitle_urls": {
+      "en_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-06_subtitles_en.vtt",
+      "ur_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-06_subtitles_ur.vtt",
+      "hi_vtt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-06_subtitles_hi.vtt",
+      "ur_srt": "https://raw.githubusercontent.com/shahzaibz481-hue/Bubu-studio/documentary-studio-v2/data/doc_v2/subtitles/doc2-20270101-hidden-world-7f87cbda/part-06_subtitles_ur.srt"
+    },
+    "audio": {
+      "engine": "edge-tts en-US-BrianMultilingualNeural",
+      "voice_narrated": true
+    },
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Khewra Salt Mine",
+        "url": "https://en.wikipedia.org/wiki/Khewra_Salt_Mine"
+      },
+      {
+        "id": "unesco",
+        "title": "UNESCO: The Salt Range and Khewra Salt Mine",
+        "url": "https://whc.unesco.org/en/tentativelists/6118/"
+      }
+    ],
+    "facts": [
+      {
+        "claim": "The tunnels of the mine are about 40 km long in total",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "It is the second largest salt mine in the world",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The story says the horses of Alexander's army found the salt by licking the stones in 326 BC",
+        "sources": [
+          "wiki"
+        ],
+        "status": "disputed"
+      },
+      {
+        "claim": "The mine has nineteen storeys, eleven of them below ground",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "Only half of the salt is mined, the other half stays to hold up what is above",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The engineer H. Warth developed the main tunnel in 1872",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The output reported in 2003 was 385,000 tons a year, enough for another 350 years",
+        "sources": [
+          "wiki"
+        ],
+        "status": "estimate"
+      },
+      {
+        "claim": "The Assembly Hall is 75 metres high and the salt bridge has no pillars over a pond 25 metres deep",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "About 250,000 people visit every year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The temperature inside stays about 18 degrees all year",
+        "sources": [
+          "wiki"
+        ],
+        "status": "established"
+      },
+      {
+        "claim": "The salt was laid down in the Ediacaran to early Cambrian, more than 500 million years ago",
+        "sources": [
+          "wiki",
+          "unesco"
+        ],
+        "status": "established"
+      }
+    ],
+    "chapters": [],
+    "seo": {
+      "youtube": {
+        "title": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain | Urdu Hindi Documentary"
+        },
+        "description": "More than 500 million years ago there was salt water here. There were no dinosaurs, and no trees.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nپچاس کروڑ سال سے بھی پہلے یہاں نمکین پانی تھا۔ نہ dinosaurs تھے، نہ درخت۔\nपचास करोड़ साल से भी पहले यहाँ नमकीन पानी था। न डायनासोर्स थे, न दरख़्त।\n\nNarration: Urdu. Subtitles: English.\n\nHave you ever been to Khewra? Tell us in the comments.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary #Documentary #HimalayanPinkSalt #Khewra\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "schedule": {
+          "platform": "youtube",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "youtube_shorts": {
+        "title": "Khewra: The Sea Inside a Mountain #Shorts",
+        "titles": {
+          "search": "Khewra: The Sea Inside a Mountain #Shorts",
+          "plain": "Khewra: The Sea Inside a Mountain",
+          "question": "Khewra: The Sea Inside a Mountain #Shorts"
+        },
+        "description": "More than 500 million years ago there was salt water here. There were no dinosaurs, and no trees.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nHave you ever been to Khewra? Tell us in the comments.\n\nپچاس کروڑ سال سے بھی پہلے یہاں نمکین پانی تھا۔ نہ dinosaurs تھے، نہ درخت۔\nपचास करोड़ साल से भी पहले यहाँ नमकीन पानी था। न डायनासोर्स थे, न दरख़्त।\n\nNarration: Urdu. Subtitles: English.\nSubscribe to Bubu Noir for a new documentary every day.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#Shorts #KhewraSaltMine #UrduDocumentary #HimalayanPinkSalt\n\nPictures (Wikimedia Commons): Farhan, CC BY 2.0; Dawoodmajoka, public domain; No machine-readable author provided. Shikari7, CC0; Sqamarabbas, CC0; Muhammad Imran Saeed from City of London, Canada, CC BY 2.0; Guilhem Vellut from Annecy, France, CC BY 2.0\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "tags": [
+          "Khewra Salt Mine",
+          "Khewra Salt Mine documentary",
+          "Khewra Salt Mine urdu",
+          "Khewra Salt Mine hindi",
+          "khewra salt mine video pakistan",
+          "khewra salt mine video",
+          "khewra salt mine history in urdu",
+          "khewra salt mine video in urdu",
+          "khewra salt mine pakistan",
+          "Himalayan pink salt",
+          "Khewra",
+          "Salt Range Pakistan",
+          "namak ki kaan",
+          "pink salt",
+          "Urdu documentary",
+          "documentary in Urdu",
+          "Hidden World & Geography"
+        ],
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "youtube_shorts",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "tiktok": {
+        "caption": "Khewra Salt Mine: You Are Eating a Sea | Part 6/6\n\nMore than 500 million years ago there was salt water here. There were no dinosaurs, and no trees.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nHave you ever been to Khewra? Tell us in the comments.\nFollow for a new documentary every day.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "min_spacing_hours": 1.5,
+        "daily_target": 8,
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "tiktok",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "instagram": {
+        "caption": "Pachaas crore saal se bhi pehle yahan namkin paani tha. Na dinosaurs the, na darakht. | Khewra Salt Mine: You Are Eating a Sea | Part 6/6\n\nMore than 500 million years ago there was salt water here. There were no dinosaurs, and no trees.\nKhewra Salt Mine documentary in Urdu / Hindi.\n\nپچاس کروڑ سال سے بھی پہلے یہاں نمکین پانی تھا۔ نہ dinosaurs تھے، نہ درخت۔\nपचास करोड़ साल से भी पहले यहाँ नमकीन पानी था। न डायनासोर्स थे, न दरख़्त।\n\nKya aap kabhi khewra gaye hain? Comment mein batao.\nFollow for a new documentary every day.\n\n#KhewraSaltMine #documentary #urdu #hindi #HimalayanPinkSalt\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "9:16",
+        "schedule": {
+          "platform": "instagram",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "facebook": {
+        "title": "Khewra: The Sea Inside a Mountain | Part 6/6",
+        "caption": "Pachaas crore saal se bhi pehle yahan namkin paani tha. Na dinosaurs the, na darakht.\n\nMore than 500 million years ago there was salt water here. There were no dinosaurs, and no trees.\nKhewra Salt Mine documentary in Urdu / Hindi: real facts, sources below.\n\nUnder a mountain in Pakistan lie forty kilometres of salt tunnels, a mosque of salt bricks and the remains of an ancient sea. The story says Alexander's horses found it.\n\nKya aap kabhi khewra gaye hain? Comment mein batao.\n\nپچاس کروڑ سال سے بھی پہلے یہاں نمکین پانی تھا۔ نہ dinosaurs تھے، نہ درخت۔\nपचास करोड़ साल से भी पहले यहाँ नमकीन पानी था। न डायनासोर्स थे, न दरख़्त।\n\nNarration: Urdu. Subtitles: English.\n\nSources\n- Wikipedia: Khewra Salt Mine: https://en.wikipedia.org/wiki/Khewra_Salt_Mine\n- UNESCO: The Salt Range and Khewra Salt Mine: https://whc.unesco.org/en/tentativelists/6118/\n\n#KhewraSaltMine #UrduDocumentary\n\n3D models (Sketchfab, CC BY 4.0, adapted): Minecart by James Cameron; Large Vase by Gonçalo Miranda; Horse by nikita",
+        "aspect_ratio": "16:9 / 9:16",
+        "schedule": {
+          "platform": "facebook",
+          "is_provisional_test": true,
+          "recommended_local_hour": null,
+          "note": "Insufficient verified analytics (<3 posts). Using rotating test schedule.",
+          "sample_size": 0
+        }
+      },
+      "style": "search",
+      "subject": "Khewra Salt Mine",
+      "searches": [
+        "khewra salt mine",
+        "khewra salt mine documentary",
+        "khewra salt mine video pakistan",
+        "khewra salt mine video",
+        "khewra salt mine history in urdu",
+        "khewra salt mine video in urdu",
+        "khewra salt mine pakistan"
+      ],
+      "checks": [
+        {
+          "name": "The subject is in the title",
+          "passed": true
+        },
+        {
+          "name": "The title fits (100 characters)",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first two lines",
+          "passed": true
+        },
+        {
+          "name": "8 or more search tags, within 500 characters",
+          "passed": true
+        },
+        {
+          "name": "3 to 5 hashtags on YouTube",
+          "passed": true
+        },
+        {
+          "name": "No more hashtags than TikTok and Instagram allow",
+          "passed": true
+        },
+        {
+          "name": "No duplicate hashtags",
+          "passed": true
+        },
+        {
+          "name": "The subject is in the first words on TikTok and Instagram",
+          "passed": true
+        },
+        {
+          "name": "A question invites comments",
+          "passed": true
+        },
+        {
+          "name": "Sources are linked",
+          "passed": true
+        }
+      ]
+    },
+    "qc_passed": true,
+    "qc": {
+      "qc_passed": true,
+      "native_resolution": "1080x1920",
+      "output_resolution": "1080x1920",
+      "duration_seconds": 35.33,
+      "render_engine": "blender_3d",
+      "is_main_production": false,
+      "cinematic_3d_verified": true,
+      "data_graphics_present": false,
+      "checks": [
+        {
+          "name": "mp4_exists",
+          "passed": true,
+          "detail": "MP4 exists: /tmp/docv2/out/part-06/part-06.mp4",
+          "severity": "error"
+        },
+        {
+          "name": "file_size_max_100mb",
+          "passed": true,
+          "detail": "Size 20.35 MB; maximum 100 MB.",
+          "severity": "error"
+        },
+        {
+          "name": "duration_part_15_to_60_sec",
+          "passed": true,
+          "detail": "Detected 35.33s; required 15-60s.",
+          "severity": "error"
+        },
+        {
+          "name": "resolution",
+          "passed": true,
+          "detail": "Detected 1080x1920; required 1080x1920.",
+          "severity": "error"
+        },
+        {
+          "name": "fps_24",
+          "passed": true,
+          "detail": "Detected 24.00 FPS.",
+          "severity": "error"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "Audio stream present.",
+          "severity": "error"
+        },
+        {
+          "name": "narration_present",
+          "passed": true,
+          "detail": "Urdu narration present.",
+          "severity": "error"
+        },
+        {
+          "name": "background_music_present",
+          "passed": true,
+          "detail": "Background score present.",
+          "severity": "error"
+        },
+        {
+          "name": "thumbnail_present",
+          "passed": true,
+          "detail": "Thumbnail verified.",
+          "severity": "error"
+        },
+        {
+          "name": "subtitle_ur_vtt",
+          "passed": true,
+          "detail": "Present.",
+          "severity": "error"
+        },
+        {
+          "name": "credible_sources",
+          "passed": true,
+          "detail": "2 source URLs supplied; 1 from trusted domains. Requires 1+ sources, and 1 trusted for main films.",
+          "severity": "error"
+        },
+        {
+          "name": "seo_metadata",
+          "passed": true,
+          "detail": "YouTube SEO present.",
+          "severity": "error"
+        },
+        {
+          "name": "category_set",
+          "passed": true,
+          "detail": "Category: Hidden World & Geography",
+          "severity": "error"
+        },
+        {
+          "name": "no_duplicate_production_id",
+          "passed": true,
+          "detail": "Production ID unique.",
+          "severity": "error"
+        },
+        {
+          "name": "cinematic_3d_verified",
+          "passed": true,
+          "detail": "Renderer=blender_3d; Blender shots=1/1; explicit verification=True.",
+          "severity": "error"
+        },
+        {
+          "name": "data_graphics_present",
+          "passed": true,
+          "detail": "Main documentary data graphics not verified.",
+          "severity": "error"
+        },
+        {
+          "name": "no_corrupted_frames",
+          "passed": true,
+          "detail": "848 of 848 frames decode cleanly",
+          "severity": "error"
+        },
+        {
+          "name": "no_black_screens",
+          "passed": true,
+          "detail": "No black screen of half a second or more",
+          "severity": "error"
+        },
+        {
+          "name": "animation_and_movement",
+          "passed": true,
+          "detail": "Picture never stands still for 2.5s",
+          "severity": "error"
+        },
+        {
+          "name": "visual_variety",
+          "passed": true,
+          "detail": "19 clearly different pictures",
+          "severity": "error"
+        },
+        {
+          "name": "audio_video_sync",
+          "passed": true,
+          "detail": "Sound and picture lengths differ by 0.00s",
+          "severity": "error"
+        },
+        {
+          "name": "no_silent_gaps",
+          "passed": true,
+          "detail": "No silent gaps",
+          "severity": "error"
+        },
+        {
+          "name": "loudness",
+          "passed": true,
+          "detail": "-10.5 LUFS",
+          "severity": "error"
+        },
+        {
+          "name": "caption_sync",
+          "passed": true,
+          "detail": "17 captions, 0 without speech, 0.0% of speech uncaptioned",
+          "severity": "error"
+        },
+        {
+          "name": "narration_clarity",
+          "passed": true,
+          "detail": "Checked on the whole documentary",
+          "severity": "error"
+        }
+      ],
+      "blocking_failure_count": 0
+    },
+    "script_origin": "curated",
+    "pictures": [
+      {
+        "title": "Khewra Salt Mines Pakistan (206)",
+        "credit": "Farhan, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mines_Pakistan_(206).jpg"
+      },
+      {
+        "title": "SaltMosque",
+        "credit": "Dawoodmajoka, public domain, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:SaltMosque.JPG"
+      },
+      {
+        "title": "Khewra Salt Mine - Mined area from Mughal Times",
+        "credit": "No machine-readable author provided. Shikari7, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Mined_area_from_Mughal_Times.jpg"
+      },
+      {
+        "title": "KhewRa Mines Salt and Water",
+        "credit": "Sqamarabbas, CC0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:KhewRa_Mines_Salt_and_Water.jpg"
+      },
+      {
+        "title": "Swike A Jewel in Salt Range (8064410107)",
+        "credit": "Muhammad Imran Saeed from City of London, Canada, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Swike_A_Jewel_in_Salt_Range_(8064410107).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15484694895)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15484694895).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15298100577)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15298100577).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15481534241)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15481534241).jpg"
+      },
+      {
+        "title": "Khewra Salt Mine (15297894690)",
+        "credit": "Guilhem Vellut from Annecy, France, CC BY 2.0, Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_(15297894690).jpg"
+      }
+    ],
+    "series_topic_id": null,
+    "episode_id": null,
+    "part_number": null,
+    "total_parts": null,
+    "is_test_only": false,
+    "status": "ready_for_review",
+    "locked": false,
+    "publishing_enabled": false,
+    "publishing_triggered": false,
+    "submitted_at": "2027-01-01T22:03:15.103307+00:00",
+    "decision_history": []
   }
 ]
