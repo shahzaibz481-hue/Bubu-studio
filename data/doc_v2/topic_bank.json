@@ -7470,7 +7470,8 @@
         "about": "American stealth multirole fighter aircraft",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 151240,
-        "languages": 73
+        "languages": 73,
+        "refused": "2027-01-01"
       },
       {
         "title": "John D. Rockefeller",
@@ -7569,7 +7570,8 @@
         "about": "Association football club in Turin, Italy",
         "kind": "Car manufacturers of Italy",
         "readers": 82717,
-        "languages": 120
+        "languages": 120,
+        "refused": "2027-01-01"
       },
       {
         "title": "Lockheed Martin F-22 Raptor",
@@ -7583,7 +7585,8 @@
         "about": "First crewed Moon landing (1969)",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 80051,
-        "languages": 105
+        "languages": 105,
+        "refused": "2027-01-01"
       },
       {
         "title": "East India Company",
@@ -7597,7 +7600,8 @@
         "about": "American multinational fast-food chain",
         "kind": "Fast-food chains of the United States",
         "readers": 78893,
-        "languages": 124
+        "languages": 124,
+        "refused": "2027-01-01"
       },
       {
         "title": "Alphabet Inc.",
@@ -7663,7 +7667,8 @@
         "about": "American multinational technology company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 60441,
-        "languages": 102
+        "languages": 102,
+        "refused": "2027-01-01"
       },
       {
         "title": "Cornelius Vanderbilt",
@@ -7750,7 +7755,8 @@
         "about": "American web portal",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 54717,
-        "languages": 111
+        "languages": 111,
+        "refused": "2027-01-01"
       },
       {
         "title": "General Motors",
@@ -7859,7 +7865,8 @@
         "about": "American multinational coffeehouse chain",
         "kind": "Companies based in Seattle",
         "readers": 47433,
-        "languages": 90
+        "languages": 90,
+        "refused": "2027-01-01"
       },
       {
         "title": "Ferrari",
@@ -8068,7 +8075,8 @@
         "about": "German airline group",
         "kind": "Multinational companies headquartered in Germany",
         "readers": 38865,
-        "languages": 93
+        "languages": 93,
+        "refused": "2027-01-01"
       },
       {
         "title": "Nintendo DS",
@@ -8562,7 +8570,8 @@
         "about": "Car marque and former British car company",
         "kind": "Conglomerate companies of India",
         "readers": 25181,
-        "languages": 65
+        "languages": 65,
+        "refused": "2027-01-01"
       },
       {
         "title": "Pizza Hut",
@@ -8723,7 +8732,8 @@
         "about": "Airport serving Mumbai, Maharashtra, India",
         "kind": "Conglomerate companies of India",
         "readers": 22743,
-        "languages": 49
+        "languages": 49,
+        "refused": "2027-01-01"
       },
       {
         "title": "Sinking of MV Sewol",
@@ -9189,7 +9199,8 @@
         "about": "Indian multinational hospitality company",
         "kind": "Multinational companies headquartered in India",
         "readers": 16233,
-        "languages": 19
+        "languages": 19,
+        "refused": "2027-01-01"
       },
       {
         "title": "Lindt",
@@ -9354,7 +9365,8 @@
         "about": "2010s diesel emissions scandal involving Volkswagen",
         "kind": "Corporate scandals",
         "readers": 14484,
-        "languages": 28
+        "languages": 28,
+        "refused": "2027-01-01"
       },
       {
         "title": "Rakuten",
@@ -9417,7 +9429,8 @@
         "about": "1983 US video gaming economic recession",
         "kind": "Economic bubbles",
         "readers": 13932,
-        "languages": 29
+        "languages": 29,
+        "refused": "2027-01-01"
       },
       {
         "title": "AI winter",
@@ -9431,7 +9444,8 @@
         "about": "Indian two-wheeler manufacturing company",
         "kind": "Multinational companies headquartered in India",
         "readers": 13852,
-        "languages": 26
+        "languages": 26,
+        "refused": "2027-01-01"
       },
       {
         "title": "Isuzu",
