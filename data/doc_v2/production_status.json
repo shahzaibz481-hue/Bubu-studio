@@ -774,7 +774,7 @@
   {
     "production_id": "doc2-20270101-hidden-world-34d55d26",
     "started_at": "2027-01-01T16:52:35.426897+00:00",
-    "status": "running",
+    "status": "superseded",
     "attempts": 1,
     "stages": {
       "research": {
