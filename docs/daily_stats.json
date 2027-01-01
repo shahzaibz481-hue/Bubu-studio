@@ -1,37 +1,37 @@
 {
- "made": "2027-01-01 16:12 PKT",
- "today": "2027-01-01",
+ "made": "2027-01-02 01:53 PKT",
+ "today": "2027-01-02",
  "platforms": {
   "youtube": {
    "available": true,
    "reason": null,
-   "updated": "2027-01-01T09:38:38Z",
+   "updated": "2027-01-01T18:10:37Z",
    "followers": 37,
    "yesterday": {
-    "date": "2026-12-31",
-    "views": 32,
+    "date": "2027-01-01",
+    "views": 56,
     "new_followers": 0,
     "followers": 37,
-    "shorts_views": 14,
+    "shorts_views": 48,
     "long_views": 11,
-    "likes": 2,
+    "likes": 0,
     "comments": 0
    },
    "day_before": {
-    "date": "2026-12-30",
-    "views": 65,
+    "date": "2026-12-31",
+    "views": 32,
     "new_followers": 0
    },
-   "views_change_pct": -50.8,
+   "views_change_pct": 75.0,
    "best_video_yesterday": {
-    "id": "fE2PRBxAlMA",
-    "title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
-    "views": 4
+    "id": "TCprbaOM8kI",
+    "title": "तीन आदमियों की जान टेप और गत्ते ने बचाई, वो भी स्पेस में! | Apollo 13 | True Story",
+    "views": 24
    },
    "last_7_days": {
-    "views": 430,
+    "views": 434,
     "new_followers": 0,
-    "views_growth_pct": -53.5,
+    "views_growth_pct": -28.9,
     "followers_growth_pct": 0.0
    },
    "last_30_days": null
@@ -51,15 +51,15 @@
    "note": "no complete day saved yet"
   }
  },
- "total_views_yesterday": 32,
+ "total_views_yesterday": 56,
  "total_counts": [
   "youtube"
  ],
  "best_video_yesterday": {
   "platform": "youtube",
-  "id": "fE2PRBxAlMA",
-  "title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
-  "views": 4
+  "id": "TCprbaOM8kI",
+  "title": "तीन आदमियों की जान टेप और गत्ते ने बचाई, वो भी स्पेस में! | Apollo 13 | True Story",
+  "views": 24
  },
  "posting": {
   "date": "2026-12-27",
