@@ -1,11 +1,11 @@
 {
-  "checked_at": "2027-01-02T11:37:32.360356+00:00",
-  "checks": 767,
-  "passed": 741,
+  "checked_at": "2027-01-02T18:59:36.970672+00:00",
+  "checks": 777,
+  "passed": 706,
   "areas": {
     "Scripts": [
-      254,
-      268
+      220,
+      278
     ],
     "Topics": [
       7,
@@ -28,7 +28,7 @@
       6
     ],
     "Posting": [
-      17,
+      15,
       19
     ],
     "Numbers": [
@@ -36,7 +36,7 @@
       11
     ],
     "Growth": [
-      4,
+      5,
       7
     ],
     "Engagement": [
@@ -67,8 +67,33 @@
   "found": [
     {
       "area": "Scripts",
+      "should": "Angkor Wat: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Antikythera Mechanism: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Centralia mine fire: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
       "should": "Centralia mine fire: both scripts say the same words",
       "found": "लगभग सब चले गए। छह सौ से ज़्यादा बिल्डिंग्स गिरा दी गईं।"
+    },
+    {
+      "area": "Scripts",
+      "should": "Challenger Deep: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Charles Ponzi: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
     },
     {
       "area": "Scripts",
@@ -77,8 +102,48 @@
     },
     {
       "area": "Scripts",
+      "should": "Chernobyl disaster: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Chernobyl disaster: strong first line in \"The Day the Wind Carried Invisible Poison\"",
+      "found": "too long for a beginning; at most 16 words in the first sentence"
+    },
+    {
+      "area": "Scripts",
+      "should": "Chernobyl disaster: both scripts say the same words",
+      "found": "रॉड्स हर सेकंड में शून्य पॉइंट चार मीटर्स की स्पीड से नीचे की तरफ़ जा रहे थे।"
+    },
+    {
+      "area": "Scripts",
+      "should": "2010 Copiapó mining accident: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Flannan Isles Lighthouse: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Franklin's lost expedition: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Gimli Glider: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
       "should": "Gimli Glider: enough pictures of its own",
       "found": "7 pictures"
+    },
+    {
+      "area": "Scripts",
+      "should": "Emu War: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
     },
     {
       "area": "Scripts",
@@ -87,8 +152,28 @@
     },
     {
       "area": "Scripts",
+      "should": "Great Molasses Flood: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
       "should": "Great Molasses Flood: enough pictures of its own",
-      "found": "6 pictures"
+      "found": "7 pictures"
+    },
+    {
+      "area": "Scripts",
+      "should": "Hyundai Motor Company: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Koh-i-Noor: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Kola Superdeep Borehole: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
     },
     {
       "area": "Scripts",
@@ -102,6 +187,16 @@
     },
     {
       "area": "Scripts",
+      "should": "Mary Celeste: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Momofuku Ando: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
       "should": "Momofuku Ando: both scripts say the same words",
       "found": "सरकार कह रही थी: ब्रेड खाओ, आटा अमेरिका से आ रहा है।"
     },
@@ -109,6 +204,16 @@
       "area": "Scripts",
       "should": "Momofuku Ando: enough pictures of its own",
       "found": "4 pictures"
+    },
+    {
+      "area": "Scripts",
+      "should": "Roopkund: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Great Pyramid of Giza: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
     },
     {
       "area": "Scripts",
@@ -122,8 +227,53 @@
     },
     {
       "area": "Scripts",
+      "should": "Black hole: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Endurance expedition: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Son Doong Cave: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Terracotta Army: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Tham Luang cave rescue: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Chicxulub crater: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Carlsbad Caverns National Park: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
       "should": "Carlsbad Caverns National Park: strong first line in \"The Living Cavern\"",
       "found": "too long for a beginning; at most 16 words in the first sentence"
+    },
+    {
+      "area": "Scripts",
+      "should": "Robert Fortune: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Library of Alexandria: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
     },
     {
       "area": "Scripts",
@@ -136,6 +286,81 @@
       "found": "लाइब्रेरी का फोकस होमेरिक पोयम्स की बहुत सारी अलग-अलग मॅन्यूस्क्रिप्ट्स ढूंढने पर था।; अरिस्टोफेनेस ऑफ़ बाइजेंटियम लगभग दो सौ बीसी के आस-पास चौथे लाइब्रेरियन के सर बने।"
     },
     {
+      "area": "Scripts",
+      "should": "SS Andrea Doria: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "SS Andrea Doria: enough pictures of its own",
+      "found": "7 pictures"
+    },
+    {
+      "area": "Scripts",
+      "should": "Titanic: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "1925 serum run to Nome: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Tulip mania: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Victor Lustig: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "Voyager 1: the script is complete and sourced",
+      "found": "2 Shorts, expected 6"
+    },
+    {
+      "area": "Scripts",
+      "should": "scripts for at least seven days",
+      "found": "0 ready"
+    },
+    {
+      "area": "Scripts",
+      "should": "a script for Monday (history-civilizations)",
+      "found": "none ready"
+    },
+    {
+      "area": "Scripts",
+      "should": "a script for Tuesday (mystery-unsolved)",
+      "found": "none ready"
+    },
+    {
+      "area": "Scripts",
+      "should": "a script for Wednesday (science-universe)",
+      "found": "none ready"
+    },
+    {
+      "area": "Scripts",
+      "should": "a script for Thursday (real-stories-events)",
+      "found": "none ready"
+    },
+    {
+      "area": "Scripts",
+      "should": "a script for Friday (business-billionaires)",
+      "found": "none ready"
+    },
+    {
+      "area": "Scripts",
+      "should": "a script for Saturday (hidden-world-geography)",
+      "found": "none ready"
+    },
+    {
+      "area": "Posting",
+      "should": "tiktok: every approved video went out",
+      "found": "Khewra: The Sea Inside a Mountain | Part 1/6; Khewra: The Sea Inside a Mountain | Part 2/6"
+    },
+    {
       "area": "Posting",
       "should": "tiktok: at least an hour between two posts",
       "found": "D. B. Cooper: The Man Who Jumped and Vanished | Part 2/6 and D. B. Cooper: The Man Who Jumped and Vanished | Part 4/6, 2026-12-30T19:15:00+05:00"
@@ -146,9 +371,14 @@
       "found": "Apollo 13: The Explosion 330,000 km From Home | Part 1/6 and Apollo 13: The Explosion 330,000 km From Home | Part 2/6, 2026-12-31T14:57:00+05:00"
     },
     {
+      "area": "Posting",
+      "should": "instagram: posts of the last four days have a link",
+      "found": "Kodak: The Company That Invented Its Own End | Part 1/6; Kodak: The Company That Invented Its Own End | Part 2/6; Kodak: The Company That Invented Its Own End | Part 3/6"
+    },
+    {
       "area": "Numbers",
       "should": "the numbers are less than seven hours old",
-      "found": "2027-01-02T03:11:25.057077+00:00"
+      "found": "2027-01-02T11:42:29.156470+00:00"
     },
     {
       "area": "Numbers",
@@ -161,29 +391,24 @@
       "found": "Instagram gives its numbers only after the account is connected once on the Instagram page of the studio"
     },
     {
-      "area": "Growth",
-      "should": "facebook: newer films are not seen less than older ones",
-      "found": "15 views a film instead of 52"
-    },
-    {
       "area": "Engagement",
       "should": "facebook: short videos are watched for more than 8 seconds",
-      "found": "4.9 s"
+      "found": "4.3 s"
     },
     {
       "area": "Engagement",
       "should": "facebook: one reaction or more in fifty views",
-      "found": "8 on 716 views"
+      "found": "10 on 733 views"
     },
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "26 views a film instead of 45"
+      "found": "14 views a film instead of 53"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "27 on 1426 views"
+      "found": "27 on 1428 views"
     },
     {
       "area": "Numbers",
@@ -196,13 +421,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 92,
+  "rounds": 93,
   "history": [
-    [
-      "2026-12-29T20:55:09.476519+00:00",
-      776,
-      785
-    ],
     [
       "2026-12-29T20:56:39.506012+00:00",
       785,
@@ -497,6 +717,11 @@
       "2027-01-02T11:37:32.360356+00:00",
       741,
       767
+    ],
+    [
+      "2027-01-02T18:59:36.970672+00:00",
+      706,
+      777
     ]
   ]
 }
