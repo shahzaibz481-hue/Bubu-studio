@@ -63,7 +63,8 @@
         "about": "Marble mausoleum in Agra, India",
         "kind": "World Heritage Sites in India",
         "readers": 100932,
-        "languages": 176
+        "languages": 176,
+        "refused": "2027-01-02"
       },
       {
         "title": "French Revolution",
@@ -144,7 +145,8 @@
         "about": "Ancient Roman amphitheater in Rome",
         "kind": "Ancient Roman buildings and structures",
         "readers": 74163,
-        "languages": 141
+        "languages": 141,
+        "refused": "2027-01-02"
       },
       {
         "title": "War of 1812",
@@ -445,7 +447,8 @@
         "about": "Italian state from 756 to 1870",
         "kind": "World Heritage Sites in Italy",
         "readers": 37559,
-        "languages": 88
+        "languages": 88,
+        "refused": "2027-01-02"
       },
       {
         "title": "Leaning Tower of Pisa",
@@ -641,7 +644,8 @@
         "about": "Title of Ancient Egyptian rulers",
         "kind": "Bronze Age civilizations",
         "readers": 27600,
-        "languages": 127
+        "languages": 127,
+        "refused": "2027-01-02"
       },
       {
         "title": "Chandragupta Maurya",
@@ -655,7 +659,8 @@
         "about": "Ancient Greek kingdom in the southern Balkans",
         "kind": "Former empires",
         "readers": 26457,
-        "languages": 101
+        "languages": 101,
+        "refused": "2027-01-02"
       },
       {
         "title": "Kingdom of Kush",
@@ -755,14 +760,16 @@
         "about": "Book of the New Testament",
         "kind": "Archaeological sites in Turkey",
         "readers": 21010,
-        "languages": 118
+        "languages": 118,
+        "refused": "2027-01-02"
       },
       {
         "title": "Mount Etna",
         "about": "Active volcano on the east coast of Sicily, Italy",
         "kind": "World Heritage Sites in Italy",
         "readers": 20464,
-        "languages": 114
+        "languages": 114,
+        "refused": "2027-01-02"
       },
       {
         "title": "Euclid",
@@ -1546,7 +1553,8 @@
         "about": "Cultural syncretism in Central and South Asia in antiquity",
         "kind": "Archaeological cultures of South Asia",
         "readers": 6027,
-        "languages": 32
+        "languages": 32,
+        "refused": "2027-01-02"
       },
       {
         "title": "Samos",
