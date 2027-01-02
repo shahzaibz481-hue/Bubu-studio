@@ -1,0 +1,799 @@
+{
+  "id": "the-hidden-wonders-of-carlsbad-caverns",
+  "subject": "Carlsbad Caverns National Park",
+  "category_slug": "hidden-world-geography",
+  "title_en": "The Hidden Wonders of Carlsbad Caverns",
+  "title_hi": "एक कमरे में 793,000 चमगादड़! हैरान कर देने वाली हक़ीक़त",
+  "summary_en": "This documentary explores the vast underground labyrinth of Carlsbad Caverns, detailing its geological formations, historical exploration, and the massive bat populations. It highlights the ongoing efforts to map the cave's mysteries while preserving its delicate natural environment.",
+  "keywords": [
+    "Carlsbad Caverns National Park",
+    "Carlsbad Caverns National Park",
+    "Mexican free-tailed bats",
+    "cave exploration history",
+    "limestone cave formations",
+    "underground cave mapping",
+    "Jim White cave discovery"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Carlsbad Caverns National Park",
+      "url": "https://en.wikipedia.org/wiki/Carlsbad_Caverns_National_Park"
+    },
+    {
+      "id": "src1",
+      "title": "whc.unesco.org: Carlsbad Caverns National Park - UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/721"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Technicians used thermal imaging cameras to count 793,000 bats in 2005.",
+      "quote": "Technicians used thermal imaging cameras to count 793,000 bats in 2005.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In 1898, a teenager named Jim White explored the cavern.",
+      "quote": "In 1898, a teenager named Jim White explored the cavern.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Some rooms are not open to the public because of inaccessibility and safety issues.",
+      "quote": "Some of the following rooms are not open to the public because of inaccessibility and safety issues.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "One small room sits high in the ceiling above the main entrance hall.",
+      "quote": "Balloon Ballroom Located in the ceiling above the main entrance hall",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "People had to tie ropes to balloons to float into that passage.",
+      "quote": "first accessed by tying a rope to a bunch of balloons and floating them into the passage.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A large, unadorned rocky passage holds a population of bats.",
+      "quote": "Bat Cave A large, unadorned rocky passage connected to the main entrance corridor.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Bifrost Room is named for a rainbow bridge in the sky.",
+      "quote": "Its name refers to a Norse myth about a world in the sky that was accessed from Earth by a rainbow",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Under the Guadalupe Room, a space called Lil' Lechuguilla was found in 1976.",
+      "quote": "Lil' Lechuguilla Discovered in 1976, a room under the Guadalupe Room",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Explorers tied a balsa wood loop to helium-filled balloons.",
+      "quote": "Explorers floated up a lightweight cord using a balsa wood loop with helium-filled balloons attached",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "This balloon floated over a stalagmite 255 feet above the floor.",
+      "quote": "A stalagmite leans out of a dome area 255 feet (78 m) above the Big Room floor",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They pulled a climbing rope into a place they called The Spirit World.",
+      "quote": "Then they pulled a climbing rope into position and ascended into what they named The Spirit World.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In 1993, a mile of passages was found in the New Mexico Room.",
+      "quote": "In 1993, a series of small passages was found in the ceiling of the New Mexico Room totaling nearly a mile",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Technicians later found a room filled with over 1,000 bat bones.",
+      "quote": "more than 1,000 bat bones were discovered inside the room.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Cavers broke through into a room in 1986.",
+      "quote": "cavers broke through into a room in 1986.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Over 120 miles of cave passage has been explored and mapped.",
+      "quote": "Over 120 miles (190 km) of cave passage has been explored and mapped.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A team from Boston University questioned if millions ever existed in the rocks.",
+      "quote": "A study published in 2009 by a team from Boston University questions whether millions of bats ever existed in the caverns.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In 1985, a new method of exploration was invented.",
+      "quote": "In 1985, a new method of exploration was invented.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Living Cavern",
+      "lines": [
+        {
+          "ur": "Technicians نے دو ہزار پانچ میں سات لاکھ ترانوے ہزار bats کو گننے کے لیے thermal imaging cameras کا use کیا۔",
+          "hi": "टेक्नीशियन्स ने दो हज़ार पाँच में सात लाख तिरानवे हज़ार बैट्स को गिनने के लिए थर्मल इमेजिंग कैमराज़ का यूज़ किया।",
+          "en": "Technicians used thermal imaging cameras to count 793,000 bats in 2005."
+        },
+        {
+          "ur": "یہ bats ایک limestone chamber کے اندر رہتے ہیں جسے Big Room کہا جاتا ہے۔",
+          "hi": "ये बैट्स एक लाइमस्टोन चेंबर के अंदर रहते हैं जिसे बिग रूम कहा जाता है।",
+          "en": "These bats live inside a limestone chamber called the Big Room."
+        },
+        {
+          "ur": "اس room کی لمبائی چار ہزار feet ہے اور یہ دو سو پچپن feet اونچا ہے۔",
+          "hi": "इस रूम की लंबाई चार हज़ार फ़ीट है और ये दो सौ पचपन फ़ीट ऊंचा है।",
+          "en": "The room is 4,000 feet long and 255 feet high."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The First Descent",
+      "lines": [
+        {
+          "ur": "اٹھارہ سو اٹھانوے میں، Jim White نام کے ایک لڑکے نے cavern کو explore کیا۔",
+          "hi": "अठारह सौ अट्ठानवे में, जिम व्हाइट नाम के एक लड़के ने केवर्न को एक्सप्लोर किया।",
+          "en": "In 1898, a teenager named Jim White explored the cavern."
+        },
+        {
+          "ur": "Jim White نے ایک homemade wire ladder کے ساتھ cavern کو explore کیا۔",
+          "hi": "जिम व्हाइट ने एक होममेड वायर लैडर के साथ केवर्न को एक्सप्लोर किया।",
+          "en": "Jim White explored the cavern with a homemade wire ladder."
+        },
+        {
+          "ur": "اس نے cavern کے بہت سے rooms کے نام رکھے۔",
+          "hi": "उसने केवर्न के बहुत से रूम्स के नाम रखे।",
+          "en": "He named many of the rooms in the cavern."
+        },
+        {
+          "ur": "اس نے ایک room کا نام Big Room رکھا۔",
+          "hi": "उसने एक रूम का नाम बिग रूम रखा।",
+          "en": "He named a room the Big Room."
+        },
+        {
+          "ur": "اس نے ایک formation کا نام Totem Pole رکھا۔",
+          "hi": "उसने एक फॉर्मेशन का नाम टोटम ध्रुव रखा।",
+          "en": "He named a formation the Totem Pole."
+        },
+        {
+          "ur": "اس نے ایک پتھر دیکھا اور اس کا نام Rock of Ages رکھا۔",
+          "hi": "उसने एक पत्थर देखा और उसका नाम रॉक ऑफ़ एजेस रखा।",
+          "en": "He saw a rock he named the Rock of Ages."
+        },
+        {
+          "ur": "اس نے Witch's Finger اور Giant Dome کے نام بھی رکھے۔",
+          "hi": "उसने विचेस फिंगर और जायंट डोम के नाम भी रखे।",
+          "en": "He also named the Witch's Finger and the Giant Dome."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              32.17527778,
+              -104.44388889
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Carlsbad Caverns National Pa",
+                "lat": 32.17527778,
+                "lon": -104.44388889,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Hidden Depths and Dangers",
+      "lines": [
+        {
+          "ur": "کچھ rooms پبلک کے لیے نہیں کھلے ہیں کیونکہ وہاں پہنچنا مشکل ہے اور safety کے issues ہیں۔",
+          "hi": "कुछ रूम्स पब्लिक के लिए नहीं खुले हैं क्योंकि वहां पहुंचना मुश्किल है और सेफ्टी के इश्यूज हैं।",
+          "en": "Some rooms are not open to the public because of inaccessibility and safety issues."
+        },
+        {
+          "ur": "ایک چھوٹا سا room main entrance hall کے اوپر چھت میں اونچائی پر ہے۔",
+          "hi": "एक छोटा सा रूम मेन एंट्रेंस हॉल के ऊपर छत में ऊंचाई पर है।",
+          "en": "One small room sits high in the ceiling above the main entrance hall."
+        },
+        {
+          "ur": "لوگوں کو اس passage میں جانے کے لیے balloons سے رسیاں باندھنی پڑتی تھیں۔",
+          "hi": "लोगों को उस पैसेज में जाने के लिए बैलून्स से रस्सियां बांधनी पड़ती थीं।",
+          "en": "People had to tie ropes to balloons to float into that passage."
+        },
+        {
+          "ur": "ایک بڑا، سادہ سا پتھریلا passage ہے جہاں بہت سارے چمگادڑ رہتے ہیں۔",
+          "hi": "एक बड़ा, सादा सा पथरीला पैसेज है जहां बहुत सारे चमगादड़ रहते हैं।",
+          "en": "A large, unadorned rocky passage holds a population of bats."
+        },
+        {
+          "ur": "بیسویں century کی شروعات میں اس cave سے چمگادڑوں کی بیٹ نکالی جاتی تھی۔",
+          "hi": "बीसवीं सेंचुरी की शुरुआत में इस केव से चमगादड़ों की बीट निकाली जाती थी।",
+          "en": "This cave was mined for bat guano in the early 20th century."
+        },
+        {
+          "ur": "Bifrost Room کا نام آسمان میں ایک rainbow bridge پر رکھا گیا ہے۔",
+          "hi": "बाइफ्रॉस्ट रूम का नाम आसमान में एक रेनबो ब्रिज पर रखा गया है।",
+          "en": "The Bifrost Room is named for a rainbow bridge in the sky."
+        },
+        {
+          "ur": "military نے اس cave کو emergency fallout shelter کے طور پر test کیا تھا۔",
+          "hi": "मिलिट्री ने इस केव को इमरजेंसी फालआउट शल्टर के तौर पर टेस्ट किया था।",
+          "en": "The military tested the cave as an emergency fallout shelter."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Hidden Rooms",
+      "lines": [
+        {
+          "ur": "لمبی، سیدھی passage کے پھرش پر گہرے دراریں پڑی ہوئی ہیں۔",
+          "hi": "लम्बी, सीधी पैसेज के फर्श पर गहरे दरारें पड़ी हुई हैं।",
+          "en": "Deep fissures cut into the floor of the long, straight passage."
+        },
+        {
+          "ur": "یہ دراریں کسی بھی جانی-پہچانی جگہ تک نہیں جاتیں۔",
+          "hi": "ये दरारें किसी भी जानी-पहचानी जगह तक नहीं जातीं।",
+          "en": "These cracks do not lead to any known destination."
+        },
+        {
+          "ur": "Guadalupe Room کے نیچے، انیس سو چھہتر میں Lil' Lechuguilla نام کی ایک جگہ ملی تھی۔",
+          "hi": "गुआडालुपे रूम के नीचे, उन्नीस सौ छिहत्तर में लिल' लेचुगुइला नाम की एक जगह मिली थी।",
+          "en": "Under the Guadalupe Room, a space called Lil' Lechuguilla was found in 1976."
+        },
+        {
+          "ur": "Mystery Room کا پھرش بڑا اور ڈھلوان والا ہے، اور وہاں سے دل کی دھڑکن جیسی آواز آتی ہے۔",
+          "hi": "मिस्ट्री रूम का फर्श बड़ा और ढलान वाला है, और वहां से दिल की धड़कन जैसी आवाज़ आती है।",
+          "en": "The Mystery Room has a large, sloping floor and a heartbeat-like noise."
+        },
+        {
+          "ur": "Spirit World سب سے اونچے پوائنٹ پر ہے، جو سفید stalagmites سے بھرا ہوا ہے جو فرشتوں جیسے لگتے ہیں۔",
+          "hi": "स्पिरिट वर्ल्ड सबसे ऊंचे पॉइंट पर है, जो सफ़ेद स्टैलगमाइट्स से भरा हुआ है जो फ़रिश्तों जैसे लगते हैं।",
+          "en": "The Spirit World sits at the highest point, filled with white stalagmites that look like angels."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Spirit World",
+      "lines": [
+        {
+          "ur": "انیس سو پچاسی میں، exploration کا ایک نیا طریقہ بنایا گیا۔",
+          "hi": "उन्नीस सौ पचासी में, एक्सप्लोरेशन का एक नया तरीक़ा बनाया गया।",
+          "en": "In 1985, a new method of exploration was invented."
+        },
+        {
+          "ur": "Explorers نے helium سے بھرے balloons کے ساتھ balsa wood کا ایک loop باندھا۔",
+          "hi": "एक्सप्लोरर्स ने हीलियम से भरे बैलून्स के साथ बल्सा वुड का एक लूप बांधा।",
+          "en": "Explorers tied a balsa wood loop to helium-filled balloons."
+        },
+        {
+          "ur": "یہ balloon زمین سے دو سو پچپن feet اوپر ایک stalagmite کے اوپر تیرنے لگا۔",
+          "hi": "ये बैलून ज़मीन से दो सौ पचपन फ़ीट ऊपर एक स्टैलगमाइट के ऊपर तैरने लगा।",
+          "en": "This balloon floated over a stalagmite 255 feet above the floor."
+        },
+        {
+          "ur": "انہوں نے ایک climbing rope کو اس جگہ تک کھینچا جسے وہ The Spirit World کہتے تھے۔",
+          "hi": "उन्होंने एक क्लाइम्बिंग रोप को उस जगह तक खींचा जिसे वो द स्पिरिट वर्ल्ड कहते थे।",
+          "en": "They pulled a climbing rope into a place they called The Spirit World."
+        },
+        {
+          "ur": "انیس سو ترانوے میں، New Mexico Room میں ایک میل تک کے passages ملے۔",
+          "hi": "उन्नीस सौ तिरानवे में, न्यू मेक्सिको रूम में एक मील तक के पैसेजेस मिले।",
+          "en": "In 1993, a mile of passages was found in the New Mexico Room."
+        },
+        {
+          "ur": "بعد میں technicians کو ایک کمرہ ملا جو ایک ہزار سے زیادہ چمگادڑوں کی ہڈیوں سے بھرا تھا۔",
+          "hi": "बाद में टेक्नीशियन्स को एक कमरा मिला जो एक हज़ार से ज़्यादा चमगादड़ों की हड्डियों से भरा था।",
+          "en": "Technicians later found a room filled with over 1,000 bat bones."
+        },
+        {
+          "ur": "گپھاؤں میں ابھی بھی کچھ ایسے علاقے ہیں جہاں پہنچا نہیں جا سکتا، جن میں inaccessible passages اور chambers ہیں۔",
+          "hi": "गुफाओं में अभी भी कुछ ऐसे इलाक़े हैं जहां पहुंचा नहीं जा सकता, जिनमें इनएक्सेसिबल पैसेजेस और चेंबर्स हैं।",
+          "en": "There are still unexplored areas of the caves with inaccessible passages and chambers."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1898",
+                "label": "Jim White exploration"
+              },
+              {
+                "when": "1976",
+                "label": "Lil' Lechuguilla found"
+              },
+              {
+                "when": "1993",
+                "label": "New Mexico passages"
+              },
+              {
+                "when": "2005",
+                "label": "Bat population count"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Hidden Depths",
+      "lines": [
+        {
+          "ur": "انیس سو دس s میں، لوگوں نے guano نکالنے کے لیے entrance کے نیچے ایک گڑھا کھودا۔",
+          "hi": "उन्नीस सौ दस एस में, लोगों ने गुआनो निकालने के लिए एंट्रेंस के नीचे एक गड्ढा खोदा।",
+          "en": "In the 1910s, men dug a pit below the entrance to mine guano."
+        },
+        {
+          "ur": "پھر، cavers نے park managers سے rubble pile میں کھدائی کرنے کی اجازت مانگی۔",
+          "hi": "फिर, केवर्स ने पार्क मैनेजर्स से रबल पाइल में खुदाई करने की इजाज़त मांगी।",
+          "en": "Then, cavers asked park managers for permission to dig into a rubble pile."
+        },
+        {
+          "ur": "جب موسم بدلا، تو rubble pile کے پتھروں کے بیچ ہوا سیٹی کی طرح بجنے لگی۔",
+          "hi": "जब मौसम बदला, तो रबल पाइल के पत्थरों के बीच हवा सीटी की तरह बजने लगी।",
+          "en": "Wind whistled between the rocks in the rubble pile when the weather changed."
+        },
+        {
+          "ur": "انیس سو چھیاسی میں، cavers نے ایک کمرے میں راستہ بنا لیا۔",
+          "hi": "उन्नीस सौ छियासी में, केवर्स ने एक कमरे में रास्ता बना लिया।",
+          "en": "Cavers broke through into a room in 1986."
+        },
+        {
+          "ur": "ایک سو بیس miles سے زیادہ cave passage کو explore اور map کیا گیا ہے۔",
+          "hi": "एक सौ बीस माइल्स से ज़्यादा केव पैसेज को एक्सप्लोर और मैप किया गया है।",
+          "en": "Over 120 miles of cave passage has been explored and mapped."
+        },
+        {
+          "ur": "اس cave کو ایک ہزار چھ سو feet کی گہرائی تک map کیا گیا ہے۔",
+          "hi": "इस केव को एक हज़ार छह सौ फ़ीट की गहराई तक मैप किया गया है।",
+          "en": "The cave has been mapped to a depth of 1,600 feet."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "excavation",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Vanishing Clouds",
+      "lines": [
+        {
+          "ur": "Jim White نے cave کے entrance کو دیکھا اور اسے لگا جیسے کوئی volcano یا whirlwind ہو۔",
+          "hi": "जिम व्हाइट ने केव के एंट्रेंस को देखा और उसे लगा जैसे कोई वॉल्केनो या व्हर्लविंड हो।",
+          "en": "Jim White watched the cave entrance and thought he saw a volcano or a whirlwind."
+        },
+        {
+          "ur": "bats ایک گھنے group میں باہر نکلے، اور اوپر کی طرف counterclockwise corkscrew کرتے ہوئے نکلے۔",
+          "hi": "बैट्स एक घने ग्रुप में बाहर निकले, और ऊपर की तरफ़ काउंटरक्लॉकवाइज़ कॉर्कस्क्रू करते हुए निकले।",
+          "en": "The bats emerged in a dense group, corkscrewing upwards and counterclockwise."
+        },
+        {
+          "ur": "اب سوچو: کیا caverns میں کبھی millions bats رہتے تھے؟",
+          "hi": "अब सोचो: क्या केवर्नज़ में कभी मिलियंस बैट्स रहते थे?",
+          "en": "Now think: did millions of bats ever live in the caverns?"
+        },
+        {
+          "ur": "Boston University کی ایک team نے سوال اٹھایا کہ کیا rocks میں کبھی millions موجود تھے۔",
+          "hi": "बोस्टन यूनिवर्सिटी की एक टीम ने सवाल उठाया कि क्या रॉक्स में कभी मिलियंस मौजूद थे।",
+          "en": "A team from Boston University questioned if millions ever existed in the rocks."
+        },
+        {
+          "ur": "Visitors ایک amphitheater میں بیٹھتے ہیں تاکہ bats کو رات میں corkscrew کرتے ہوئے دیکھ سکیں۔",
+          "hi": "विजिटर्स एक एम्फीथिएटर में बैठते हैं ताकि बैट्स को रात में कॉर्कस्क्रू करते हुए देख सकें।",
+          "en": "Visitors sit in an amphitheater to watch the bats corkscrew into the night."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 7,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-secret-world-beneath-the-desert-floor",
+      "title_en": "The Secret World Beneath The Desert Floor",
+      "lines": [
+        {
+          "ur": "Jim White نام کے ایک teenager نے ایک homemade wire ladder کے ساتھ cavern کو explore کیا۔",
+          "hi": "जिम व्हाइट नाम के एक टीनएजर ने एक होममेड वायर लैडर के साथ केवर्न को एक्सप्लोर किया।",
+          "en": "A teenager named Jim White explored the cavern with a homemade wire ladder."
+        },
+        {
+          "ur": "وہ Big Room نام کے ایک limestone chamber میں چڑھا۔",
+          "hi": "वो बिग रूम नाम के एक लाइमस्टोन चेंबर में चढ़ा।",
+          "en": "He climbed into a limestone chamber called the Big Room."
+        },
+        {
+          "ur": "یہ room چار ہزار feet لمبا اور دو سو پچپن feet اونچا تھا۔",
+          "hi": "ये रूम चार हज़ार फ़ीट लंबा और दो सौ पचपन फ़ीट ऊंचा था।",
+          "en": "The room stretched 4,000 feet long and 255 feet high."
+        },
+        {
+          "ur": "Jim White نے اندھیرے میں millions Mexican free-tailed bats دیکھے۔",
+          "hi": "जिम व्हाइट ने अंधेरे में मिलियंस मेक्सिकन फ्री-टेल्ड बैट्स देखे।",
+          "en": "Jim White saw millions of Mexican free-tailed bats in the dark."
+        },
+        {
+          "ur": "bats ایک گھنے group میں باہر نکلے، اور اوپر کی طرف counterclockwise corkscrewing کرتے ہوئے نکلے۔",
+          "hi": "बैट्स एक घने ग्रुप में बाहर निकले, और ऊपर की तरफ़ काउंटरक्लॉकवाइज़ कॉर्कस्क्रूइंग करते हुए निकले।",
+          "en": "The bats emerged in a dense group, corkscrewing upwards and counterclockwise."
+        },
+        {
+          "ur": "اب سوچو: کیا rocks میں کبھی millions bats رہتے تھے؟",
+          "hi": "अब सोचो: क्या रॉक्स में कभी मिलियंस बैट्स रहते थे?",
+          "en": "Now think: did millions of bats ever live in the rocks?"
+        },
+        {
+          "ur": "Boston University کی ایک team نے سوال اٹھایا کہ کیا کبھی millions موجود تھے۔",
+          "hi": "बोस्टन यूनिवर्सिटी की एक टीम ने सवाल उठाया कि क्या कभी मिलियंस मौजूद थे।",
+          "en": "A team from Boston University questioned if millions ever existed."
+        },
+        {
+          "ur": "Jim White نے cave کا entrance دیکھا اور اسے لگا کہ اس نے کوئی volcano یا whirlwind دیکھا ہے۔",
+          "hi": "जिम व्हाइट ने केव का एंट्रेंस देखा और उसे लगा कि उसने कोई वॉल्केनो या व्हर्लविंड देखा है।",
+          "en": "Jim White watched the cave entrance and thought he saw a volcano or a whirlwind."
+        },
+        {
+          "ur": "اب visitors ایک amphitheater میں بیٹھتے ہیں تاکہ bats کو باہر اڑتے ہوئے دیکھ سکیں۔",
+          "hi": "अब विजिटर्स एक एम्फीथिएटर में बैठते हैं ताकि बैट्स को बाहर उड़ते हुए देख सकें।",
+          "en": "Now visitors sit in an amphitheater to watch the bats fly out."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "excavation",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              32.17527778,
+              -104.44388889
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Carlsbad Caverns National Pa",
+                "lat": 32.17527778,
+                "lon": -104.44388889,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "excavation",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "the-hidden-rooms-of-the-carlsbad-caverns",
+      "title_en": "The Hidden Rooms Of The Carlsbad Caverns",
+      "lines": [
+        {
+          "ur": "اس cave میں ایک سو بیس miles سے زیادہ کے explored اور mapped passage ہیں۔",
+          "hi": "इस केव में एक सौ बीस माइल्स से ज़्यादा के एक्सप्लोर्ड और मैप्ड पैसेज हैं।",
+          "en": "The cave has over 120 miles of explored and mapped passage."
+        },
+        {
+          "ur": "Big Room نام کا ایک limestone chamber زمین کے اندر گہرائی میں ہے۔",
+          "hi": "बिग रूम नाम का एक लाइमस्टोन चेंबर ज़मीन के अंदर गहराई में है।",
+          "en": "A limestone chamber called the Big Room sits deep underground."
+        },
+        {
+          "ur": "main entrance hall کے اوپر، چھت میں ایک چھوٹا سا کمرہ ہے۔",
+          "hi": "मेन एंट्रेंस हॉल के ऊपर, छत में एक छोटा सा कमरा है।",
+          "en": "One small room sits high in the ceiling above the main entrance hall."
+        },
+        {
+          "ur": "لوگوں کو اس passage میں floating کے لیے balloons سے رسیاں باندھنی پڑتی تھیں۔",
+          "hi": "लोगों को उस पैसेज में फ्लोटिंग के लिए बैलून्स से रस्सियां बांधनी पड़ती थीं।",
+          "en": "People had to tie ropes to balloons to float into that passage."
+        },
+        {
+          "ur": "انیس سو پچاسی میں، explorers نے helium سے بھرے balloons سے balsa wood کا ایک loop باندھا۔",
+          "hi": "उन्नीस सौ पचासी में, एक्सप्लोरर्स ने हीलियम से भरे बैलून्स से बल्सा वुड का एक लूप बांधा।",
+          "en": "In 1985, explorers tied a balsa wood loop to helium-filled balloons."
+        },
+        {
+          "ur": "انہوں نے ایک climbing rope کو اس جگہ تک کھینچا جسے وہ The Spirit World کہتے تھے۔",
+          "hi": "उन्होंने एक क्लाइम्बिंग रोप को उस जगह तक खींचा जिसे वो द स्पिरिट वर्ल्ड कहते थे।",
+          "en": "They pulled a climbing rope into a place they called The Spirit World."
+        },
+        {
+          "ur": "انیس سو پچاسی میں، exploration کا ایک نیا طریقہ invented ہوا۔",
+          "hi": "उन्नीस सौ पचासी में, एक्सप्लोरेशन का एक नया तरीक़ा इन्वेंटेड हुआ।",
+          "en": "In 1985, a new method of exploration was invented."
+        },
+        {
+          "ur": "ابھی بھی caves کے کچھ ایسے unexplored علاقے ہیں جہاں کے passages اور chambers تک پہنچنا ممکن نہیں ہے۔",
+          "hi": "अभी भी केव्स के कुछ ऐसे अनएक्सप्लोर्ड इलाक़े हैं जहां के पैसेजेस और चेंबर्स तक पहुंचना मुमकिन नहीं है।",
+          "en": "There are still unexplored areas of the caves with inaccessible passages and chambers."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 9,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 10,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 11,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
