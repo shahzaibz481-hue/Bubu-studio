@@ -3,12 +3,12 @@ name: Documentary Studio V2 — Clip of a new look
 # No production, review queue or social platform is touched.
 on:
   push:
-    branches: [documentary-studio-v2]
+    branches: [doc-v2-audit-test-20270102]
     paths: [data/doc_v2/look_clip.json]
 permissions:
   contents: write
 concurrency:
-  group: doc-v2-look-clip
+  group: doc-v2-look-clip-audit-test
   cancel-in-progress: true
 jobs:
   draw:
