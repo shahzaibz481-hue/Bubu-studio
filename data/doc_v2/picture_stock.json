@@ -715,5 +715,24 @@
     "busy": 1,
     "tries": 0,
     "looked_at": "2027-01-02T02:23:37.322263+00:00"
+  },
+  "secrets-of-the-great-pyramid-of-giza": {
+    "pictures": 60,
+    "seen": [
+      "Grande Illustrazione del Lombardo Veneto Vol 3 Plinio Secondo 300dpi",
+      "KhufuPyramidCasingStone-BritishMuseum-August19-08",
+      "Specimen of mortar from the Great Pyramid MET 23.187 EGDP017918",
+      "Giseh Sonnenbarke 12",
+      "Cheops-Pyramid@Eingaenge",
+      "Ancient Egypt Thinite Period Stone Vessels (28426796365)",
+      "Schiaparelli's excavations - Giza, Western necropolis, Mastaba G 5110 ",
+      "Perring1839bd1 0017",
+      "Herodotus Massimo Inv124478",
+      "Kheops-Pyramid",
+      "The Great Sphinx, Pyramids of Gizeh-1839) by David Roberts, RA",
+      "Spelterini Pyramids"
+    ],
+    "tries": 1,
+    "looked_at": "2027-01-02T02:25:06.727151+00:00"
   }
 }
