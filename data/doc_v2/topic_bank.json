@@ -5405,7 +5405,8 @@
         "readers": 7625,
         "languages": 23,
         "new": true,
-        "since": ""
+        "since": "",
+        "refused": "2027-01-02"
       },
       {
         "title": "Cyclone Ditwah",
@@ -5443,7 +5444,8 @@
         "readers": 7703,
         "languages": 20,
         "new": true,
-        "since": ""
+        "since": "",
+        "refused": "2027-01-02"
       },
       {
         "title": "Med Jets Flight 056",
@@ -5729,7 +5731,8 @@
         "about": "2009 aircraft accident in the Atlantic Ocean",
         "kind": "Aviation accidents and incidents caused by pilot error",
         "readers": 39480,
-        "languages": 51
+        "languages": 51,
+        "refused": "2027-01-02"
       },
       {
         "title": "Franklin's lost expedition",
@@ -5750,7 +5753,8 @@
         "about": "1987 radioactive contamination incident in Brazil",
         "kind": "Nuclear accidents and incidents",
         "readers": 36808,
-        "languages": 27
+        "languages": 27,
+        "refused": "2027-01-02"
       },
       {
         "title": "Gunfight at the O.K. Corral",
@@ -5915,7 +5919,8 @@
         "about": "2017 fatal fire in West London",
         "kind": "Urban fires",
         "readers": 26494,
-        "languages": 36
+        "languages": 36,
+        "refused": "2027-01-02"
       },
       {
         "title": "World Health Organization",
@@ -6001,7 +6006,8 @@
         "about": "1871 conflagration in Illinois, US",
         "kind": "Urban fires",
         "readers": 21765,
-        "languages": 41
+        "languages": 41,
+        "refused": "2027-01-02"
       },
       {
         "title": "2020 Summer Olympics",
@@ -6178,7 +6184,8 @@
         "about": "1982 aircraft accident in Washington, D.C.",
         "kind": "Bridge disasters",
         "readers": 15212,
-        "languages": 23
+        "languages": 23,
+        "refused": "2027-01-02"
       },
       {
         "title": "Burning of Washington",
@@ -6206,7 +6213,8 @@
         "about": "2009 piracy incident",
         "kind": "Rescue operations",
         "readers": 14504,
-        "languages": 14
+        "languages": 14,
+        "refused": "2027-01-02"
       },
       {
         "title": "Klondike Gold Rush",
@@ -7084,7 +7092,8 @@
         "about": "2020 aviation accident in Kerala, India",
         "kind": "Aviation accidents and incidents caused by pilot error",
         "readers": 3694,
-        "languages": 30
+        "languages": 30,
+        "refused": "2027-01-02"
       },
       {
         "title": "Mystery airship",
