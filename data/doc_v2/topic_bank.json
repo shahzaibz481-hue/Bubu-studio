@@ -216,7 +216,8 @@
         "about": "Neolithic archaeological site in Turkey",
         "kind": "Archaeological sites in Turkey",
         "readers": 60005,
-        "languages": 77
+        "languages": 77,
+        "refused": "2027-01-02"
       },
       {
         "title": "Bay of Pigs Invasion",
@@ -468,7 +469,8 @@
         "about": "Hostility, prejudice, or discrimination against Jews",
         "kind": "Trade routes",
         "readers": 36590,
-        "languages": 101
+        "languages": 101,
+        "refused": "2027-01-02"
       },
       {
         "title": "St. Peter's Basilica",
@@ -496,7 +498,8 @@
         "about": "Group of diseases involving cell growth",
         "kind": "World Heritage Sites in Italy",
         "readers": 35208,
-        "languages": 182
+        "languages": 182,
+        "refused": "2027-01-02"
       },
       {
         "title": "Tenochtitlan",
@@ -517,7 +520,8 @@
         "about": "Largest Greek island",
         "kind": "Bronze Age civilizations",
         "readers": 34607,
-        "languages": 133
+        "languages": 133,
+        "refused": "2027-01-02"
       },
       {
         "title": "Assyria",
