@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:43Z",
+ "updated": "2027-01-02T10:54Z",
  "generic": [
   "urdu cartoon",
   "urdu cartoon story",
@@ -15,8 +15,8 @@
   "hindi cartoon",
   "hindi cartoon story",
   "hindi cartoon video",
+  "hindi cartoon for kids",
   "hindi cartoon song",
-  "hindi cartoon new",
   "hindi cartoons",
   "हिंदी कार्टून",
   "hindi cartoon story koo koo tv",
@@ -32,6 +32,10 @@
   "tiktok4": []
  },
  "log": [
+  {
+   "t": "2027-01-02T10:54Z",
+   "text": "Research: 282 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
+  },
   {
    "t": "2027-01-01T04:43Z",
    "text": "Research: 291 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
@@ -127,10 +131,6 @@
   {
    "t": "2026-12-12T05:04Z",
    "text": "Research: 264 search phrases found for 44 topics (top now: urdu cartoon, urdu cartoon story, urdu cartoon for kids)"
-  },
-  {
-   "t": "2026-12-11T05:21Z",
-   "text": "Facebook comment not posted: the Page token needs the permissions pages_manage_engagement and pages_read_user_content"
   }
  ]
 }
