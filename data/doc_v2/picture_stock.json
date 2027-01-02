@@ -910,5 +910,20 @@
     ],
     "tries": 1,
     "looked_at": "2027-01-02T12:55:13.338487+00:00"
+  },
+  "the-sinking-of-the-ss-andrea-doria": {
+    "pictures": 7,
+    "seen": [
+      "MS Stockholm bow damage after collision with SS Andrea Doria",
+      "Andrea Doria sinking 2",
+      "StateLibQld 1 171275 Stockholm (ship)",
+      "SS Andrea Doria",
+      "Andrea Doria on slip",
+      "MS-Stockholm-Profile-Fo9438A",
+      "Brosen lifeboats scandinavia"
+    ],
+    "busy": 2,
+    "tries": 0,
+    "looked_at": "2027-01-02T13:30:06.582212+00:00"
   }
 }
