@@ -20,7 +20,7 @@
      "matter": 1
     }
    },
-   "frames": 72,
+   "frames": 62,
    "seed": 11,
    "samples": 16
   },
@@ -36,7 +36,7 @@
      "matter": 1
     }
    },
-   "frames": 101,
+   "frames": 87,
    "seed": 11,
    "samples": 16
   },
@@ -50,7 +50,7 @@
      "matter": 1
     }
    },
-   "frames": 89,
+   "frames": 77,
    "seed": 11,
    "samples": 16
   },
@@ -59,7 +59,7 @@
    "scene": "cabin",
    "cam": 1,
    "params": {
-    "jolt": -7.0,
+    "jolt": -7,
     "mouth": [
      {
       "lowerLipUp": 0.25
@@ -83,7 +83,7 @@
       "lowerLipDown": 0.051,
       "JawDrop": 0.019,
       "MouthRightPullSide": 0.054,
-      "LipsKiss": 0.0,
+      "LipsKiss": 0,
       "lowerLipUp": 0.188,
       "UpperLipUp": 0.042,
       "MouthLeftPullSide": 0.054
@@ -178,22 +178,22 @@
       "UpperLipUp": 0.002
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "LipsKiss": 0.125,
       "lowerLipUp": 0.062,
       "MouthLeftPullSide": 0.001,
       "JawDrop": 0.078,
       "MouthRightPullSide": 0.001,
-      "UpperLipUp": 0.0
+      "UpperLipUp": 0
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "JawDrop": 0.024,
-      "MouthRightPullSide": 0.0,
+      "MouthRightPullSide": 0,
       "LipsKiss": 0.038,
       "lowerLipUp": 0.188,
-      "UpperLipUp": 0.0,
-      "MouthLeftPullSide": 0.0
+      "UpperLipUp": 0,
+      "MouthLeftPullSide": 0
      },
      {
       "lowerLipUp": 0.25
@@ -211,16 +211,16 @@
       "lowerLipUp": 0.25
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "JawDrop": 0.065,
       "MouthRightPullSide": 0.001,
       "LipsKiss": 0.1,
       "lowerLipUp": 0.188,
-      "UpperLipUp": 0.0,
+      "UpperLipUp": 0,
       "MouthLeftPullSide": 0.001
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "LipsKiss": 0.335,
       "lowerLipUp": 0.062,
       "MouthLeftPullSide": 0.003,
@@ -285,7 +285,7 @@
       "UpperLipUp": 0.018
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "MouthRightPullSide": 0.041,
       "MouthLeftPullSide": 0.041,
       "JawDrop": 0.273,
@@ -293,7 +293,7 @@
       "UpperLipUp": 0.011
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "LipsKiss": 0.191,
       "lowerLipUp": 0.062,
       "MouthLeftPullSide": 0.019,
@@ -302,7 +302,7 @@
       "UpperLipUp": 0.005
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "JawDrop": 0.041,
       "MouthRightPullSide": 0.004,
       "LipsKiss": 0.048,
@@ -385,7 +385,7 @@
       "UpperLipUp": 0.003
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "MouthRightPullSide": 0.012,
       "MouthLeftPullSide": 0.012,
       "JawDrop": 0.121,
@@ -393,7 +393,7 @@
       "UpperLipUp": 0.001
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "LipsKiss": 0.064,
       "lowerLipUp": 0.062,
       "MouthLeftPullSide": 0.006,
@@ -402,12 +402,12 @@
       "UpperLipUp": 0.001
      },
      {
-      "lowerLipDown": 0.0,
+      "lowerLipDown": 0,
       "JawDrop": 0.014,
       "MouthRightPullSide": 0.001,
       "LipsKiss": 0.021,
       "lowerLipUp": 0.188,
-      "UpperLipUp": 0.0,
+      "UpperLipUp": 0,
       "MouthLeftPullSide": 0.001
      }
     ],
@@ -416,7 +416,7 @@
      "matter": 1
     }
    },
-   "frames": 50,
+   "frames": 43,
    "seed": 11,
    "samples": 16
   },
@@ -430,7 +430,7 @@
      "matter": 1
     }
    },
-   "frames": 31,
+   "frames": 27,
    "seed": 11,
    "samples": 16
   },
@@ -444,7 +444,7 @@
      "matter": 1
     }
    },
-   "frames": 75,
+   "frames": 64,
    "seed": 11,
    "samples": 16,
    "fade_out": 0.7
