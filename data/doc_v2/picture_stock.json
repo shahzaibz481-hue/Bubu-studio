@@ -825,5 +825,16 @@
     "busy": 2,
     "tries": 0,
     "looked_at": "2027-01-02T07:06:26.578483+00:00"
+  },
+  "momofuku-ando-instant-noodles": {
+    "pictures": 3,
+    "seen": [
+      "MOMO FUKU Noodle, by NISSIN",
+      "Nissanchickenrameninabowl-oct-2014",
+      "Osaka Castle 03bs3200"
+    ],
+    "busy": 2,
+    "tries": 0,
+    "looked_at": "2027-01-02T11:31:27.935915+00:00"
   }
 }
