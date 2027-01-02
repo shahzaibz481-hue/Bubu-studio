@@ -1,0 +1,925 @@
+{
+  "id": "chernobyl-the-day-the-reactor-exploded",
+  "subject": "Chernobyl disaster",
+  "category_slug": "real-stories-events",
+  "title_en": "Chernobyl: The Day the Reactor Exploded",
+  "summary_en": "The documentary chronicles the catastrophic explosion of Reactor 4 and the immediate, deadly consequences of the radiation leak. It explores the human toll, the failed containment efforts, and the long-term environmental and economic impact on the Soviet Union.",
+  "keywords": [
+    "Chernobyl disaster",
+    "Chernobyl nuclear disaster",
+    "Soviet Union history",
+    "radiation exposure effects",
+    "reactor core explosion",
+    "Pripyat evacuation",
+    "nuclear power accident"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Chernobyl disaster",
+      "url": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
+    },
+    {
+      "id": "src1",
+      "title": "embryo.asu.edu: Chernobyl Heart (2003) | Embryo Project Encyclopedia",
+      "url": "https://embryo.asu.edu/pages/chernobyl-heart-2003"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata: Chernobyl disaster",
+      "url": "https://www.wikidata.org/wiki/Q486"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "A blue beam of light shot into infinity from the reactor building.",
+      "quote": "Aleksandr Yuvchenko looked up and saw a laser-like beam of blue light flooding into infinity.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The reactor core began to fracture as the power jumped ten times higher.",
+      "quote": "The reactor output jumped to 30,000 MW thermal, ten times its normal power.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Steam pressure blew the heavy roof off the building.",
+      "quote": "Steam pressure from the damaged fuel channels escaped into the reactor's exterior cooling structure. This pressure caused a steam explosion that tore the upper biological shield through the roof.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A second blast hit with the force of 225 tons of TNT.",
+      "quote": "Water flashed to steam, causing a second explosion with the power of 225 tons of TNT.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The atmosphere in the control room was calm as the experiment was wrapping up.",
+      "quote": "The atmosphere in the control room at that point was calm",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "An operator pressed the emergency button to initiate a shutdown of the reactor.",
+      "quote": "an operator pressed the emergency AZ-5 button to initiate a scram",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The button engaged a mechanism to fully insert all control rods into the reactor.",
+      "quote": "The AZ-5 button engaged a drive mechanism to fully insert all control rods",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Each rod carried a tip of graphite to boost the power output.",
+      "quote": "had attached to its end a graphite neutron moderator extension",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "When the graphite extensions sat within the water of the core, they increased the reactor power.",
+      "quote": "initially displaced neutron-absorbing water with neutron-moderating graphite",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "As the rods moved downward, a power spike occurred and the core began to fracture.",
+      "quote": "a power spike occurred, and the core overheated, causing some of the fuel rods to fracture.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The reactor output jumped to 30,000 MW thermal, ten times its normal power.",
+      "quote": "the reactor output jumped to around 30,000 MW thermal, 10 times its normal operational output",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Steam pressure from the damaged fuel channels escaped into the reactor's exterior cooling structure.",
+      "quote": "Explosive steam pressure from the damaged fuel channels escaping into the reactor's exterior cooling structure",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "This pressure caused a steam explosion that tore the upper biological shield through the roof.",
+      "quote": "caused the explosion that destroyed the reactor casing, tearing off and blasting the upper plate called the upper biological shield",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The blast ruptured more fuel channels and severed most of the coolant lines.",
+      "quote": "This explosion ruptured further fuel channels, as well as severing most of the coolant lines",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Water flashed to steam, causing a second explosion with the power of 225 tons of TNT.",
+      "quote": "A second, more powerful explosion, estimated to have had the power equivalent of 225 tons of TNT",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Red-hot fragments of graphite and fuel material shot into the air like sparks.",
+      "quote": "ejecting red-hot fragments of graphite moderator and damaged fuel channel material",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Aleksandr Yuvchenko looked up and saw a laser-like beam of blue light flooding into infinity.",
+      "quote": "saw a \"very beautiful\" laser-like beam of blue light caused by the ionized-air glow that appeared to be \"flooding up into infinity\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The fire inside reactor number 4 burned until May 10, 1986.",
+      "quote": "The fire inside reactor no. 4 continued to burn until 10 May 1986;",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Well over half of the graphite burned out.",
+      "quote": "it is possible that well over half of the graphite ultimately burned out",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "More than 5,000 tonnes of sand, lead, clay, and boron were dropped from helicopters.",
+      "quote": "more than 5,000 tonnes of sand, lead, clay, and neutron-absorbing boron were dropped from helicopters",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Virtually none of those materials reached the core.",
+      "quote": "it was later found that virtually none of those materials had reached the core",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "One firefighter felt his face prickle with a sensation like pins and needles.",
+      "quote": "feeling a sensation similar to pins and needles all over his face",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Hot particles of nuclear fuel and fission products flew into the air.",
+      "quote": "The explosion and fire threw hot particles of the nuclear fuel and more dangerous fission products into the air.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In the worst areas, radiation hit 5.6 roentgens every second.",
+      "quote": "The ionizing radiation levels in the worst-hit areas of the reactor building have been estimated to be 5.6 roentgens per second (R/s)",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "A lethal dose happens in less than one minute for unprotected workers.",
+      "quote": "In some areas, unprotected workers received fatal doses in less than a minute.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "One dosimeter buried in the rubble could measure 1,000 roentgens per second.",
+      "quote": "A dosimeter capable of measuring up to 1,000 R/s was buried in the rubble of a collapsed part of the building",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "Most remaining dosimeters read off scale because their limits were 0.001 roentgens per second.",
+      "quote": "Most remaining dosimeters had limits of 0.001 R/s and therefore read \"off scale\".",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Aleksandr Akimov assumed the reactor was intact because of inaccurate low readings.",
+      "quote": "Because of inaccurate low readings, reactor crew chief Aleksandr Akimov assumed that the reactor was intact.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Vasyl Durdynets told Valentyna Shevchenko that the fire was extinguished.",
+      "quote": "only at the end of the conversation did he mention that there had been a fire",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He said some were celebrating a wedding, others were gardening, and others were fishing in the Pripyat River.",
+      "quote": "Some are celebrating a wedding, others are gardening, and others are fishing",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The wind dispersed radioactive materials over Ukraine and Belarus.",
+      "quote": "The disaster released radioactive materials that were dispersed by wind over Ukraine, Belarus, Russia, and much of Europe.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The disaster released about 400 times more radioactive material than the atomic bombings of Hiroshima and Nagasaki combined.",
+      "quote": "Chernobyl is estimated to have released about 400 times more radioactive material than the atomic bombings of Hiroshima and Nagasaki combined",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "The Red Forest was killed outright by acute radiation exposure.",
+      "quote": "The forest immediately downwind of the plant, since known as the Red Forest, was killed outright by acute radiation exposure.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "4,000 people died in Chernobyl disaster.",
+      "quote": "4,000 people died in Chernobyl disaster.",
+      "sources": [
+        "wikidata",
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Blue Beam",
+      "lines": [
+        {
+          "ur": "reactor building سے روشنی کی ایک نیلی beam اننت تک نکل گئی۔",
+          "hi": "रिएक्टर बिल्डिंग से रोशनी की एक नीली बीम अनंत तक निकल गई।",
+          "en": "A blue beam of light shot into infinity from the reactor building."
+        },
+        {
+          "ur": "جیسے ہی power دس گنا بڑھ گئی، reactor core ٹوٹنے لگا۔",
+          "hi": "जैसे ही ताक़त दस गुना बढ़ गई, रिएक्टर कोर टूटने लगा।",
+          "en": "The reactor core began to fracture as the power jumped ten times higher."
+        },
+        {
+          "ur": "Steam کے pressure نے building کی بھاری چھت اڑا دی۔",
+          "hi": "स्टीम के प्रेशर ने बिल्डिंग की भारी छत उड़ा दी।",
+          "en": "Steam pressure blew the heavy roof off the building."
+        },
+        {
+          "ur": "ایک دوسرا blast ہوا، جس کی طاقت دو سو پچیس tons TNT کے برابر تھی۔",
+          "hi": "एक दूसरा ब्लास्ट हुआ, जिसकी ताक़त दो सौ पच्चीस टन्स टीएनटी के बराबर थी।",
+          "en": "A second blast hit with the force of 225 tons of TNT."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Final Button",
+      "lines": [
+        {
+          "ur": "جب experiment ختم ہونے والا تھا، تو control room کا ماحول ایک دم شانت تھا۔",
+          "hi": "जब एक्सपेरिमेंट ख़त्म होने वाला था, तो कंट्रोल रूम का माहौल एकदम शांत था।",
+          "en": "The atmosphere in the control room was calm as the experiment was wrapping up."
+        },
+        {
+          "ur": "ایک operator نے reactor کو shutdown کرنے کے لیے emergency button دبایا۔",
+          "hi": "एक ऑपरेटर ने रिएक्टर को शटडाउन करने के लिए इमरजेंसी बटन दबाया।",
+          "en": "An operator pressed the emergency button to initiate a shutdown of the reactor."
+        },
+        {
+          "ur": "button دباتے ہی ایک mechanism چالو ہوا تاکہ سارے control rods reactor کے اندر پوری طرح چلے جائیں۔",
+          "hi": "बटन दबाते ही एक मेकेनिज़्म चालू हुआ ताकि सारे कंट्रोल रॉड्स रिएक्टर के अंदर पूरी तरह चले जाएं।",
+          "en": "The button engaged a mechanism to fully insert all control rods into the reactor."
+        },
+        {
+          "ur": "ہر rod کے سرے پر graphite لگا تھا تاکہ power output بڑھ سکے۔",
+          "hi": "हर रॉड के सिरे पर ग्रेफाइट लगा था ताकि ताक़त आउटपुट बढ़ सके।",
+          "en": "Each rod carried a tip of graphite to boost the power output."
+        },
+        {
+          "ur": "جب graphite کے extensions core کے پانی کے اندر پہنچے، تو reactor کی power بڑھ گئی۔",
+          "hi": "जब ग्रेफाइट के एक्सटेंशन्स कोर के पानी के अंदर पहुंचे, तो रिएक्टर की ताक़त बढ़ गई।",
+          "en": "When the graphite extensions sat within the water of the core, they increased the reactor power."
+        },
+        {
+          "ur": "Rods ہر second میں صفر پوائنٹ چار meters کی speed سے نیچے کی طرف جا رہے تھے۔",
+          "hi": "रॉड्स हर सेकंड में शून्य पॉइंट चार मीटर्स की स्पीड से नीचे की तरफ़ जा रहे थे।",
+          "en": "The rods moved downward at 0.4 meters every second."
+        },
+        {
+          "ur": "جیسے ہی rods نیچے گئے، power میں ایک spike آیا اور core ٹوٹنے لگا۔",
+          "hi": "जैसे ही रॉड्स नीचे गए, ताक़त में एक स्पाइक आया और कोर टूटने लगा।",
+          "en": "As the rods moved downward, a power spike occurred and the core began to fracture."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              51.38972222,
+              30.09916667
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Chernobyl disaster",
+                "lat": 51.38972222,
+                "lon": 30.09916667,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The First Explosion",
+      "lines": [
+        {
+          "ur": "Reactor کا output ایک دم سے تیس ہزار MW thermal تک پہنچ گیا، جو کہ اس کی normal power سے دس times زیادہ تھا۔",
+          "hi": "रिएक्टर का आउटपुट एकदम से तीस हज़ार एम डब्लू थर्मल तक पहुंच गया, जो कि उसकी नॉर्मल ताक़त से दस टाइम्स ज़्यादा था।",
+          "en": "The reactor output jumped to 30,000 MW thermal, ten times its normal power."
+        },
+        {
+          "ur": "Damaged fuel channels سے steam کا pressure نکل کر reactor کے exterior cooling structure میں گھس گیا۔",
+          "hi": "डैमेज्ड फ़्यूल चैनल्स से स्टीम का प्रेशर निकलकर रिएक्टर के एक्सटीरियर कूलिंग स्ट्रक्चर में घुस गया।",
+          "en": "Steam pressure from the damaged fuel channels escaped into the reactor's exterior cooling structure."
+        },
+        {
+          "ur": "blast کی وجہ سے اور بھی fuel channels ٹوٹ گئے اور زیادہ تر coolant lines کٹ گئیں۔",
+          "hi": "ब्लास्ट की वजह से और भी फ़्यूल चैनल्स टूट गए और ज़्यादातर कूलेंट लाइन्स कट गईं।",
+          "en": "The blast ruptured more fuel channels and severed most of the coolant lines."
+        },
+        {
+          "ur": "Graphite اور fuel material کے لال-گرم ٹکڑے چنگاریوں کی طرح ہوا میں اڑنے لگے۔",
+          "hi": "ग्रेफाइट और फ़्यूल मटेरियल के लाल-गर्म टुकड़े चिंगारियों की तरह हवा में उड़ने लगे।",
+          "en": "Red-hot fragments of graphite and fuel material shot into the air like sparks."
+        },
+        {
+          "ur": "Aleksandr Yuvchenko نے اوپر دیکھا اور اسے blue light کی ایک laser جیسی beam دکھائی جو اننت تک پھیل رہی تھی۔",
+          "hi": "अलेक्जेंडर युवचेंको ने ऊपर देखा और उसे ब्लू लाइट की एक लेज़र जैसी बीम दिखाई जो अनंत तक फैल रही थी।",
+          "en": "Aleksandr Yuvchenko looked up and saw a laser-like beam of blue light flooding into infinity."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Burning Core",
+      "lines": [
+        {
+          "ur": "reactor number چار کے اندر آگ دس مئی، انیس سو چھیاسی تک جلتی رہی۔",
+          "hi": "रिएक्टर नंबर चार के अंदर आग दस मई, उन्नीस सौ छियासी तक जलती रही।",
+          "en": "The fire inside reactor number 4 burned until May 10, 1986."
+        },
+        {
+          "ur": "graphite کا آدھا سے بھی زیادہ حصہ جل کر خاک ہو گیا۔",
+          "hi": "ग्रेफाइट का आधा से भी ज़्यादा हिस्सा जलकर ख़ाक हो गया।",
+          "en": "Well over half of the graphite burned out."
+        },
+        {
+          "ur": "helicopters سے پانچ ہزار ton سے زیادہ ریت، lead، clay اور boron گرایا گیا۔",
+          "hi": "हेलीकॉप्टर्स से पाँच हज़ार टन से ज़्यादा रेत, लेड, क्ले और बोरॉन गिराया गया।",
+          "en": "More than 5,000 tonnes of sand, lead, clay, and boron were dropped from helicopters."
+        },
+        {
+          "ur": "ان میں سے کوئی بھی چیز اصل میں core تک نہیں پہنچ پائی۔",
+          "hi": "इनमें से कोई भी चीज़ असल में कोर तक नहीं पहुंच पाई।",
+          "en": "Virtually none of those materials reached the core."
+        },
+        {
+          "ur": "ایک firefighter کو اپنے چہرے پر سعیوں جیسی چبھن feel ہوئی۔",
+          "hi": "एक फायरफाइटर को अपने चेहरे पर सुइयों जैसी चुभन फ़ील हुई।",
+          "en": "One firefighter felt his face prickle with a sensation like pins and needles."
+        },
+        {
+          "ur": "ایک firefighter نے بتایا کہ radiation کا سواد لوہے جیسا تھا۔",
+          "hi": "एक फायरफाइटर ने बताया कि रेडिएशन का स्वाद लोहे जैसा था।",
+          "en": "One firefighter described the radiation as tasting like metal."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {
+            "style": "volcano"
+          }
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Radiation Levels",
+            "values": [
+              5.6,
+              1000,
+              0.001
+            ],
+            "labels": [
+              "Worst areas",
+              "Buried dosimeter",
+              "Dosimeter limit"
+            ],
+            "unit": "R/s",
+            "scale": "log"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Invisible Poison",
+      "lines": [
+        {
+          "ur": "Nuclear fuel کے گرم particles اور fission products ہوا میں اڑنے لگے۔",
+          "hi": "न्यूक्लियर फ़्यूल के गरम पार्टिकल्स और फिशन प्रोडक्ट्स हवा में उड़ने लगे।",
+          "en": "Hot particles of nuclear fuel and fission products flew into the air."
+        },
+        {
+          "ur": "سب سے خراب علاقوں میں، radiation ہر second میں پانچ پوائنٹ چھ roentgens تک پہنچ رہی تھی۔",
+          "hi": "सबसे ख़राब इलाकों में, रेडिएशन हर सेकंड में पाँच पॉइंट छह रोएंटगेंस तक पहुंच रही थी।",
+          "en": "In the worst areas, radiation hit 5.6 roentgens every second."
+        },
+        {
+          "ur": "بنا protection والے workers کے لیے ایک جانلیوا dose ایک minute سے بھی کم میں ہو سکتی ہے۔",
+          "hi": "बिना प्रोटेक्शन वाले वर्कर्स के लिए एक जानलेवा डोज एक मिनट से भी कम में हो सकती है।",
+          "en": "A lethal dose happens in less than one minute for unprotected workers."
+        },
+        {
+          "ur": "ملبے میں دبے ایک dosimeter میں ہر second ایک ہزار roentgens measure ہو سکتے تھے۔",
+          "hi": "मलबे में दबे एक डोजिमीटर में हर सेकंड एक हज़ार रोएंटगेंस मेजर हो सकते थे।",
+          "en": "One dosimeter buried in the rubble could measure 1,000 roentgens per second."
+        },
+        {
+          "ur": "Aleksandr Akimov نے سوچا کہ reactor ٹھیک ہے کیونکہ readings بہت کم اور غلط آ رہی تھیں۔",
+          "hi": "अलेक्जेंडर अकीमोव ने सोचा कि रिएक्टर ठीक है क्योंकि रीडिंग्स बहुत कम और ग़लत आ रही थीं।",
+          "en": "Aleksandr Akimov assumed the reactor was intact because of inaccurate low readings."
+        },
+        {
+          "ur": "Akimov نے graphite کے ٹکڑوں اور reactor fuel کو اگنور کیا اور crew members کو reactor میں پانی pump کرنے کے لیے بھیج دیا۔",
+          "hi": "अकीमोव ने ग्रेफाइट के टुकड़ों और रिएक्टर फ़्यूल को इग्नोर किया और क्रू मेम्बर्स को रिएक्टर में पानी पंप करने के लिए भेज दिया।",
+          "en": "Akimov ignored pieces of graphite and reactor fuel and sent crew members to pump water into the reactor."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Silent Morning",
+      "lines": [
+        {
+          "ur": "رات کے وقت شہر کے لوگوں کو اس بارے میں کوئی alert نہیں دیا گیا کہ اصل میں کیا ہوا ہے۔",
+          "hi": "रात के वक़्त शहर के लोगों को इस बारे में कोई अलर्ट नहीं दिया गया कि असल में क्या हुआ है।",
+          "en": "The townspeople were not alerted during the night to what had just happened."
+        },
+        {
+          "ur": "درجنوں لوگ بہت تیز سردرد اور منہ میں لوہے جیسا سواد لے کر جاگے۔",
+          "hi": "दर्जनों लोग बहुत तेज़ सिरदर्द और मुंह में लोहे जैसा स्वाद लेकर जागे।",
+          "en": "Dozens of people woke up with severe headaches and a metallic taste."
+        },
+        {
+          "ur": "وہ بیکابو ہو کر کھانسنے اور الٹی کرنے لگے۔",
+          "hi": "वो बेकाबू होकर खांसने और उल्टी करने लगे।",
+          "en": "They began to cough and vomit uncontrollably."
+        },
+        {
+          "ur": "Vasyl Durdynets نے Valentyna Shevchenko کو بتایا کہ آگ بجھ گئی ہے۔",
+          "hi": "वासिल डर्डिनेट्स ने वेलेंटिना शेवचेंको को बताया कि आग बुझ गई है।",
+          "en": "Vasyl Durdynets told Valentyna Shevchenko that the fire was extinguished."
+        },
+        {
+          "ur": "Valery Legasov اور ان کی team شام کو plant پر پہنچی۔",
+          "hi": "वेलरी लेगासोव और उनकी टीम शाम को प्लांट पर पहुंची।",
+          "en": "Valery Legasov and his team arrived at the plant in the evening."
+        },
+        {
+          "ur": "اس وقت تک دو لوگوں کی موت ہو چکی تھی اور باون کو hospital میں بھرتی کر دیا گیا تھا۔",
+          "hi": "उस वक़्त तक दो लोगों की मौत हो चुकी थी और बावन को हॉस्पिटल में भर्ती कर दिया गया था।",
+          "en": "By that time two people had died and fifty-two were hospitalized."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Cost of Ruin",
+      "lines": [
+        {
+          "ur": "ہوا نے radioactive materials کو Ukraine اور Belarus پر پھیلا دیا۔",
+          "hi": "हवा ने रेडियोएक्टिव मटेरियल्स को यूक्रेन और बेलारूस पर फैला दिया।",
+          "en": "The wind dispersed radioactive materials over Ukraine and Belarus."
+        },
+        {
+          "ur": "اس disaster نے Hiroshima اور Nagasaki کے atomic bombings کے مقابلے قریب چار سو گنا زیادہ radioactive material چھوڑ دیا۔",
+          "hi": "इस डिजास्टर ने हिरोशिमा और नागासाकी के एटॉमिक बॉम्बिंग्स के मुकाबले क़रीब चार सौ गुना ज़्यादा रेडियोएक्टिव मटेरियल छोड़ दिया।",
+          "en": "The disaster released about 400 times more radioactive material than the atomic bombings of Hiroshima and Nagasaki combined."
+        },
+        {
+          "ur": "Red Forest پوری طرح سے acute radiation exposure کی وجہ سے ختم ہو گیا۔",
+          "hi": "रेड फ़ॉरेस्ट पूरी तरह से एक्यूट रेडिएशन एक्सपोज़र की वजह से ख़त्म हो गया।",
+          "en": "The Red Forest was killed outright by acute radiation exposure."
+        },
+        {
+          "ur": "قریب چھ ہزار بچوں یا teenagers کے thyroid cancer کے cases record کیے گئے۔",
+          "hi": "क़रीब छह हज़ार बच्चों या टीनएजर्स के थायराइड कैंसर के केसेस रिकॉर्ड किए गए।",
+          "en": "About 6,000 children or adolescents were documented with cases of thyroid cancer."
+        },
+        {
+          "ur": "اس کا خرچہ سات کھرب ڈالر تک پہنچ گیا اور اس نے اس economic strain میں ہاتھ بٹایا جس نے Soviet Union کے ختم ہونے کی speed بڑھا دی۔",
+          "hi": "इसका ख़र्चा सात खरब डॉलर तक पहुंच गया और इसने उस इकोनॉमिक स्ट्रेन में हाथ बटाया जिसने सोवियत यूनियन के ख़त्म होने की स्पीड बढ़ा दी।",
+          "en": "The cost reached up to 700 billion dollars and contributed to the economic strain that hastened the dissolution of the Soviet Union."
+        },
+        {
+          "ur": "ہوا نے radioactive materials کو Russia اور Europe کے بڑے حصے پر پھیلا دیا۔",
+          "hi": "हवा ने रेडियोएक्टिव मटेरियल्स को रशिया और यूरोप के बड़े हिस्से पर फैला दिया।",
+          "en": "Radioactive materials were dispersed by wind over Russia and much of Europe."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {
+            "style": "volcano"
+          }
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-secret-fire-that-burned-for-weeks",
+      "title_en": "The Secret Fire That Burned for Weeks",
+      "lines": [
+        {
+          "ur": "reactor number چار کے اندر آگ دس مئی، انیس سو چھیاسی تک جلتی رہی۔",
+          "hi": "रिएक्टर नंबर चार के अंदर आग दस मई, उन्नीस सौ छियासी तक जलती रही।",
+          "en": "The fire inside reactor number 4 burned until May 10, 1986."
+        },
+        {
+          "ur": "graphite اور fuel کے لال-گرم ٹکڑے چنگاریوں کی طرح ہوا میں اچھلے۔",
+          "hi": "ग्रेफाइट और फ़्यूल के लाल-गर्म टुकड़े चिंगारियों की तरह हवा में उछले।",
+          "en": "Red-hot fragments of graphite and fuel shot into the air like sparks."
+        },
+        {
+          "ur": "یہ آگ Ukraine کے Chernobyl nuclear power plant میں لگی تھی۔",
+          "hi": "ये आग यूक्रेन के चेरनोबिल न्यूक्लियर ताक़त प्लांट में लगी थी।",
+          "en": "The fire happened at the Chernobyl nuclear power plant in Ukraine."
+        },
+        {
+          "ur": "Helicopters نے پانچ ہزار tonnes ریت، lead اور clay گرائی۔",
+          "hi": "हेलीकॉप्टर्स ने पाँच हज़ार टन्स रेत, लेड और क्ले गिराई।",
+          "en": "Helicopters dropped 5,000 tonnes of sand, lead, and clay."
+        },
+        {
+          "ur": "اصل میں ان میں سے کوئی بھی چیز جلتے ہوئے core تک نہیں پہنچی۔",
+          "hi": "असल में इनमें से कोई भी चीज़ जलते हुए कोर तक नहीं पहुंची।",
+          "en": "Virtually none of those materials reached the burning core."
+        },
+        {
+          "ur": "سب سے خراب علاقوں میں ہر second پانچ پوائنٹ چھ roentgens radiation پہنچ رہی تھی۔",
+          "hi": "सबसे ख़राब इलाकों में हर सेकंड पाँच पॉइंट छह रोएंटगेंस रेडिएशन पहुंच रही थी।",
+          "en": "Radiation hit 5.6 roentgens every second in the worst areas."
+        },
+        {
+          "ur": "بنا protection والے workers کے لیے ایک minute سے بھی کم وقت میں جانلیوا dose ہو جاتی تھی۔",
+          "hi": "बिना प्रोटेक्शन वाले वर्कर्स के लिए एक मिनट से भी कम वक़्त में जानलेवा डोज हो जाती थी।",
+          "en": "A lethal dose happens in less than one minute for unprotected workers."
+        },
+        {
+          "ur": "nuclear fuel اور fission products کے گرم particles ہوا میں اڑنے لگے۔",
+          "hi": "न्यूक्लियर फ़्यूल और फिशन प्रोडक्ट्स के गरम पार्टिकल्स हवा में उड़ने लगे।",
+          "en": "Hot particles of nuclear fuel and fission products flew into the air."
+        },
+        {
+          "ur": "ملبے میں دبی ایک dosimeter ہر second ایک ہزار roentgens measure کر سکتی تھی۔",
+          "hi": "मलबे में दबी एक डोजिमीटर हर सेकंड एक हज़ार रोएंटगेंस मेजर कर सकती थी।",
+          "en": "One dosimeter buried in the rubble could measure 1,000 roentgens per second."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              51.38972222,
+              30.09916667
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Chernobyl disaster",
+                "lat": 51.38972222,
+                "lon": 30.09916667,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-day-the-wind-carried-invisible-poison",
+      "title_en": "The Day the Wind Carried Invisible Poison",
+      "lines": [
+        {
+          "ur": "اس disaster کی قیمت سات کھرب ڈالر تھی اور اس نے اس economic strain میں ہاتھ بٹایا جس سے Soviet Union کا زوال جلدی ہو گیا۔",
+          "hi": "इस डिजास्टर की क़ीमत सात खरब डॉलर थी और इसने उस इकोनॉमिक स्ट्रेन में हाथ बटाया जिससे सोवियत यूनियन का ज़वाल जल्दी हो गया।",
+          "en": "The disaster cost 700 billion dollars and contributed to the economic strain that hastened the dissolution of the Soviet Union."
+        },
+        {
+          "ur": "ہوا کے ساتھ radioactive materials Ukraine اور Belarus پر پھیل گئے۔",
+          "hi": "हवा के साथ रेडियोएक्टिव मटेरियल्स यूक्रेन और बेलारूस पर फैल गए।",
+          "en": "The wind dispersed radioactive materials over Ukraine and Belarus."
+        },
+        {
+          "ur": "اس disaster نے Hiroshima اور Nagasaki کے atomic bombings کے مقابلے قریب چار سو گنا زیادہ radioactive material چھوڑ دیا۔",
+          "hi": "इस डिजास्टर ने हिरोशिमा और नागासाकी के एटॉमिक बॉम्बिंग्स के मुकाबले क़रीब चार सौ गुना ज़्यादा रेडियोएक्टिव मटेरियल छोड़ दिया।",
+          "en": "The disaster released about 400 times more radioactive material than the atomic bombings of Hiroshima and Nagasaki combined."
+        },
+        {
+          "ur": "درجنوں لوگ بہت تیز سردرد اور منہ میں دھات جیسا سواد لے کر جاگے۔",
+          "hi": "दर्जनों लोग बहुत तेज़ सिरदर्द और मुंह में धातु जैसा स्वाद लेकर जागे।",
+          "en": "Dozens of people woke up with severe headaches and a metallic taste."
+        },
+        {
+          "ur": "وہ بیکابو ہو کر کھانسنے اور الٹنے لگے۔",
+          "hi": "वो बेकाबू होकर खांसने और उल्टने लगे।",
+          "en": "They began to cough and vomit uncontrollably."
+        },
+        {
+          "ur": "قریب چھ ہزار بچوں یا teenagers کے thyroid cancer کے cases record کیے گئے۔",
+          "hi": "क़रीब छह हज़ार बच्चों या टीनएजर्स के थायराइड कैंसर के केसेस रिकॉर्ड किए गए।",
+          "en": "About 6,000 children or adolescents were documented with cases of thyroid cancer."
+        },
+        {
+          "ur": "ہوا کے ذریعے radioactive materials Russia اور Europe کے بڑے حصے پر پھیل گئے۔",
+          "hi": "हवा के ज़रिए रेडियोएक्टिव मटेरियल्स रशिया और यूरोप के बड़े हिस्से पर फैल गए।",
+          "en": "Radioactive materials were dispersed by wind over Russia and much of Europe."
+        },
+        {
+          "ur": "Red Forest ایک دم سے acute radiation exposure کی وجہ سے ختم ہو گیا۔",
+          "hi": "रेड फ़ॉरेस्ट एकदम से एक्यूट रेडिएशन एक्सपोज़र की वजह से ख़त्म हो गया।",
+          "en": "The Red Forest was killed outright by acute radiation exposure."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
