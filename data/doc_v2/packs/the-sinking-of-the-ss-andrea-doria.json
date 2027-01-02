@@ -1,0 +1,861 @@
+{
+  "id": "the-sinking-of-the-ss-andrea-doria",
+  "subject": "SS Andrea Doria",
+  "category_slug": "mystery-unsolved",
+  "title_en": "The Sinking of the SS Andrea Doria",
+  "title_hi": "इतालवी जहाज़ के साथ हुआ सबसे हैरान करने वाला हादसा!",
+  "summary_en": "After a devastating collision with the Stockholm, the Italian liner SS Andrea Doria rapidly loses stability and begins to sink. The film captures the harrowing moments of the evacuation and the tragic human cost of the maritime disaster.",
+  "keywords": [
+    "SS Andrea Doria",
+    "SS Andrea Doria sinking",
+    "Stockholm collision",
+    "maritime disaster documentary",
+    "Andrea Doria survivors",
+    "shipwreck history",
+    "ocean liner tragedy"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: SS Andrea Doria",
+      "url": "https://en.wikipedia.org/wiki/SS_Andrea_Doria"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.com: Gateshead diver Steven Slater dies exploring US wreck",
+      "url": "https://www.bbc.com/news/uk-england-tyne-40744866"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "The bow of the Stockholm penetrated the hull to a depth of nearly 40 feet.",
+      "quote": "The bow of the Stockholm hit the side of the Andrea Doria. The bow penetrated the hull to a depth of nearly 40 feet.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "The flood cut the electricity and the ship sent an SOS.",
+      "quote": "This allowed the generator room to flood rapidly, contributing to not only an increase in flooding, but a loss of electricity. Andrea Doria sent this SOS call...",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Water flowed over the tops of the steel bulkheads.",
+      "quote": "The severe list would gradually pull the tops of the bulkheads along the starboard side below the level of the water, allowing seawater to flow down corridors, down stairwells, and any other way it could find into the next compartment in line.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Andrea Doria began to take on water immediately after the collision.",
+      "quote": "Immediately after the collision, Andrea Doria began to take on water and started to list severely to starboard.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The list reached at least eighteen degrees within minutes.",
+      "quote": "Within minutes, the list was at least 18°.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Captain Calamai brought the engine controls to all stop.",
+      "quote": "Captain Calamai quickly brought the engine controls to \"all stop\".",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The ship lost its stability because the mostly empty fuel tanks were not ballasted with seawater.",
+      "quote": "crucial stability was lost by the earlier failure during routine operations to ballast the mostly empty fuel tanks",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Seawater flooded the starboard tanks while the port tanks were empty.",
+      "quote": "immediate rush of seawater flooding the starboard tanks, and because the port tanks had emptied",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Engineers in the engine room tried to pump the seawater out of the starboard tanks.",
+      "quote": "In the engine room, engineers attempted to pump water out of the flooding starboard tanks, but to no avail.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The list increased to twenty degrees or more, and Calamai realized the ship was doomed.",
+      "quote": "As the list increased over the next few minutes to 20° or more, Calamai realized that his ship was doomed.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The ship tilted so far that the lifeboats on the port side hung high in the air.",
+      "quote": "the port side lifeboats were unlaunchable due to the severe list, which left them high in the air",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Lowering them would make the boats hit the hull and tip into the sea.",
+      "quote": "lowering them would cause them to collide with the exposed hull, and cause them to tip.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "On the starboard side, it was necessary to lower the boats empty to the water level.",
+      "quote": "making it necessary to lower the boats empty and somehow get evacuees to board them at water level.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Captain Calamai refused to tell everyone to leave because he feared a stampede of people.",
+      "quote": "In fear of causing a panic and stampeding of the starboard lifeboats, Captain Calamai decided against giving the order",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Officer Guido Badano spoke over the speakers to tell people to put on their lifebelts.",
+      "quote": "Second Officer Guido Badano made announcements over the loudspeaker system instructing passengers to put on their lifebelts",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Captain Calamai sat in a rescue boat as the sinking began.",
+      "quote": "even Captain Calamai was in a rescue boat. The sinking began",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The starboard side dipped into the ocean and refilled the three swimming pools.",
+      "quote": "starboard side dipped into the ocean and the three swimming pools were seen refilling with water",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The bow slid under while the stern rose to show the port propeller.",
+      "quote": "As the bow slid under, the stern rose slightly, and the port propeller and shaft became visible",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "At least eight first-class cabins on the Upper Deck were destroyed.",
+      "quote": "On the uppermost of these decks, the Upper Deck, at least eight first-class cabins were destroyed.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Colonel Walter Carlin brushed his teeth in the bathroom while the ship buckled.",
+      "quote": "Colonel Walter Carlin had been in the bathroom brushing his teeth at the time of the collision",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "His wife Jeanette was killed, while Colonel Walter Carlin miraculously survived.",
+      "quote": "while his wife Jeanette was killed.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The collision killed Camille Cianfarra and his daughter Joan in their cabin.",
+      "quote": "Joan was killed instantly, while Camille died from severe injuries moments after the collision.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "On A Deck, eleven passengers, including ten women and one elderly clergyman, were killed.",
+      "quote": "On A Deck, eleven passengers, consisting of ten women and one elderly clergyman, were all killed.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "She died in a Boston hospital from a fractured cranium.",
+      "quote": "she died from a fractured cranium without ever regaining consciousness.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Sinking of Andrea Doria",
+      "lines": [
+        {
+          "ur": "Stockholm کا bow hull کے اندر تقریباً چالیس feet تک گھس گیا۔",
+          "hi": "स्टॉकहोम का बो हल के अंदर लगभग चालीस फ़ीट तक घुस गया।",
+          "en": "The bow of the Stockholm penetrated the hull to a depth of nearly 40 feet."
+        },
+        {
+          "ur": "اب سوچو: کیا ان boats کو نیچے اتارنے سے وہ hull سے ٹکرا جائیں گی؟",
+          "hi": "अब सोचो: क्या उन बोट्स को नीचे उतारने से वो हल से टकरा जाएंगी?",
+          "en": "Now think: would lowering those boats cause them to strike the hull?"
+        },
+        {
+          "ur": "Andrea Doria Italy کا سب سے بڑا، تیز اور ظاہر طور پر سب سے safe جہاز تھا۔",
+          "hi": "एंड्रिया डोरिया इटली का सबसे बड़ा, तेज़ और ज़ाहिर तौर पर सबसे सेफ जहाज़ था।",
+          "en": "The Andrea Doria was the largest, fastest and supposedly safest ship of Italy."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Collision of Giants",
+      "lines": [
+        {
+          "ur": "Stockholm کو ٹھنڈے North Atlantic کے لیے مضبوط کیا گیا تھا۔",
+          "hi": "स्टॉकहोम को ठंडे नॉर्थ अटलांटिक के लिए मज़बूत किया गया था।",
+          "en": "The Stockholm was reinforced for the icy North Atlantic."
+        },
+        {
+          "ur": "Stockholm کا bow، Andrea Doria کے کنارے سے ٹکرا گیا۔",
+          "hi": "स्टॉकहोम का बो, एंड्रिया डोरिया के किनारे से टकरा गया।",
+          "en": "The bow of the Stockholm hit the side of the Andrea Doria."
+        },
+        {
+          "ur": "port side کے پانچ خالی tanks میں ہوا پھنسی رہ گئی۔",
+          "hi": "पोर्ट साइड के पांच ख़ाली टैंक में हवा फंसी रह गई।",
+          "en": "Air stayed trapped in the five empty tanks on the port side."
+        },
+        {
+          "ur": "starboard side کے پانچ fuel tanks میں سمندر کا پانی بھر گیا۔",
+          "hi": "स्टारबोर्ड साइड के पांच फ़्यूल टैंक में समंदर का पानी भर गया।",
+          "en": "Seawater rushed into five fuel tanks on the starboard side."
+        },
+        {
+          "ur": "باڑھ کی وجہ سے electricity کٹ گئی اور جہاز نے SOS بھیج دیا۔",
+          "hi": "बाढ़ की वजह से इलेक्ट्रिसिटी कट गई और जहाज़ ने एस ओ एस भेज दिया।",
+          "en": "The flood cut the electricity and the ship sent an SOS."
+        },
+        {
+          "ur": "پانی لوہے کے bulkheads کے اوپر سے بہنے لگا۔",
+          "hi": "पानी लोहे के बल्कहेड्स के ऊपर से बहने लगा।",
+          "en": "Water flowed over the tops of the steel bulkheads."
+        },
+        {
+          "ur": "ایک کھلے tunnel کے ذریعے سمندر کا پانی generator room میں بھر گیا۔",
+          "hi": "एक खुले टनल के ज़रिए समंदर का पानी जनरेटर रूम में भर गया।",
+          "en": "Seawater flooded the generator room through an open tunnel."
+        }
+      ],
+      "grown": 1,
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              40.49166667,
+              -69.85
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "SS Andrea Doria",
+                "lat": 40.49166667,
+                "lon": -69.85,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "radio_dishes",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Tipping Balance",
+      "lines": [
+        {
+          "ur": "collision کے فوراً بعد Andrea Doria میں پانی آنا شروع ہو گیا۔",
+          "hi": "कोलिजन के फ़ौरन बाद एंड्रिया डोरिया में पानी आना शुरू हो गया।",
+          "en": "The Andrea Doria began to take on water immediately after the collision."
+        },
+        {
+          "ur": "صرف کچھ ہی منٹوں میں جہاز کم سے کم اٹھارہ degrees تک ایک طرف جھک گیا۔",
+          "hi": "सिर्फ़ कुछ ही मिनटों में जहाज़ कम से कम अठारह डिग्रीज तक एक तरफ़ झुक गया।",
+          "en": "The list reached at least eighteen degrees within minutes."
+        },
+        {
+          "ur": "Captain Calamai نے engine کے controls کو پوری طرح بند کر دیا۔",
+          "hi": "कैप्टन कलामई ने इंजन के कंट्रोल्स को पूरी तरह बंद कर दिया।",
+          "en": "Captain Calamai brought the engine controls to all stop."
+        },
+        {
+          "ur": "جہاز کا balance بگڑ گیا کیونکہ fuel کے tanks تقریباً خالی تھے اور ان میں seawater نہیں بھرا گیا تھا۔",
+          "hi": "जहाज़ का बैलेंस बिगड़ गया क्योंकि फ़्यूल के टैंक लगभग ख़ाली थे और उनमें सीवॉटर नहीं भरा गया था।",
+          "en": "The ship lost its stability because the mostly empty fuel tanks were not ballasted with seawater."
+        },
+        {
+          "ur": "starboard tanks میں seawater بھر گیا، جبکہ port tanks خالی تھے۔",
+          "hi": "स्टारबोर्ड टैंक में सीवॉटर भर गया, जबकि पोर्ट टैंक ख़ाली थे।",
+          "en": "Seawater flooded the starboard tanks while the port tanks were empty."
+        },
+        {
+          "ur": "engine room کے engineers نے starboard tanks سے seawater باہر نکالنے کی کوشش کی۔",
+          "hi": "इंजन रूम के इंजीनियर्स ने स्टारबोर्ड टैंक से सीवॉटर बाहर निकालने की कोशिश की।",
+          "en": "Engineers in the engine room tried to pump the seawater out of the starboard tanks."
+        },
+        {
+          "ur": "جھکاؤ بڑھ کر بیس degrees یا اس سے زیادہ ہو گیا، اور Calamai کو سمجھ آ گیا کہ جہاز اب ڈوبنے والا ہے۔",
+          "hi": "झुकाव बढ़कर बीस डिग्रीज या उससे ज़्यादा हो गया, और कलामई को समझ आ गया कि जहाज़ अब डूबने वाला है।",
+          "en": "The list increased to twenty degrees or more, and Calamai realized the ship was doomed."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The List and the Lifeboats",
+      "lines": [
+        {
+          "ur": "جہاز اتنا جھک گیا کہ port side والے lifeboats ہوا میں اونچے لٹک گئے۔",
+          "hi": "जहाज़ इतना झुक गया कि पोर्ट साइड वाले लाइफबोट्स हवा में ऊंचे लटक गए।",
+          "en": "The ship tilted so far that the lifeboats on the port side hung high in the air."
+        },
+        {
+          "ur": "اگر انہیں نیچے اتارا جاتا تو boats جہاز کے hull سے ٹکرا کر سمندر میں گر جاتیں۔",
+          "hi": "अगर उन्हें नीचे उतारा जाता तो बोट्स जहाज़ के हल से टकराकर समंदर में गिर जातीं।",
+          "en": "Lowering them would make the boats hit the hull and tip into the sea."
+        },
+        {
+          "ur": "starboard side پر، boats کو خالی کرکے پانی کے level تک اتارنا ضروری تھا۔",
+          "hi": "स्टारबोर्ड साइड पर, बोट्स को ख़ाली करके पानी के लेवल तक उतारना ज़रूरी था।",
+          "en": "On the starboard side, it was necessary to lower the boats empty to the water level."
+        },
+        {
+          "ur": "Crew members نے خالی boats کو پانی کے level تک نیچے اتارا۔",
+          "hi": "क्रू मेंबर्स ने ख़ाली बोट्स को पानी के लेवल तक नीचे उतारा।",
+          "en": "Crew members lowered the empty boats to the water level."
+        },
+        {
+          "ur": "Captain Calamai نے سب کو نکلنے کے لیے کہنے سے منع کر دیا کیونکہ انہیں ڈر تھا کہ لوگ بھگدڑ مچا دینگے۔",
+          "hi": "कैप्टन कलामई ने सबको निकलने के लिए कहने से मना कर दिया क्योंकि उन्हें डर था कि लोग भगदड़ मचा देंगे।",
+          "en": "Captain Calamai refused to tell everyone to leave because he feared a stampede of people."
+        },
+        {
+          "ur": "Officer Guido Badano نے speakers پر bowl کر لوگوں کو اپنی lifebelts پہننے کو کہا۔",
+          "hi": "ऑफ़िसर गुइडो बदानो ने स्पीकर्स पर बोलकर लोगों को अपनी लाइफबेल्ट्स पहनने को कहा।",
+          "en": "Officer Guido Badano spoke over the speakers to tell people to put on their lifebelts."
+        },
+        {
+          "ur": "جہاز نے ہوا میں ایک message بھیجا، لیکن صرف دوسرے جہاز ہی اسے سن سکتے تھے۔",
+          "hi": "जहाज़ ने हवा में एक मैसेज भेजा, लेकिन सिर्फ़ दूसरे जहाज़ ही उसे सुन सकते थे।",
+          "en": "The ship sent a message through the air, but only other ships could hear it."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Final Descent",
+      "lines": [
+        {
+          "ur": "جہاز کا انت تی تھا۔",
+          "hi": "जहाज़ का अंत तय था।",
+          "en": "The ship was doomed."
+        },
+        {
+          "ur": "ہر survivor New York جانے والے rescue ships پر چلا گیا۔",
+          "hi": "हर सर्वाइवर न्यू यॉर्क जाने वाले रेस्क्यू शिप्स पर चला गया।",
+          "en": "Every survivor moved onto rescue ships bound for New York."
+        },
+        {
+          "ur": "باقی crew کو جہاز چھوڑ دینے پر مجبور کر دیا گیا۔",
+          "hi": "बाक़ी क्रू को जहाज़ छोड़ देने पर मजबूर कर दिया गया।",
+          "en": "The remaining crew was forced to abandon the ship."
+        },
+        {
+          "ur": "جیسے ہی جہاز ڈوبنا شروع ہوا، Captain Calamai ایک rescue boat میں بیٹھ گیا۔",
+          "hi": "जैसे ही जहाज़ डूबना शुरू हुआ, कैप्टन कलामई एक रेस्क्यू बोट में बैठ गया।",
+          "en": "Captain Calamai sat in a rescue boat as the sinking began."
+        },
+        {
+          "ur": "جہاز کا starboard side سمندر میں ڈوب گیا اور تین swimming pools پھر سے بھر گئے۔",
+          "hi": "जहाज़ का स्टारबोर्ड साइड समंदर में डूब गया और तीन स्विमिंग पूल्स फिर से भर गए।",
+          "en": "The starboard side dipped into the ocean and refilled the three swimming pools."
+        },
+        {
+          "ur": "bow نیچے کھسک گیا جبکہ stern اوپر اٹھ گیا اور port propeller دکھنے لگا۔",
+          "hi": "बो नीचे खिसक गया जबकि स्टर्न ऊपर उठ गया और पोर्ट प्रोपेलर दिखने लगा।",
+          "en": "The bow slid under while the stern rose to show the port propeller."
+        }
+      ],
+      "grown": 1,
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 4,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1951",
+                "label": "Ship launched"
+              },
+              {
+                "when": "1953",
+                "label": "Maiden voyage"
+              },
+              {
+                "when": "1956",
+                "label": "Ship sank"
+              },
+              {
+                "when": "1981",
+                "label": "Safe salvaged"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "radio_dishes",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Piercing Hull",
+      "lines": [
+        {
+          "ur": "Upper Deck پر کم سے کم آٹھ first-class cabins تباہ ہو گئے۔",
+          "hi": "अपर डेक पर कम से कम आठ फर्स्ट-क्लास कैबिन्स तबाह हो गए।",
+          "en": "At least eight first-class cabins on the Upper Deck were destroyed."
+        },
+        {
+          "ur": "جب جہاز مڑ رہا تھا، Colonel Walter Carlin bathroom میں اپنے دانت صاف کر رہا تھا۔",
+          "hi": "जब जहाज़ मुड़ रहा था, कर्नल वॉल्टर कार्लिन बाथरूम में अपने दांत साफ़ कर रहा था।",
+          "en": "Colonel Walter Carlin brushed his teeth in the bathroom while the ship buckled."
+        },
+        {
+          "ur": "اس کی بیوی Jeanette ماری گئی، جبکہ Colonel Walter Carlin کسی کرشمے سے بچ گیا۔",
+          "hi": "उसकी बीवी जेनेट मारी गई, जबकि कर्नल वॉल्टर कार्लिन किसी करिश्मे से बच गया।",
+          "en": "His wife Jeanette was killed, while Colonel Walter Carlin miraculously survived."
+        },
+        {
+          "ur": "Crew نے Jeanette کی لاش mangled bow میں دیکھی، اس سے پہلے کہ وہ سمندر میں گر گئی۔",
+          "hi": "क्रू ने जेनेट की लाश मंगल्ड बो में देखी, इससे पहले कि वो समंदर में गिर गई।",
+          "en": "Crewmen saw Jeanette's body in the mangled bow before it fell into the sea."
+        },
+        {
+          "ur": "ٹکر کی وجہ سے Camille Cianfarra اور اس کی بیٹی Joan اپنے cabin میں مارے گئے۔",
+          "hi": "टक्कर की वजह से कैमिल स्यानफारा और उसकी बेटी जोन अपने कैबिन में मारे गए।",
+          "en": "The collision killed Camille Cianfarra and his daughter Joan in their cabin."
+        },
+        {
+          "ur": "A Deck پر گیارہ passengers مارے گئے، جن میں دس عورتیں اور ایک بوڑھی clergyman شامل تھے۔",
+          "hi": "ए डेक पर ग्यारह पैसेंजर्स मारे गए, जिनमें दस औरतें और एक बुज़ुर्ग क्लर्जिमैन शामिल थे।",
+          "en": "On A Deck, eleven passengers, including ten women and one elderly clergyman, were killed."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Cost of Silence",
+      "lines": [
+        {
+          "ur": "اس ٹکر میں اکاون لوگوں کی جان چلی گئی۔",
+          "hi": "इस टक्कर में इक्यावन लोगों की जान चली गई।",
+          "en": "The collision took the lives of fifty-one people."
+        },
+        {
+          "ur": "Paul نے دیکھا کہ اس کے بھتیجے Rocco نے اپنے چاچا کے ساتھ رات گزارنے کی ضد کی۔",
+          "hi": "पॉल ने देखा कि उसके भतीजे रोको ने अपने चाचा के साथ रात गुज़ारने की ज़िद की।",
+          "en": "Paul watched his nephew Rocco ask to spend the night with his uncle."
+        },
+        {
+          "ur": "Angelina Diana اپنے بچوں Biaggio اور Victoria کے ساتھ Hartford کے لیے نکلی۔",
+          "hi": "एंजेलिना डायना अपने बच्चों बियाजियो और विक्टोरिया के साथ हार्टफोर्ड के लिए निकली।",
+          "en": "Angelina Diana traveled to Hartford with her children Biaggio and Victoria."
+        },
+        {
+          "ur": "اس حادثے میں Angelina، Biaggio اور Victoria کی موت ہو گئی۔",
+          "hi": "इस हादसे में एंजेलिना, बियाजियो और विक्टोरिया की मौत हो गई।",
+          "en": "Angelina, Biaggio and Victoria died in the disaster."
+        },
+        {
+          "ur": "ایک باپ نے چار سال کی Norma Di Sandro کو lifeboat میں ڈال دیا۔",
+          "hi": "एक बाप ने चार साल की नॉरमा डी सैंड्रो को लाइफबोट में डाल दिया।",
+          "en": "A father dropped four-year-old Norma Di Sandro into a lifeboat."
+        },
+        {
+          "ur": "وہ Boston کے ایک hospital میں سر کی ہڈی ٹوٹنے کی وجہ سے مر گئی۔",
+          "hi": "वो बोस्टन के एक हॉस्पिटल में सिर की हड्डी टूटने की वजह से मर गई।",
+          "en": "She died in a Boston hospital from a fractured cranium."
+        },
+        {
+          "ur": "Carl Watres کو Stockholm سے New York جاتے وقت اچانک دل کا attack آیا۔",
+          "hi": "कार्ल वॉट्रेस को स्टॉकहोम से न्यू यॉर्क जाते वक़्त अचानक दिल का अटैक आया।",
+          "en": "Carl Watres suffered a sudden heart attack while traveling to New York aboard the Stockholm."
+        },
+        {
+          "ur": "Gennaro اور Angelina نے wreck پر ایک green bottle رکھ دی۔",
+          "hi": "जेनारो और एंजेलिना ने रेक पर एक ग्रीन बॉटल रख दी।",
+          "en": "Gennaro and Angelina placed a green bottle on the wreck."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 6,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-deadly-tilt-of-the-andrea-doria",
+      "title_en": "The Deadly Tilt of the Andrea Doria",
+      "lines": [
+        {
+          "ur": "جہاز اتنا جھک گیا کہ lifeboats ہوا میں اونچی لٹک رہی تھیں۔",
+          "hi": "जहाज़ इतना झुक गया कि लाइफबोट्स हवा में ऊंची लटक रही थीं।",
+          "en": "The ship tilted so far that the lifeboats hung high in the air."
+        },
+        {
+          "ur": "انہیں نیچے اتارنے سے boats hull سے ٹکرا جائیں گی اور سمندر میں گر جائےنگی۔",
+          "hi": "उन्हें नीचे उतारने से बोट्स हल से टकरा जाएंगी और समंदर में गिर जाएंगी।",
+          "en": "Lowering them would make the boats hit the hull and tip into the sea."
+        },
+        {
+          "ur": "اب سوچو: ایک crew ڈوبتے ہوئے جہاز سے لوگوں کو کیسے بچا سکتا ہے؟",
+          "hi": "अब सोचो: एक क्रू डूबते हुए जहाज़ से लोगों को कैसे बचा सकता है?",
+          "en": "Now think: how could a crew rescue people from a sinking ship?"
+        },
+        {
+          "ur": "Andrea Doria، Italy کی fleet کا سب سے بڑا جہاز تھا۔",
+          "hi": "एंड्रिया डोरिया, इटली की फ़्लीट का सबसे बड़ा जहाज़ था।",
+          "en": "The Andrea Doria was the largest ship in Italy's fleet."
+        },
+        {
+          "ur": "Seawater starboard tanks میں بھر گیا جبکہ port tanks خالی رہے۔",
+          "hi": "सीवॉटर स्टारबोर्ड टैंक में भर गया जबकि पोर्ट टैंक ख़ाली रहे।",
+          "en": "Seawater flooded the starboard tanks while the port tanks stayed empty."
+        },
+        {
+          "ur": "generator room پانی سے بھر گیا اور جہاز کا جھکاؤ بیس degrees تک پہنچ گیا۔",
+          "hi": "जनरेटर रूम पानी से भर गया और जहाज़ का झुकाव बीस डिग्रीज तक पहुंच गया।",
+          "en": "The list reached twenty degrees as the generator room filled with water."
+        },
+        {
+          "ur": "starboard side سمندر میں ڈوبنے لگا اور swimming pools پھر سے بھر گئے۔",
+          "hi": "स्टारबोर्ड साइड समंदर में डूबने लगा और स्विमिंग पूल्स फिर से भर गए।",
+          "en": "The starboard side dipped into the ocean and refilled the swimming pools."
+        },
+        {
+          "ur": "bow نیچے کی طرف کھسکنے لگا جبکہ stern اوپر اٹھ گیا اور port propeller دکھنے لگا۔",
+          "hi": "बो नीचे की तरफ़ खिसकने लगा जबकि स्टर्न ऊपर उठ गया और पोर्ट प्रोपेलर दिखने लगा।",
+          "en": "The bow slid under while the stern rose to show the port propeller."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              40.49166667,
+              -69.85
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "SS Andrea Doria",
+                "lat": 40.49166667,
+                "lon": -69.85,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-night-the-andrea-doria-went-down",
+      "title_en": "The Night the Andrea Doria Went Down",
+      "lines": [
+        {
+          "ur": "Andrea Doria Italy کا سب سے بڑا جہاز تھا۔",
+          "hi": "एंड्रिया डोरिया इटली का सबसे बड़ा जहाज़ था।",
+          "en": "The Andrea Doria was the largest ship of Italy."
+        },
+        {
+          "ur": "Stockholm کا bow، hull کے اندر چالیس feet تک گھس گیا۔",
+          "hi": "स्टॉकहोम का बो, हल के अंदर चालीस फ़ीट तक घुस गया।",
+          "en": "The Stockholm's bow penetrated the hull to a depth of forty feet."
+        },
+        {
+          "ur": "Andrea Doria کا balance بگڑ گیا کیونکہ tanks میں seawater صحیح سے نہیں بھرا گیا تھا۔",
+          "hi": "एंड्रिया डोरिया का बैलेंस बिगड़ गया क्योंकि टैंक में सीवॉटर सही से नहीं भरा गया था।",
+          "en": "The Andrea Doria lost its stability because the tanks were not balanced with seawater."
+        },
+        {
+          "ur": "Starboard side کے پانچ fuel tanks میں پانی بھر گیا۔",
+          "hi": "स्टारबोर्ड साइड के पाँच फ़्यूल टैंक में पानी भर गया।",
+          "en": "Water rushed into five fuel tanks on the starboard side."
+        },
+        {
+          "ur": "Collision کے کچھ ہی منٹوں میں، جہاز اٹھارہ degrees تک جھک گیا۔",
+          "hi": "कोलिजन के कुछ ही मिनटों में, जहाज़ अठारह डिग्रीज तक झुक गया।",
+          "en": "The list reached eighteen degrees within minutes of the collision."
+        },
+        {
+          "ur": "Captain Calamai نے engine controls کو پوری طرح سے stop کر دیا۔",
+          "hi": "कैप्टन कलामई ने इंजन कंट्रोल्स को पूरी तरह से स्टॉप कर दिया।",
+          "en": "Captain Calamai brought the engine controls to all stop."
+        },
+        {
+          "ur": "جب Colonel Walter Carlin اپنے cabin میں دانت صاف کر رہے تھے، جہاز مڑ گیا۔",
+          "hi": "जब कर्नल वॉल्टर कार्लिन अपने कैबिन में दांत साफ़ कर रहे थे, जहाज़ मुड़ गया।",
+          "en": "The ship buckled as Colonel Walter Carlin brushed his teeth in his cabin."
+        },
+        {
+          "ur": "Collision کے فوراً بعد Andrea Doria میں پانی گھسنے لگا۔",
+          "hi": "कोलिजन के फ़ौरन बाद एंड्रिया डोरिया में पानी घुसने लगा।",
+          "en": "The Andrea Doria began to take on water immediately after the collision."
+        },
+        {
+          "ur": "اس ٹکر میں اکاون لوگ مارے گئے۔",
+          "hi": "इस टक्कर में इक्यावन लोग मारे गए।",
+          "en": "The collision killed fifty-one people."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 9,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {
+            "style": "polar"
+          }
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 10,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
