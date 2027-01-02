@@ -148,6 +148,7 @@ class Subjects(Folder):
     def test_no_subject_comes_twice(self):
         self.bank(mystery=[topic("Mary Celeste"), topic("Voynich manuscript"), topic("Nazca Lines", refused="2026-12-01"), topic("Stonehenge")]); self.put("topics.json", [{"subject": "Mary Celeste", "status": "produced", "production_id": "doc2-20250101-x"}])
         self.put("packs/a.json", {"subject": "Stonehenge"}); self.assertEqual([t["title"] for t in T.next_subjects(self.d, "mystery")], ["Voynich manuscript"])
+        (self.d / "set_aside").mkdir(); self.put("set_aside/b.json", {"subject": "Voynich manuscript"}); self.assertEqual(T.next_subjects(self.d, "mystery"), []); (self.d / "set_aside/b.json").unlink()
         T.refuse(self.d, "Voynich manuscript"); self.assertEqual(T.next_subjects(self.d, "mystery"), [])
 
     def test_kinds_our_viewers_like_come_first(self):

@@ -423,5 +423,70 @@
    "सब से गहरा",
    "*सुराख़"
   ]
+ },
+ "centralia-town-on-fire": {
+  "tag": "CENTRALIA",
+  "lines": [
+   "60 SAAL SE",
+   "JALTA",
+   "*SHEHAR"
+  ],
+  "hi": [
+   "60 साल से",
+   "जलता",
+   "*शहर"
+  ]
+ },
+ "great-molasses-flood-boston": {
+  "tag": "BOSTON 1919",
+  "lines": [
+   "SHEERE KI",
+   "8 METER",
+   "*LEHAR"
+  ],
+  "hi": [
+   "शीरे की",
+   "8 मीटर",
+   "*लहर"
+  ]
+ },
+ "momofuku-ando-instant-noodles": {
+  "tag": "INSTANT NOODLES",
+  "lines": [
+   "SAB KUCH",
+   "KHO KAR",
+   "*NOODLES"
+  ],
+  "hi": [
+   "सब कुछ",
+   "खोकर",
+   "*नूडल्स"
+  ]
+ },
+ "togo-serum-run-to-nome": {
+  "tag": "TOGO",
+  "lines": [
+   "TOOTI BARF",
+   "AUR EK",
+   "*KUTTA"
+  ],
+  "hi": [
+   "टूटी बर्फ़",
+   "और एक",
+   "*कुत्ता"
+  ]
+ },
+ "victor-lustig-sold-the-eiffel-tower": {
+  "tag": "VICTOR LUSTIG",
+  "lines": [
+   "EIFFEL TOWER",
+   "BECH",
+   "*DIYA"
+  ],
+  "hi": [
+   "आइफ़िल टावर",
+   "बेच",
+   "*दिया"
+  ]
  }
 }

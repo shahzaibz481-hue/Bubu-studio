@@ -20,7 +20,7 @@ LANDS = (          # the first whose words are found in this moment, then in the
 ACTS = (("burn", r"\bon fire\b|(?<!lights were )(?<!lamps were )(?<!light )\bburn(ed|t|ing|s)?\b|\bflames?\b|\bcaught fire\b|\bfire (broke|spread)"), ("explode", r"\bexplo(ded|des|sion)\b|\bblew up\b|\bblast\b|\bbomb (fell|went)"), ("shoot", r"\bfired\b|\bfiring\b|\bshots?\b|\bshooting\b|\bbullets?\b"), ("sink", r"\bsank\b|\bsinking\b|\bsinks?\b|went down|going down"), ("run", r"\bran\b|\brun(s|ning)?\b|\bescaped?\b|\bfled\b|\bchas(e|ed|ing)\b|\bcoming\b|\bcame\b|\brushed\b|\bspeed"))
 GENERAL = {"clock", "meeting", "telephone", "crates", "columns_building", "newspapers", "chart", "house", "crowd", "banknotes"}          # fit many stories: each at most seven views in a film
 OUTSIDE = {"sea": "ocean_ship", "snow": "mountains", "hills": "mountains", "desert": "mountains", "mine": "salt_mine"}          # which sound of a place belongs to this land
-OURS = {"emu", "rabbit", "soldier", "miner", "crowd", "meeting", "boat", "machine_gun", "drill_rig", "winch_tower", "lid", "banknotes", "gold_bars", "envelopes", "newspapers", "wheat", "dam", "prison_bars", "chart"}          # made for what they do (they run, fire, row, sit together); for everything else the real model of library.py is shown
+OURS = {"emu", "rabbit", "soldier", "miner", "crowd", "meeting", "boat", "machine_gun", "drill_rig", "winch_tower", "lid", "banknotes", "gold_bars", "envelopes", "newspapers", "wheat", "dam", "prison_bars", "chart", "vat", "syrup", "coal_fire", "dog_team", "noodles", "noodle_cup", "petrol_pump"}          # made for what they do (they run, fire, row, sit together); for everything else the real model of library.py is shown
 ALONE = {"table", "room", "museum", "deep", "space"}          # places of their own: nothing from elsewhere is put there
 ALIVE = {"run", "walk", "march", "swim"}
 
@@ -91,6 +91,7 @@ def told(words: str, chapter: str, film: str) -> dict[str, Any] | None:
     land = land_of(words) or land_of(chapter) or land_of(film) or "field"
     if kind in ALONE: land = kind; rest = [n for n in rest if x[n]["where"] == kind]
     elif kind == "sea": land = "sea"; rest = [n for n in rest if x[n]["where"] == "sea"]
+    elif kind in ("mine", "snow"): land = kind; rest = []          # coal burns below the ground, a dog sled runs on snow
     else:
         land = "street" if kind == "street" else land if land != "sea" or kind == "air" else "field"; land = "hills" if land == "mine" and main not in ("miner", "crates", "bomb", "film_camera", "crowd") else land
         rest = [n for n in rest if x[n]["where"] not in {*ALONE, "sea", "street", "air"}]

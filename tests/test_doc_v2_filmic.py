@@ -189,6 +189,12 @@ class Air(unittest.TestCase):
         import inspect; from documentary_v2 import filmic
         self.assertIn('"rock"', inspect.getsource(filmic))
 
+    def test_the_things_of_the_new_stories_stand_where_they_belong(self):
+        from documentary_v2 import story_set; t = lambda words, film: story_set.told(words, "", film); nome, town = "In 1925 the snow lay deep.", "In 1962 a town in America."
+        self.assertEqual((t("Togo led the sled on.", nome)["land"], t("Togo led the sled on.", nome)["things"]), ("snow", ["dog_team"])); self.assertEqual((t("The fire took no days off.", town)["land"], t("One man would keep the coal.", town)["things"]), ("mine", ["coal_fire"]))
+        self.assertEqual(t("Our people eat noodles.", "In 1958 in Japan.")["things"], ["noodles"]); self.assertEqual(t("A wave of syrup came down the street.", "In 1919.")["things"], ["syrup"]); self.assertEqual(t("Every time the vat was filled, it groaned.", "In 1919.")["things"], ["vat"])
+        self.assertNotIn("syrup", story_set.named("A wave came over the ship.", 1919)); self.assertEqual(story_set.named("He checked the petrol.", 1900), ())
+
     def test_planning_needs_no_blender(self):
         import subprocess, sys
         out = subprocess.run([sys.executable, "-c", "import sys; sys.modules['bpy'] = None; sys.modules['mathutils'] = None; import documentary_v2.air, documentary_v2.finer as f; f.told('castle', 'snow fell')"], capture_output=True, text=True); self.assertEqual(out.returncode, 0, out.stderr)

@@ -1,0 +1,916 @@
+{
+ "id": "victor-lustig-sold-the-eiffel-tower",
+ "priority": 8,
+ "category_slug": "business-billionaires",
+ "title_en": "The Man Who Sold the Eiffel Tower",
+ "title_hi": "उसने Eiffel Tower बेच दिया! और ख़रीदार चुप रहा",
+ "subject": "Victor Lustig",
+ "summary_en": "In 1925 a well-dressed stranger sold the Eiffel Tower to a scrap dealer in Paris and walked away with the money. The buyer never went to the police. Then the stranger came back to sell it again.",
+ "keywords": [
+  "Victor Lustig",
+  "Eiffel Tower scam",
+  "biggest scams",
+  "con man",
+  "Paris 1925",
+  "Al Capone",
+  "business documentary"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Lustig",
+   "who": "commander"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Victor Lustig",
+   "url": "https://en.wikipedia.org/wiki/Victor_Lustig"
+  },
+  {
+   "id": "smithsonian",
+   "title": "Smithsonian Magazine: The Man Who Sold the Eiffel Tower. Twice.",
+   "url": "https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "He met scrap dealers at an expensive hotel as a government official.",
+   "quote": "Lustig invited a small group of scrap metal dealers to a confidential meeting at an expensive hotel",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He had government paper forged.",
+   "quote": "hiring a forger to produce fake government stationery for him",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The idea came from a newspaper article about the cost of the tower.",
+   "quote": "he chanced upon a newspaper article discussing the problems faced with maintaining the Eiffel Tower",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Poisson paid a large bribe.",
+   "quote": "Poisson agreed to pay a large bribe to secure ownership of the Eiffel Tower",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He checked the newspapers from Austria.",
+   "quote": "he maintained a check on newspapers while in Austria",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The police were told on the second attempt and he fled to the U.S.",
+   "quote": "the police were informed about the scam and he fled to the U.S. to evade arrest",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He took $50,000 from Capone and returned it after two months.",
+   "quote": "kept the money given to him in a safe deposit box for two months before returning it",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The money box needed six hours for a copy.",
+   "quote": "the device needed six hours to print a copy",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He sold a money box to a Texas sheriff.",
+   "quote": "Lustig once sold a money box to a Texas sheriff for thousands of dollars",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The key opened a locker with $51,000 in fake bills.",
+   "quote": "containing $51,000 in counterfeit bills and the plates with which they had been printed",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He was recaptured 27 days after his escape.",
+   "quote": "he was recaptured 27 days later in Pittsburgh",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-offer",
+   "title_en": "The Offer",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Paris کے ایک مہنگے hotel میں کچھ businessmen چپچاپ بیٹھے تھے۔",
+     "hi": "पेरिस के एक महँगे होटल में कुछ बिज़नेसमैन चुपचाप बैठे थे।",
+     "en": "In an expensive hotel in Paris, a few businessmen sat quietly."
+    },
+    {
+     "ur": "سامنے والے آدمی نے کہا: میں حکومت کی طرف سے آیا ہوں۔",
+     "hi": "सामने वाले आदमी ने कहा: मैं सरकार की तरफ़ से आया हूँ।",
+     "en": "The man in front of them said: I come from the government."
+    },
+    {
+     "ur": "پھر اس نے آواز نیچی کی۔ Eiffel Tower بکنے والا ہے۔",
+     "hi": "फिर उसने आवाज़ नीची की। आइफ़िल टावर बिकने वाला है।",
+     "en": "Then he lowered his voice. The Eiffel Tower is for sale."
+    },
+    {
+     "ur": "ہزاروں ton لوہا، اور صرف ایک خریدار کو ملیگا۔",
+     "hi": "हज़ारों टन लोहा, और सिर्फ़ एक ख़रीदार को मिलेगा।",
+     "en": "Thousands of tons of iron, and only one buyer will get it."
+    },
+    {
+     "ur": "بات باہر گئی، تو شہر میں ہنگامہ ہو جائےگا۔ اسلئے کسی کو مت بتانا۔",
+     "hi": "बात बाहर गई, तो शहर में हंगामा हो जाएगा। इसलिए किसी को मत बताना।",
+     "en": "If this gets out, the city will be in uproar. So tell nobody."
+    },
+    {
+     "ur": "paper اصلی لگ رہے تھے۔ کپڑے مہنگے تھے۔ بات بھی ٹھیک لگ رہی تھی۔",
+     "hi": "पेपर असली लग रहे थे। कपड़े महँगे थे। बात भी ठीक लग रही थी।",
+     "en": "The papers looked real. His clothes were fine. It all made sense."
+    },
+    {
+     "ur": "بس ایک چیز غلط تھی: اس آدمی کا حکومت سے کوئی رشتہ نہیں تھا۔",
+     "hi": "बस एक चीज़ ग़लत थी: उस आदमी का सरकार से कोई रिश्ता नहीं था।",
+     "en": "Only one thing was wrong: the man had nothing to do with the government."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:eiffel tower"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "envelopes"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-newspaper",
+   "title_en": "The Newspaper",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس کا نام تھا Victor Lustig، اور وہ کئی زبانیں بولتا تھا۔",
+     "hi": "उसका नाम था विक्टर लुस्टिग, और वो कई ज़बानें बोलता था।",
+     "en": "His name was Victor Lustig, and he spoke several languages."
+    },
+    {
+     "ur": "جوانی میں وہ بڑے جہازوں پر امیر لوگوں کو ڈھونڈتا تھا۔",
+     "hi": "जवानी में वो बड़े जहाज़ों पर अमीर लोगों को ढूँढता था।",
+     "en": "As a young man he looked for rich people on ocean liners."
+    },
+    {
+     "ur": "ان سے کہتا: New York میں ایک show بن رہا ہے، پیسہ لگاؤ۔",
+     "hi": "उनसे कहता: न्यू यॉर्क में एक शो बन रहा है, पैसा लगाओ।",
+     "en": "He told them: a show is being made in New York, put money in it."
+    },
+    {
+     "ur": "ایسا کوئی show تھا ہی نہیں۔",
+     "hi": "ऐसा कोई शो था ही नहीं।",
+     "en": "There was no such show."
+    },
+    {
+     "ur": "پھر انیس سو پچیس میں، Paris میں، اس نے ایک اخبار کھولا۔",
+     "hi": "फिर उन्नीस सौ पच्चीस में, पेरिस में, उसने एक अख़बार खोला।",
+     "en": "Then, in Paris in 1925, he opened a newspaper."
+    },
+    {
+     "ur": "لکھا تھا کہ Eiffel Tower کی مرمت اور رنگ بہت مہنگا پڑ رہا ہے۔",
+     "hi": "लिखा था कि आइफ़िल टावर की मरम्मत और रंग बहुत महँगा पड़ रहा है।",
+     "en": "It said that repairing and painting the Eiffel Tower cost too much."
+    },
+    {
+     "ur": "لوگوں نے بس خبر پڑھی۔ Lustig کو اس میں اپنا اگلا کام نظر آیا۔",
+     "hi": "लोगों ने बस ख़बर पढ़ी। लुस्टिग को उसमें अपना अगला काम नज़र आया।",
+     "en": "Other people read the news. Lustig saw his next job in it."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "newspapers"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       44.8,
+       -35.8
+      ],
+      "span": 130,
+      "markers": [
+       {
+        "label": "Paris",
+        "lat": 48.86,
+        "lon": 2.35,
+        "main": true
+       },
+       {
+        "label": "New York",
+        "lat": 40.71,
+        "lon": -74.0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-quiet-man",
+   "title_en": "The Quiet Man",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اس نے ایک آدمی سے سرکاری paper بنوائے، بالکل اصلی جیسے۔",
+     "hi": "उसने एक आदमी से सरकारी पेपर बनवाए, बिल्कुल असली जैसे।",
+     "en": "He had a forger print envelopes and paper that looked quite official."
+    },
+    {
+     "ur": "پھر پرانا لوہا خریدنے والوں کو letter بھیجے۔",
+     "hi": "फिर पुराना लोहा ख़रीदने वालों को लेटर भेजे।",
+     "en": "Then the envelopes went to men who bought scrap iron."
+    },
+    {
+     "ur": "Meeting میں وہ tower سے زیادہ ان لوگوں کو دیکھ رہا تھا۔",
+     "hi": "मीटिंग में वो टावर से ज़्यादा उन लोगों को देख रहा था।",
+     "en": "In the meeting he forgot the Eiffel Tower. He was watching the men."
+    },
+    {
+     "ur": "سب سے زیادہ کس کو چاہیے؟ اور سب سے زیادہ ڈر کس کو ہے؟",
+     "hi": "सबसे ज़्यादा किसको चाहिए? और सबसे ज़्यादा डर किसको है?",
+     "en": "Who wants the Eiffel Tower most? And who is most afraid?"
+    },
+    {
+     "ur": "ایک آدمی الگ لگا: André Poisson۔",
+     "hi": "एक आदमी अलग लगा: आंद्रे पुआसों।",
+     "en": "One man stood out: André Poisson."
+    },
+    {
+     "ur": "Poisson کو لگتا تھا کہ شہر کے بڑے businessmen اسے اپنا نہیں سمجھتے۔",
+     "hi": "पुआसों को लगता था कि शहर के बड़े बिज़नेसमैन उसे अपना नहीं समझते।",
+     "en": "Poisson felt that the big bankers and businessmen did not accept him."
+    },
+    {
+     "ur": "Eiffel Tower خرید لوں، تو سب میرا نام لینگے۔ Lustig کو بس یہی چاہیے تھا۔",
+     "hi": "आइफ़िल टावर ख़रीद लूँ, तो सब मेरा नाम लेंगे। लुस्टिग को बस यही चाहिए था।",
+     "en": "Buy the Eiffel Tower, and they would all know his name. It was all Lustig needed."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "envelopes"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "car"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-bribe",
+   "title_en": "The Bribe",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مگر Poisson کو تھوڑا شک ہوا۔ اتنی جلدی کیوں؟ اتنا راز کیوں؟",
+     "hi": "मगर पुआसों को थोड़ा शक हुआ। इतनी जल्दी क्यों? इतना राज़ क्यों?",
+     "en": "But Poisson had doubts. Why the hurry? Why the secrecy?"
+    },
+    {
+     "ur": "Lustig اس سے اکیلے میں ملا، اور اپنا لہجہ بدل دیا۔",
+     "hi": "लुस्टिग उससे अकेले में मिला, और अपना लहजा बदल दिया।",
+     "en": "Lustig met him alone, and changed his tone."
+    },
+    {
+     "ur": "اس نے کہا: سرکاری نوکری میں salary بہت کم ہے۔",
+     "hi": "उसने कहा: सरकारी नौकरी में सैलरी बहुत कम है।",
+     "en": "He said: a government salary is very small."
+    },
+    {
+     "ur": "Poisson سمجھ گیا۔ یہ آدمی رشوت مانگ رہا ہے!",
+     "hi": "पुआसों समझ गया। ये आदमी रिश्वत माँग रहा है!",
+     "en": "Poisson understood. This man wants a bribe!"
+    },
+    {
+     "ur": "اور یہیں اس کا شک ختم ہو گیا، کیونکہ رشوت تو اصلی officer ہی مانگتا ہے۔",
+     "hi": "और यहीं उसका शक ख़त्म हो गया, क्योंकि रिश्वत तो असली ऑफ़िसर ही माँगता है।",
+     "en": "And there his doubt ended, because only a real official would ask for a bribe."
+    },
+    {
+     "ur": "اس نے رشوت بھی دی، اور tower کے پیسے بھی۔",
+     "hi": "उसने रिश्वत भी दी, और टावर के पैसे भी।",
+     "en": "He paid the bribe, and he paid for the Eiffel Tower."
+    },
+    {
+     "ur": "Lustig نے پیسے bag میں ڈالے، اور Austria بھاگ گیا۔",
+     "hi": "लुस्टिग ने पैसे बैग में डाले, और ऑस्ट्रिया भाग गया।",
+     "en": "Lustig put the money in a bag and left for Austria."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "coins",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "banknotes"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "car"
+      ],
+      "year": 1925
+     }
+    }
+   ]
+  },
+  {
+   "key": "silence",
+   "title_en": "Silence",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "وہاں وہ روز اخبار کھول کر اپنا نام ڈھونڈتا۔",
+     "hi": "वहाँ वो रोज़ अख़बार खोलकर अपना नाम ढूँढता।",
+     "en": "There he kept looking in the newspapers for his own story."
+    },
+    {
+     "ur": "ایک دن، دو دن، ایک ہفتہ۔ کوئی خبر نہیں۔",
+     "hi": "एक दिन, दो दिन, एक हफ़्ता। कोई ख़बर नहीं।",
+     "en": "One day, two days, a week. Not a word."
+    },
+    {
+     "ur": "Poisson اتنا شرمندہ تھا کہ police کے پاس گیا ہی نہیں۔",
+     "hi": "पुआसों इतना शर्मिंदा था कि पुलिस के पास गया ही नहीं।",
+     "en": "Poisson was so ashamed that he never went to the police."
+    },
+    {
+     "ur": "سوچو، وہ کس کو بتاتا کہ میں نے Eiffel Tower خرید لیا؟",
+     "hi": "सोचो, वो किसको बताता कि मैंने आइफ़िल टावर ख़रीद लिया?",
+     "en": "Think of it: who could he tell that he had bought the Eiffel Tower?"
+    },
+    {
+     "ur": "تو Lustig نے وہ کیا جو کوئی چور نہیں کرتا۔",
+     "hi": "तो लुस्टिग ने वो किया जो कोई चोर नहीं करता।",
+     "en": "So Lustig did what no thief ever does."
+    },
+    {
+     "ur": "وہ واپس Paris آیا، اور وہی tower دوبارہ بیچنے بیٹھ گیا۔",
+     "hi": "वो वापस पेरिस आया, और वही टावर दोबारा बेचने बैठ गया।",
+     "en": "He came back to Paris, and set out to sell the same Eiffel Tower again."
+    },
+    {
+     "ur": "اس بار کسی نے police کو بتا دیا۔ Lustig جہاز سے America بھاگ گیا۔",
+     "hi": "इस बार किसी ने पुलिस को बता दिया। लुस्टिग जहाज़ से अमेरिका भाग गया।",
+     "en": "This time somebody told the police. Lustig fled to America."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "newspapers"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:eiffel tower"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "map3d",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       48.5,
+       9.4
+      ],
+      "span": 24,
+      "markers": [
+       {
+        "label": "Paris",
+        "lat": 48.86,
+        "lon": 2.35,
+        "main": true
+       },
+       {
+        "label": "Vienna",
+        "lat": 48.21,
+        "lon": 16.37
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "capone-s-money",
+   "title_en": "Capone's Money",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "America میں اس نے سب سے خطرناک آدمی چنا: gangster Al Capone۔",
+     "hi": "अमेरिका में उसने सबसे ख़तरनाक आदमी चुना: गैंगस्टर अल कपोन।",
+     "en": "In America he picked a man whom the whole city feared: the gangster Al Capone."
+    },
+    {
+     "ur": "بولا: میرے ایک سودے میں پچاس ہزار dollar لگاؤ۔",
+     "hi": "बोला: मेरे एक सौदे में पचास हज़ार डॉलर लगाओ।",
+     "en": "He said: put 50,000 dollars into my deal."
+    },
+    {
+     "ur": "پیسے لے کر اس نے کچھ نہیں کیا۔ بس ایک safe میں بند کر دیے۔",
+     "hi": "पैसे लेकर उसने कुछ नहीं किया। बस एक सेफ़ में बंद कर दिए।",
+     "en": "He took the money and did nothing. He just locked it in a safe."
+    },
+    {
+     "ur": "دو مہینے بعد پورے پیسے واپس رکھ دیے: معاف کرنا، کام نہیں بنا۔",
+     "hi": "दो महीने बाद पूरे पैसे वापस रख दिए: माफ़ करना, काम नहीं बना।",
+     "en": "Two months later he gave it all back: sorry, the deal fell through."
+    },
+    {
+     "ur": "Capone حیران رہ گیا۔ اسے لگا، یہ تو ایماندار آدمی ہے!",
+     "hi": "कपोन हैरान रह गया। उसे लगा, ये तो ईमानदार आदमी है!",
+     "en": "Capone took him for an honest man!"
+    },
+    {
+     "ur": "اور خوش ہو کر اس نے Lustig کو پانچ ہزار dollar دے دیے۔",
+     "hi": "और ख़ुश होकर उसने लुस्टिग को पाँच हज़ार डॉलर दे दिए।",
+     "en": "And he gave Lustig 5,000 dollars to help him along."
+    },
+    {
+     "ur": "Lustig کو شروع سے بس یہی پانچ ہزار چاہیے تھے۔",
+     "hi": "लुस्टिग को शुरू से बस यही पाँच हज़ार चाहिए थे।",
+     "en": "Those 5,000 were all Lustig had wanted from the start."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "car"
+      ],
+      "year": 1930
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 10,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "safe"
+      ],
+      "year": 1930
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-key",
+   "title_en": "The Key",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پھر اس نے fake dollar چھاپنے شروع کیے، پانچ سال تک۔",
+     "hi": "फिर उसने फ़ेक डॉलर छापने शुरू किए, पाँच साल तक।",
+     "en": "Then he went into fake dollars, for five years."
+    },
+    {
+     "ur": "انیس سو پینتیس میں ایک phone آیا، اور police نے اسے New York میں پکڑ لیا۔",
+     "hi": "उन्नीस सौ पैंतीस में एक फ़ोन आया, और पुलिस ने उसे न्यू यॉर्क में पकड़ लिया।",
+     "en": "In 1935 someone made a phone call, and he was caught in New York."
+    },
+    {
+     "ur": "جیب میں ایک چابی تھی۔ چابی سے ایک locker کھلا، اور اندر اکاون ہزار fake dollar تھے۔",
+     "hi": "जेब में एक चाबी थी। चाबी से एक लॉकर खुला, और अंदर इक्यावन हज़ार फ़ेक डॉलर थे।",
+     "en": "In his pocket was a key. It opened a locker with 51,000 fake dollars inside."
+    },
+    {
+     "ur": "وہ jail کی کھڑکی سے رسی لٹکا کر بھاگ گیا، اور ستائیس دن بعد پھر پکڑا گیا۔",
+     "hi": "वो जेल की खिड़की से रस्सी लटकाकर भाग गया, और सत्ताईस दिन बाद फिर पकड़ा गया।",
+     "en": "He climbed out of the prison on a rope, and was caught again 27 days later."
+    },
+    {
+     "ur": "اس بار اسے Alcatraz بھیجا گیا، سمندر کے بیچ والی jail۔",
+     "hi": "इस बार उसे अल्काट्राज़ भेजा गया, समुद्र के बीच वाली जेल।",
+     "en": "This time they sent him to Alcatraz, the prison in the sea."
+    },
+    {
+     "ur": "اس کے death certificate پر کام کے خانے میں لکھا تھا: salesman۔",
+     "hi": "उसके डेथ सर्टिफ़िकेट पर काम के ख़ाने में लिखा था: सेल्समैन।",
+     "en": "On his death certificate, under work, they wrote: apprentice salesman."
+    },
+    {
+     "ur": "سچ بتاؤ: اگر کوئی بہت سستا سودا چپکے سے ملے، تو آپ سب سے پہلا سوال کیا پوچھوگے؟",
+     "hi": "सच बताओ: अगर कोई बहुत सस्ता सौदा चुपके से मिले, तो आप सबसे पहला सवाल क्या पूछोगे?",
+     "en": "Tell us honestly: if someone quietly offers you a deal, what would you ask first?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 11,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "banknotes"
+      ],
+      "year": 1935
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 12,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "prison_bars"
+      ],
+      "year": 1935
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1925",
+        "label": "The Eiffel Tower"
+       },
+       {
+        "when": "1935",
+        "label": "Caught"
+       },
+       {
+        "when": "1947",
+        "label": "Dies in prison"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "lustig-bribe-trick",
+   "title_en": "Why He Asked the Buyer for a Bribe",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Eiffel Tower بیچنے کے لیے اس نے ایک عجیب چال چلی: اس نے رشوت مانگی۔",
+     "hi": "आइफ़िल टावर बेचने के लिए उसने एक अजीब चाल चली: उसने रिश्वत माँगी।",
+     "en": "To sell the Eiffel Tower he used a strange trick: he asked for a bribe."
+    },
+    {
+     "ur": "Paris، انیس سو پچیس۔ خریدار کو اس پر شک ہو رہا تھا۔",
+     "hi": "पेरिस, उन्नीस सौ पच्चीस। ख़रीदार को उस पर शक हो रहा था।",
+     "en": "Paris, 1925. The buyer of the Eiffel Tower began to doubt him."
+    },
+    {
+     "ur": "اتنی بڑی چیز، اور اتنا راز؟",
+     "hi": "इतनी बड़ी चीज़, और इतना राज़?",
+     "en": "A whole Eiffel Tower, and such a secret?"
+    },
+    {
+     "ur": "تو Victor Lustig اس سے اکیلے میں ملا۔",
+     "hi": "तो विक्टर लुस्टिग उससे अकेले में मिला।",
+     "en": "So Victor Lustig met him alone."
+    },
+    {
+     "ur": "بولا: سرکاری نوکری میں salary بہت کم ملتی ہے۔",
+     "hi": "बोला: सरकारी नौकरी में सैलरी बहुत कम मिलती है।",
+     "en": "He said: a government job pays very little."
+    },
+    {
+     "ur": "خریدار فوراً سمجھ گیا کہ یہ رشوت مانگ رہا ہے۔",
+     "hi": "ख़रीदार फ़ौरन समझ गया कि ये रिश्वत माँग रहा है।",
+     "en": "The buyer understood at once: he wants a bribe."
+    },
+    {
+     "ur": "اور اس کا سارا شک ختم ہو گیا۔",
+     "hi": "और उसका सारा शक ख़त्म हो गया।",
+     "en": "And all his doubts were gone."
+    },
+    {
+     "ur": "کیونکہ fake officer رشوت کیوں مانگے گا؟",
+     "hi": "क्योंकि फ़ेक ऑफ़िसर रिश्वत क्यों माँगेगा?",
+     "en": "For why would a fake official ask for a bribe?"
+    },
+    {
+     "ur": "اس نے رشوت بھی دی، اور tower کے پیسے بھی۔",
+     "hi": "उसने रिश्वत भी दी, और टावर के पैसे भी।",
+     "en": "He paid the bribe, and the price of the Eiffel Tower too."
+    },
+    {
+     "ur": "پھر اس نے police کو کیوں نہیں بتایا؟ جواب پوری film میں ہے۔",
+     "hi": "फिर उसने पुलिस को क्यों नहीं बताया? जवाब पूरी फ़िल्म में है।",
+     "en": "So why did he never tell the police? The answer is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 13,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:eiffel tower"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 14,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "envelopes"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 15,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "banknotes"
+      ],
+      "year": 1925
+     }
+    }
+   ]
+  },
+  {
+   "slug": "lustig-money-box",
+   "title_en": "He Sold a Box That Prints Money",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک ڈبہ: اندر ایک سو dollar ڈالو، اور چھ گھنٹے بعد دو سو نکالو۔",
+     "hi": "एक डिब्बा: अंदर एक सौ डॉलर डालो, और छह घंटे बाद दो सौ निकालो।",
+     "en": "A box: put in 100 dollars, and six hours later take out 200."
+    },
+    {
+     "ur": "Victor Lustig یہ machine لوگوں کے سامنے چلا کر دکھاتا تھا۔",
+     "hi": "विक्टर लुस्टिग ये मशीन लोगों के सामने चलाकर दिखाता था।",
+     "en": "Victor Lustig showed people this machine at work."
+    },
+    {
+     "ur": "Note اندر جاتا، سادہ paper اندر جاتا، اور سب انتظار کرتے۔",
+     "hi": "नोट अंदर जाता, सादा पेपर अंदर जाता, और सब इंतज़ार करते।",
+     "en": "In went the note, in went blank paper, and everybody waited."
+    },
+    {
+     "ur": "پھر دوسرا note باہر آتا۔ بالکل اصلی!",
+     "hi": "फिर दूसरा नोट बाहर आता। बिल्कुल असली!",
+     "en": "Then a second note came out. Perfectly real!"
+    },
+    {
+     "ur": "وہ خریدار کو bank لے جاتا، اور bank بھی کہتا: اصلی ہے۔",
+     "hi": "वो ख़रीदार को बैंक ले जाता, और बैंक भी कहता: असली है।",
+     "en": "He took the buyer to a bank, and the bank also said: it is real."
+    },
+    {
+     "ur": "اصلی تو ہونا ہی تھا۔ وہ note اس نے پہلے سے اندر چھپایا ہوا تھا۔",
+     "hi": "असली तो होना ही था। वो नोट उसने पहले से अंदर छुपाया हुआ था।",
+     "en": "Of course it was. He had hidden that note inside beforehand."
+    },
+    {
+     "ur": "Texas کے ایک sheriff نے بھی یہ ڈبہ ہزاروں dollar میں خریدا۔",
+     "hi": "टेक्सास के एक शेरिफ़ ने भी ये डिब्बा हज़ारों डॉलर में ख़रीदा।",
+     "en": "Even a sheriff in Texas bought the box, for thousands of dollars."
+    },
+    {
+     "ur": "چھ گھنٹے کا انتظار machine کے لیے نہیں تھا۔",
+     "hi": "छह घंटे का इंतज़ार मशीन के लिए नहीं था।",
+     "en": "The six hours were not for the machine."
+    },
+    {
+     "ur": "وہ تو Lustig کے بھاگنے کا وقت تھا۔",
+     "hi": "वो तो लुस्टिग के भागने का वक़्त था।",
+     "en": "They were time for Lustig to get away."
+    },
+    {
+     "ur": "اور یہی آدمی ایک بار Eiffel Tower بھی بیچ چکا تھا۔",
+     "hi": "और यही आदमी एक बार आइफ़िल टावर भी बेच चुका था।",
+     "en": "And this same man had once sold the Eiffel Tower."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 16,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "banknotes"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 17,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "crates"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 18,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "car"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "coins",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  }
+ ]
+}

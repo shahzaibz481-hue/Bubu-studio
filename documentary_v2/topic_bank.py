@@ -126,7 +126,7 @@ def load(data: Path) -> dict[str, Any]:
 
 def used_names(data: Path) -> list[str]:
     """Everything filmed or already written; the repeat rule itself (180 days) is checked again before a script is accepted."""
-    return [str(h.get("subject") or h.get("topic", "")) for h in load_topic_history(data / "topics.json") if h.get("status") not in ("failed_qc", "superseded")] + [p["subject"] for p in packs.load_all(data / "packs")]
+    return [str(h.get("subject") or h.get("topic", "")) for h in load_topic_history(data / "topics.json") if h.get("status") not in ("failed_qc", "superseded")] + [p["subject"] for kind in ("packs", "set_aside") for p in packs.load_all(data / kind)]          # a story that was read and set aside is not written again
 
 
 def liked(data: Path) -> dict[str, float]:

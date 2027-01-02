@@ -1,0 +1,945 @@
+{
+ "id": "centralia-town-on-fire",
+ "priority": 6,
+ "category_slug": "hidden-world-geography",
+ "title_en": "The Town That Has Been Burning Since 1962",
+ "title_hi": "60 साल से जल रहा है ये शहर, ज़मीन के नीचे",
+ "subject": "Centralia mine fire",
+ "summary_en": "In 1962 a small town in Pennsylvania burned its rubbish. The fire found an old coal mine, and it has been burning under the streets ever since. It could go on for another 250 years.",
+ "keywords": [
+  "Centralia Pennsylvania",
+  "mine fire",
+  "ghost town",
+  "town on fire",
+  "Graffiti Highway",
+  "coal fire",
+  "hidden places"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Domboski",
+   "who": ""
+  },
+  {
+   "name": "Coddington",
+   "who": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Centralia mine fire",
+   "url": "https://en.wikipedia.org/wiki/Centralia_mine_fire"
+  },
+  {
+   "id": "smithsonian",
+   "title": "Smithsonian Magazine: Fire in the Hole",
+   "url": "https://www.smithsonianmag.com/science-nature/fire-in-the-hole-77895126/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The fire has burned since at least 27 May 1962.",
+   "quote": "since at least May 27, 1962",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It could burn for over 250 years.",
+   "quote": "it could continue to burn for over 250 years",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It lies under 3,700 acres.",
+   "quote": "3,700 acres (15 km2)",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In 2024 there was one resident.",
+   "quote": "as of 2024, Centralia has a population of one",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A hole was found at the base of the pit.",
+   "quote": "several feet high was found in the base of the north wall of the pit",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The mines were closed in August 1962.",
+   "quote": "all Centralia-area mines were closed the next day",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Sanchez offered to dig the fire out for free.",
+   "quote": "he would dig out the mine fire free of charge",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Digging let in oxygen.",
+   "quote": "allowed large amounts of oxygen to rush in, greatly worsening the fire",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The water lines froze.",
+   "quote": "Winter weather caused the water supply lines to freeze in 1962",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The petrol was at 172 F.",
+   "quote": "the temperature of the gasoline in the tank was 172 °F (77.8 °C)",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Todd Domboski fell into a hole 150 feet deep.",
+   "quote": "fell into a sinkhole 4 ft (1.2 m) wide by 150 ft (46 m) deep",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Congress gave more than $42 million to move people.",
+   "quote": "allocated more than $42 million for relocation efforts",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "In 2013 the last residents were allowed to stay for life.",
+   "quote": "allowing them to live out their lives there",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-hole",
+   "title_en": "The Hole",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ایک لڑکا گھر کے پیچھے کھڑا تھا، اور اس کے پاؤں کے نیچے سے زمین غائب ہو گئی۔",
+     "hi": "एक लड़का घर के पीछे खड़ा था, और उसके पाँव के नीचे से ज़मीन ग़ायब हो गई।",
+     "en": "A boy stood behind a house, and the ground vanished from under his feet."
+    },
+    {
+     "ur": "وہ گرا، اور اس کا ہاتھ ایک درخت کی جڑ پر پڑا۔",
+     "hi": "वो गिरा, और उसका हाथ एक पेड़ की जड़ पर पड़ा।",
+     "en": "He fell, and his hand caught the root of a tree."
+    },
+    {
+     "ur": "نیچے چھیالیس metre گہرا سراخ تھا۔",
+     "hi": "नीचे छियालीस मीटर गहरा सुराख़ था।",
+     "en": "Below him the ground went down 46 metres."
+    },
+    {
+     "ur": "اور اس میں سے گرم بھاپ اور زہریلی gas نکل رہی تھی۔",
+     "hi": "और उसमें से गर्म भाप और ज़हरीली गैस निकल रही थी।",
+     "en": "Hot steam and poison gas were rising from the coal below."
+    },
+    {
+     "ur": "اس کے cousin نے ہاتھ بڑھایا، اور اسے باہر کھینچ لیا۔",
+     "hi": "उसके कज़िन ने हाथ बढ़ाया, और उसे बाहर खींच लिया।",
+     "en": "His cousin reached down and pulled him up."
+    },
+    {
+     "ur": "لڑکا تھا Todd Domboski، بارہ سال کا، اور سال تھا انیس سو اکیاسی۔",
+     "hi": "लड़का था टॉड डॉम्बोस्की, बारह साल का, और साल था उन्नीस सौ इक्यासी।",
+     "en": "The boy was Todd Domboski, twelve years old, and the year was 1981."
+    },
+    {
+     "ur": "اب پوری state میں یہی بات تھی: اس شہر کے نیچے آگ ہے۔ اور وہ انیس سال سے جل رہی تھی۔",
+     "hi": "अब पूरी स्टेट में यही बात थी: इस शहर के नीचे आग है। और वो उन्नीस साल से जल रही थी।",
+     "en": "Now the whole state was talking: this town was on fire underneath. It had been burning for nineteen years."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "house"
+      ],
+      "year": 1981
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "land": "mine",
+      "things": [
+       "coal_fire"
+      ],
+      "year": 1981
+     }
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-rubbish",
+   "title_en": "The Rubbish",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "شہر کا نام ہے Centralia، America کی Pennsylvania state میں۔",
+     "hi": "शहर का नाम है सेंट्रेलिया, अमेरिका की पेनसिल्वेनिया स्टेट में।",
+     "en": "The town is Centralia, in the American state of Pennsylvania."
+    },
+    {
+     "ur": "یہاں کے نیچے کوئلہ تھا، اور پرانی mines کی سرنگیں ہی سرنگیں۔",
+     "hi": "यहाँ के नीचे कोयला था, और पुरानी माइन्स की सुरंगें ही सुरंगें।",
+     "en": "Below it lay coal, and one old tunnel after another."
+    },
+    {
+     "ur": "مئی انیس سو باسٹھ۔ ایک چھٹی آنے والی تھی، اور شہر صاف کرنا تھا۔",
+     "hi": "मई उन्नीस सौ बासठ। एक छुट्टी आने वाली थी, और शहर साफ़ करना था।",
+     "en": "May 1962. A holiday was coming, and the town had to be tidied."
+    },
+    {
+     "ur": "کچرا ایک پرانے گڑھے میں پڑا تھا۔",
+     "hi": "कचरा एक पुराने गड्ढे में पड़ा था।",
+     "en": "The rubbish lay in an old pit."
+    },
+    {
+     "ur": "تو اسے آگ لگا دی گئی۔ یہ کوئی نئی بات نہیں تھی۔",
+     "hi": "तो उसे आग लगा दी गई। ये कोई नई बात नहीं थी।",
+     "en": "So it was set on fire, and that night water was poured on it."
+    },
+    {
+     "ur": "دو دن بعد وہاں پھر شولے تھے۔ پھر پانی ڈالا، اور پھر شولے۔",
+     "hi": "दो दिन बाद वहाँ फिर शोले थे। फिर पानी डाला, और फिर शोले।",
+     "en": "Two days later there were flames again. More water, and again flames."
+    },
+    {
+     "ur": "کسی نے کچرا ہٹایا، تو پیچھے پتھر میں ایک سراخ نکلا۔ وہ کہاں جاتا تھا؟",
+     "hi": "किसी ने कचरा हटाया, तो पीछे पत्थर में एक सुराख़ निकला। वो कहाँ जाता था?",
+     "en": "Then the rubbish was moved, and behind it was an opening in the rock. Where did it lead?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "lib:garbage"
+      ],
+      "year": 1962
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "lib:fire truck"
+      ],
+      "year": 1962
+     }
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       40.1,
+       -75.8
+      ],
+      "span": 14,
+      "markers": [
+       {
+        "label": "Centralia",
+        "lat": 40.8,
+        "lon": -76.34,
+        "main": true
+       },
+       {
+        "label": "New York",
+        "lat": 40.71,
+        "lon": -74.0
+       },
+       {
+        "label": "Washington",
+        "lat": 38.9,
+        "lon": -77.04
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-tunnels",
+   "title_en": "The Tunnels",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "وہ سراخ سیدھا پرانی mines میں جاتا تھا۔",
+     "hi": "वो सुराख़ सीधा पुरानी माइन्स में जाता था।",
+     "en": "It led down into the old tunnels."
+    },
+    {
+     "ur": "اور آگ اس کے اندر جا چکی تھی۔",
+     "hi": "और आग उसके अंदर जा चुकी थी।",
+     "en": "And the fire, most likely, had already gone in."
+    },
+    {
+     "ur": "وہاں جلنے کے لیے کوئلہ تھا، اور ہوا کے لیے سرنگیں۔",
+     "hi": "वहाँ जलने के लिए कोयला था, और हवा के लिए सुरंगें।",
+     "en": "Down there was coal to burn, and tunnels to bring it air."
+    },
+    {
+     "ur": "اندر گرمی پانچ سو چالیس degree سے بھی اوپر چلی گئی۔",
+     "hi": "अंदर गर्मी पाँच सौ चालीस डिग्री से भी ऊपर चली गई।",
+     "en": "At its heart it was hotter than 540 degrees."
+    },
+    {
+     "ur": "اگست میں mines میں زہریلی gas ملی، اور سب بند کر دی گئیں۔",
+     "hi": "अगस्त में माइन्स में ज़हरीली गैस मिली, और सब बंद कर दी गईं।",
+     "en": "In August deadly gas was found below, and every mine around was closed."
+    },
+    {
+     "ur": "ایک آدمی نے کہا: میں یہ آگ مفت میں کھود کر نکال دوں گا، بس کوئلہ مجھے دے دو۔",
+     "hi": "एक आदमी ने कहा: मैं ये आग मुफ़्त में खोदकर निकाल दूँगा, बस कोयला मुझे दे दो।",
+     "en": "One man offered to dig the fire out for free, if he could keep the coal."
+    },
+    {
+     "ur": "اسے منع کر دیا گیا۔",
+     "hi": "उसे मना कर दिया गया।",
+     "en": "They turned him down."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {
+      "land": "mine",
+      "things": [
+       "coal_fire"
+      ],
+      "year": 1962
+     }
+    },
+    {
+     "scene": "cave",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "excavation",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "always-one-step-behind",
+   "title_en": "Always One Step Behind",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پہلی بار company نے کھودنا شروع کیا، مگر صرف دن میں، اور صرف ہفتے کے پانچ دن۔",
+     "hi": "पहली बार कंपनी ने खोदना शुरू किया, मगर सिर्फ़ दिन में, और सिर्फ़ हफ़्ते के पाँच दिन।",
+     "en": "The first company dug only by day, and only on weekdays."
+    },
+    {
+     "ur": "آگ کو چھٹی نہیں چاہیے تھی۔",
+     "hi": "आग को छुट्टी नहीं चाहिए थी।",
+     "en": "The fire took no days off."
+    },
+    {
+     "ur": "کھدائی سے سرنگوں میں اور ہوا چلی گئی، اور آگ آگے بھاگ گئی۔",
+     "hi": "खुदाई से सुरंगों में और हवा चली गई, और आग आगे भाग गई।",
+     "en": "The digging let in more air, and the fire ran ahead."
+    },
+    {
+     "ur": "دوسری بار پتھر پیس کر پانی کے ساتھ نیچے ڈالا گیا۔",
+     "hi": "दूसरी बार पत्थर पीसकर पानी के साथ नीचे डाला गया।",
+     "en": "The second time they pumped crushed rock and water down the holes."
+    },
+    {
+     "ur": "سردی اتنی پڑی کہ پانی کے pipes ہی جم گئے۔",
+     "hi": "सर्दी इतनी पड़ी कि पानी के पाइप ही जम गए।",
+     "en": "That winter was so cold that the water pipes froze."
+    },
+    {
+     "ur": "آگ کے اوپر کھڑے ہو کر لوگ برف سے ہار گئے!",
+     "hi": "आग के ऊपर खड़े होकर लोग बर्फ़ से हार गए!",
+     "en": "Above a fire, they were beaten by ice!"
+    },
+    {
+     "ur": "پیسے ختم ہو گئے، اور کام روک دیا گیا۔ آگ نہیں رکی۔",
+     "hi": "पैसे ख़त्म हो गए, और काम रोक दिया गया। आग नहीं रुकी।",
+     "en": "The money ran out, and the work stopped. The fire did not."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {
+      "land": "mine",
+      "things": [
+       "drill_rig"
+      ],
+      "year": 1962
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Cost in dollars",
+      "values": [
+       20000,
+       42420,
+       277490
+      ],
+      "labels": [
+       "First plan",
+       "Second plan",
+       "Third plan"
+      ],
+      "unit": ""
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-petrol-tank",
+   "title_en": "The Petrol Tank",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سترہ سال تک لوگ اس کے اوپر رہتے رہے۔",
+     "hi": "सत्रह साल तक लोग इसके ऊपर रहते रहे।",
+     "en": "For seventeen years people went on living in their homes above the fire."
+    },
+    {
+     "ur": "انیس سو اناسی میں John Coddington نے اپنے petrol pump کا tank check کیا۔",
+     "hi": "उन्नीस सौ उन्नासी में जॉन कॉडिंगटन ने अपने पेट्रोल पंप का टैंक चेक किया।",
+     "en": "In 1979 John Coddington checked the petrol in the ground below his pumps."
+    },
+    {
+     "ur": "Stick باہر نکالی، تو وہ گرم تھی۔",
+     "hi": "स्टिक बाहर निकाली, तो वो गर्म थी।",
+     "en": "He pulled the stick out of the petrol, and it was hot."
+    },
+    {
+     "ur": "اس نے دھاگے سے thermometer نیچے اتارا۔",
+     "hi": "उसने धागे से थर्मामीटर नीचे उतारा।",
+     "en": "He let down a thermometer on a string."
+    },
+    {
+     "ur": "Petrol کا تاپمان تھا ستتر degree۔",
+     "hi": "पेट्रोल का तापमान था सतहत्तर डिग्री।",
+     "en": "The petrol was at 77 degrees."
+    },
+    {
+     "ur": "اب لوگ گھروں میں بھی بیمار ہونے لگے۔ زمین سے gas آ رہی تھی۔",
+     "hi": "अब लोग घरों में भी बीमार होने लगे। ज़मीन से गैस आ रही थी।",
+     "en": "Now people were falling ill at home. Gas was coming up from the ground."
+    },
+    {
+     "ur": "اور دو سال بعد وہ لڑکا گرا، جس سے یہ کہانی شروع ہوئی تھی۔",
+     "hi": "और दो साल बाद वो लड़का गिरा, जिससे ये कहानी शुरू हुई थी।",
+     "en": "And two years later the boy fell, where this story began."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:petrol pump"
+      ],
+      "year": 1979
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:thermometer"
+      ],
+      "year": 1979
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-offer",
+   "title_en": "The Offer",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آگ پوری نکالنے کا خرچ تھا چھیاسٹھ کروڑ dollar۔",
+     "hi": "आग पूरी निकालने का ख़र्च था छियासठ करोड़ डॉलर।",
+     "en": "To dig out the whole fire would cost 660 million dollars."
+    },
+    {
+     "ur": "پورے شہر کی قیمت اس سے کم تھی۔",
+     "hi": "पूरे शहर की क़ीमत इससे कम थी।",
+     "en": "The whole town was worth less than that."
+    },
+    {
+     "ur": "تو انیس سو چوراسی میں حکومت نے کہا: گھر ہمیں بیچو، اور یہاں سے چلے جاؤ۔",
+     "hi": "तो उन्नीस सौ चौरासी में सरकार ने कहा: घर हमें बेचो, और यहाँ से चले जाओ।",
+     "en": "So in 1984 the government said: sell us your homes, and go."
+    },
+    {
+     "ur": "تقریباً سب چلے گئے۔ چھ سو سے زیادہ buildings گرا دی گئیں۔",
+     "hi": "लगभग सब चले गए। छह सौ से ज़्यादा बिल्डिंग्स गिरा दी गईं।",
+     "en": "Almost everyone did. More than 600 buildings were pulled down."
+    },
+    {
+     "ur": "دو ہزار دو میں شہر کا ڈاک code بھی ختم کر دیا گیا۔",
+     "hi": "दो हज़ार दो में शहर का डाक कोड भी ख़त्म कर दिया गया।",
+     "en": "In 2002 even the town's postal code was taken away."
+    },
+    {
+     "ur": "مگر کچھ لوگوں نے کہا: ہم نہیں جائےنگے۔",
+     "hi": "मगर कुछ लोगों ने कहा: हम नहीं जाएँगे।",
+     "en": "But a few people said: we are not leaving."
+    },
+    {
+     "ur": "وہ عدالت تک گئے، اور دو ہزار تیرہ میں انہیں مرتے دم تک رہنے کی اجازت ملی۔",
+     "hi": "वो अदालत तक गए, और दो हज़ार तेरह में उन्हें मरते दम तक रहने की इजाज़त मिली।",
+     "en": "They went to court, and in 2013 they were allowed to stay for life."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "house"
+      ],
+      "year": 1984
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:bulldozer"
+      ],
+      "year": 1984
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 10,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "envelopes"
+      ],
+      "year": 1984
+     }
+    }
+   ]
+  },
+  {
+   "key": "years",
+   "title_en": "250 Years",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "دو ہزار چوبیس میں Centralia میں صرف ایک انسان رہتا تھا۔",
+     "hi": "दो हज़ार चौबीस में सेंट्रेलिया में सिर्फ़ एक इंसान रहता था।",
+     "en": "In 2024 Centralia had one resident left."
+    },
+    {
+     "ur": "سڑکیں اب پیڑوں کے بیچ سے گزرتی ہیں۔ کہیں-کہیں زمین سے دھواں اٹھتا ہے۔",
+     "hi": "सड़कें अब पेड़ों के बीच से गुज़रती हैं। कहीं-कहीं ज़मीन से धुआँ उठता है।",
+     "en": "The streets lie between trees. Here and there smoke rises from the ground."
+    },
+    {
+     "ur": "ایک عورت یاد کرتی ہے کہ اس کے گرم بغیچے میں Christmas پر ٹماٹر ہوتے تھے۔",
+     "hi": "एक औरत याद करती है कि उसके गर्म बग़ीचे में क्रिसमस पर टमाटर होते थे।",
+     "en": "One woman remembers picking tomatoes at Christmas from her warm garden."
+    },
+    {
+     "ur": "آگ اب پندرہ square kilometre کے نیچے ہے۔",
+     "hi": "आग अब पंद्रह स्क्वेयर किलोमीटर के नीचे है।",
+     "en": "The fire now lies under fifteen square kilometres."
+    },
+    {
+     "ur": "اور حساب یہ کہتا ہے کہ وہ دو سو پچاس سال اور جل سکتی ہے۔",
+     "hi": "और हिसाब ये कहता है कि वो दो सौ पचास साल और जल सकती है।",
+     "en": "And at this rate it could burn for another 250 years."
+    },
+    {
+     "ur": "یہ سب کچرے کے ایک ڈھیر سے شروع ہوا، جسے کسی نے جلدی میں جلایا۔",
+     "hi": "ये सब कचरे के एक ढेर से शुरू हुआ, जिसे किसी ने जल्दी में जलाया।",
+     "en": "And it most likely began with one heap of rubbish, burned before a holiday."
+    },
+    {
+     "ur": "بتاؤ: اگر آپ کا گھر وہاں ہوتا، تو آپ پیسے لے کر چلے جاتے، یا رکتے؟",
+     "hi": "बताओ: अगर आपका घर वहाँ होता, तो आप पैसे लेकर चले जाते, या रुकते?",
+     "en": "Tell us: if your home were there, would you take the money, or stay?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 11,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "house"
+      ],
+      "year": 2024
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 12,
+     "weight": 1.0,
+     "params": {
+      "land": "mine",
+      "things": [
+       "coal_fire"
+      ],
+      "year": 2024
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1962",
+        "label": "The fire begins"
+       },
+       {
+        "when": "1981",
+        "label": "The hole"
+       },
+       {
+        "when": "1984",
+        "label": "People leave"
+       },
+       {
+        "when": "2024",
+        "label": "One resident"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "centralia-hot-petrol",
+   "title_en": "The Petrol Under His Station Was 77 Degrees",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Petrol کے tank میں stick ڈالی، اور وہ گرم باہر آئی۔",
+     "hi": "पेट्रोल के टैंक में स्टिक डाली, और वो गर्म बाहर आई।",
+     "en": "He dipped a stick in his petrol, and it came out hot."
+    },
+    {
+     "ur": "America، انیس سو اناسی۔ John Coddington کا petrol pump۔",
+     "hi": "अमेरिका, उन्नीस सौ उन्नासी। जॉन कॉडिंगटन का पेट्रोल पंप।",
+     "en": "America, 1979. John Coddington's petrol station."
+    },
+    {
+     "ur": "اس نے thermometer دھاگے سے باندھ کر نیچے اتارا۔",
+     "hi": "उसने थर्मामीटर धागे से बांधकर नीचे उतारा।",
+     "en": "He let down a thermometer on a string."
+    },
+    {
+     "ur": "ستتر degree! اتنے میں آپ چائے بنا سکتے ہو۔",
+     "hi": "सतहत्तर डिग्री! इतने में आप चाय बना सकते हो।",
+     "en": "77 degrees! Nearly hot enough to make tea."
+    },
+    {
+     "ur": "وجہ petrol میں نہیں تھی۔ وجہ زمین کے نیچے تھی۔",
+     "hi": "वजह पेट्रोल में नहीं थी। वजह ज़मीन के नीचे थी।",
+     "en": "The reason was below the petrol, deep in the ground."
+    },
+    {
+     "ur": "اس کے شہر کے نیچے سترہ سال سے آگ جل رہی تھی۔",
+     "hi": "उसके शहर के नीचे सत्रह साल से आग जल रही थी।",
+     "en": "The fire under his town had been burning for seventeen years."
+    },
+    {
+     "ur": "پرانی کوئلے کی mines میں، جہاں کوئی پہنچ نہیں سکتا تھا۔",
+     "hi": "पुरानी कोयले की माइन्स में, जहाँ कोई पहुँच नहीं सकता था।",
+     "en": "It was in the old coal tunnels, where nobody could reach it."
+    },
+    {
+     "ur": "شہر کا نام ہے Centralia۔",
+     "hi": "शहर का नाम है सेंट्रेलिया।",
+     "en": "The town is called Centralia."
+    },
+    {
+     "ur": "وہ آگ آج بھی جل رہی ہے۔",
+     "hi": "वो आग आज भी जल रही है।",
+     "en": "That fire is still burning today."
+    },
+    {
+     "ur": "یہ لگی کیسے؟ پوری کہانی ہماری film میں ہے۔",
+     "hi": "ये लगी कैसे? पूरी कहानी हमारी फ़िल्म में है।",
+     "en": "How did it start? The whole story is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 13,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:petrol pump"
+      ],
+      "year": 1979
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 14,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:thermometer"
+      ],
+      "year": 1979
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 15,
+     "weight": 1.0,
+     "params": {
+      "land": "mine",
+      "things": [
+       "coal_fire"
+      ],
+      "year": 1979
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 16,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "house"
+      ],
+      "year": 1979
+     }
+    }
+   ]
+  },
+  {
+   "slug": "centralia-digging-fire",
+   "title_en": "They Dug for the Fire, and Fed It",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آگ بجھانے کے لیے کھودا، اور کھودنے سے آگ اور بڑھ گئی۔",
+     "hi": "आग बुझाने के लिए खोदा, और खोदने से आग और बढ़ गई।",
+     "en": "They dug to put the fire out, and the digging made it grow."
+    },
+    {
+     "ur": "انیس سو باسٹھ، America کا ایک چھوٹا شہر: Centralia۔",
+     "hi": "उन्नीस सौ बासठ, अमेरिका का एक छोटा शहर: सेंट्रेलिया।",
+     "en": "1962, a small American town: Centralia."
+    },
+    {
+     "ur": "نیچے کی پرانی mine میں کوئلہ جل رہا تھا۔",
+     "hi": "नीचे की पुरानी माइन में कोयला जल रहा था।",
+     "en": "In the old tunnels below, the coal was burning."
+    },
+    {
+     "ur": "کھودنے والوں نے سرنگیں کھولیں، تو اندر تازہ ہوا چلی گئی۔",
+     "hi": "खोदने वालों ने सुरंगें खोलीं, तो अंदर ताज़ा हवा चली गई।",
+     "en": "The diggers opened the tunnels, and fresh air rushed in."
+    },
+    {
+     "ur": "آگ کو یہی تو چاہیے تھا!",
+     "hi": "आग को यही तो चाहिए था!",
+     "en": "It was just what the fire wanted!"
+    },
+    {
+     "ur": "وہ رات کو کام بند کرتے تھے۔ آگ نہیں کرتی تھی۔",
+     "hi": "वो रात को काम बंद करते थे। आग नहीं करती थी।",
+     "en": "They stopped work at night. The fire did not."
+    },
+    {
+     "ur": "پھر پتھر اور پانی ڈالا، اور سردی میں pipes جم گئے۔",
+     "hi": "फिर पत्थर और पानी डाला, और सर्दी में पाइप जम गए।",
+     "en": "Then they tried rock and water, and the pipes froze in the winter."
+    },
+    {
+     "ur": "ہر کوشش پر پیسے ختم ہوئے، آگ نہیں۔",
+     "hi": "हर कोशिश पर पैसे ख़त्म हुए, आग नहीं।",
+     "en": "Each time the money was gone first, and the fire burned on."
+    },
+    {
+     "ur": "آج وہ پندرہ square kilometre کے نیچے ہے۔",
+     "hi": "आज वो पंद्रह स्क्वेयर किलोमीटर के नीचे है।",
+     "en": "Today the fire lies under fifteen square kilometres."
+    },
+    {
+     "ur": "اور یہ دو سو پچاس سال اور جل سکتی ہے۔ وہاں اب کون رہتا ہے؟ Film میں دیکھئے۔",
+     "hi": "और ये दो सौ पचास साल और जल सकती है। वहाँ अब कौन रहता है? फ़िल्म में देखिए।",
+     "en": "And the coal could burn for 250 years more. Who still lives there? See our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "excavation",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 17,
+     "weight": 1.0,
+     "params": {
+      "land": "mine",
+      "things": [
+       "coal_fire"
+      ],
+      "year": 1962
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 18,
+     "weight": 1.0,
+     "params": {
+      "land": "mine",
+      "things": [
+       "drill_rig"
+      ],
+      "year": 1962
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 19,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "house"
+      ],
+      "year": 2024
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -303,6 +303,87 @@ def house(k: Kit) -> None:
     for x, y, a in ((1.3, -3.77, 0), (3.02, -1.5, 1), (3.02, 1.5, 1), (-3.02, -1.5, 1), (-3.02, 1.5, 1)): k.box((x, y, 1.65), (.08, 1.0, 1.05) if a else (1.0, .08, 1.05), g); k.box((x * (1.004 if a else 1), y - (0 if a else .02), 1.65), (.09, .06, 1.1) if a else (.06, .09, 1.1), k.white)
 
 
+@thing(r"\bvats?\b|\bmolasses\b", (14, 14, 16), 1, "", "street", since=1850)
+def vat(k: Kit) -> None:
+    """A riveted steel vat as high as five floors, painted brown, with dark streaks where it leaks."""
+    c, d = k.m("vatbrown", (.13, .060, .030), .55, metal=.35, vary=.3, scale=1.5, bump=.25), k.m("leak", (.035, .012, .005), .12, coat=True); k.cyl((0, 0, 0), (0, 0, 14.6), 6.8, c, None, 72); k.cyl((0, 0, 14.6), (0, 0, 15.5), 7.0, c, .4, 72)
+    for q in range(8): z = .15 + 2.05 * q; k.cyl((0, 0, z), (0, 0, z + .16), 6.88, k.rust, None, 72); [k.ball((6.9 * math.cos(a), 6.9 * math.sin(a), z + .08), .055, k.steel, 1, 6) for a in (TAU * i / 44 for i in range(22, 44))]
+    for i in range(9): a = math.pi * (1.08 + .105 * i); z = 2.05 * (1 + (i * 3) % 6); k.cyl((6.86 * math.cos(a), 6.86 * math.sin(a), z), (6.9 * math.cos(a), 6.9 * math.sin(a), max(0, z - 1.2 - (i * 7 % 5) * .6)), .10, d, .03, 8)
+    for i in range(36): k.box((-2.2, -6.95, .4 + .42 * i), (.55, .05, .05), k.steel)
+    [k.cyl((-2.2 + e * .28, -6.95, 0), (-2.2 + e * .28, -6.95, 15.4), .035, k.steel) for e in (-1, 1)]; k.cyl((3, -6.6, 1.1), (3, -11, 1.1), .32, k.rust); k.cyl((3, -7.0, 1.1), (3, -7.15, 1.1), .62, k.steel)
+
+
+@thing(r"\bwave of (?:syrup|molasses|something brown)\b|\bthick syrup\b|\b(?:in|into|through) the syrup\b|\bon top of the wave\b", (16, 22, 6), 1, "", "street", since=1850)
+def syrup(k: Kit) -> None:
+    """A brown, shining wave as high as a house that rolls forward and carries planks and barrels."""
+    c = k.m("syrup", (.055, .017, .005), .10, coat=True, vary=.2); n, q = 70, 84; top = lambda a, b: (5.6 * max(0, 1 - math.exp(-(b + 10 + .9 * math.sin(a * .55) + .5 * math.sin(a * 1.4 + 1)) * .9))) * (.55 + .45 * math.exp(-max(0, b + 8) * .12)) * (1 - .10 * math.cos(a * .8)) * (1 - (abs(a) / 13) ** 8)
+    v = [(a := -13 + 26 * i / (n - 1), b := -11.5 + 46 * j / (q - 1), max(.02, top(a, b) + .10 * math.sin(a * 1.9 + b * 1.3)) if 0 < i < n - 1 and 0 < j < q - 1 else -.3) for j in range(q) for i in range(n)]; f = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(q - 1) for i in range(n - 1)]; o = k.mesh(v, f, c, True); moving = [(o, 0, 0, 0, 0)]
+    for i in range(22):
+        a, b = -9 + (i * 4.7) % 18, -7.5 + (i * 3.1) % 15; x = k.box((a, b, top(a, b) + .12), (.28, 2.2 + i % 3 * .7, .09), k.wood, i * 1.7, .25) if i % 4 else k.cyl((a, b, top(a, b) - .1), (a + .6, b + .3, top(a, b) + .55), .36, k.dark); moving.append((x, *x.location, i))
+    for i in range(5): a = -6 + 3 * i; x = k.ball((a, -10.5 - (i % 2), .25), .55, c, .5); moving.append((x, *x.location, i))
+    def go(t: float, u: float) -> None:
+        for x, a, b, z, i in moving: x.location = (a, b - 2.4 * t, z + .10 * math.sin(t * 2.1 + i))
+    k.s.on(go)
+
+
+@thing(r"\bcoal\b|\bembers\b|on fire underneath|\b(?:the|that) fire\b", (7, 5, 2.2), 1, "", "mine", since=1700)
+def coal_fire(k: Kit) -> None:
+    """A heap of coal that burns from the inside: black lumps with light between them, small flames and rising sparks."""
+    c, hot, fl = k.m("coal", (.014, .013, .014), .42, vary=.4, bump=.5), k.s.glow("coalhot", (1, .085, .006), 3.2), k.s.glow("coalflame", (1, .26, .035), 5); flames = []
+    for i in range(300):
+        a = i * 2.4; r = 3.3 * math.sqrt(i / 300); red = i % 3 == 0; z = 1.5 * (1 - r / 3.5) + .10 * math.sin(i * 5.1) - (.07 if red else 0); o = k.ball((r * math.cos(a), .75 * r * math.sin(a), max(.05, z)), .15 + .13 * ((i * 7) % 5) / 4, hot if red else c, .72, 6); o.rotation_euler = (i, i * 2, i * 3); [setattr(x, "use_smooth", False) for x in o.data.polygons]
+    for i in range(44): a = i * 2.4 + 1; r = 2.8 * math.sqrt(i / 44); x, y, z = r * math.cos(a), .72 * r * math.sin(a), 1.45 * (1 - r / 3.5); h = .22 + .30 * ((i * 3) % 7) / 6; flames.append((k.cyl((x, y, z), (x + .05 * math.sin(i), y, z + h), .10, fl, .006, 9), i))
+    def go(t: float, u: float) -> None:
+        for o, i in flames: q = .65 + .35 * math.sin(t * 9 + i * 1.9) * math.sin(t * 5.3 + i); o.scale.z = max(.2, q); o.rotation_euler.y += .012 * math.sin(t * 7 + i * 2.3)
+    k.s.on(go)
+
+
+@thing(r"\bsleds?\b|\bsledges?\b|dog teams?\b", (2.6, 9, 1.9), 1, "run", "snow", since=1700)
+def dog_team(k: Kit) -> None:
+    """Eight huskies two by two before a loaded wooden sled; the driver stands on its runners."""
+    coats = [k.m("huskygrey", (.16, .16, .17), .95, vary=.35), k.m("huskydark", (.045, .045, .05), .95, vary=.3), k.m("huskypale", (.55, .52, .47), .95, vary=.2)]; rows = []
+    for i in range(8):
+        e = k.s.empty(((-1 if i % 2 else 1) * .42, -4.6 + 1.25 * (i // 2) + .18 * (i % 2), 0)); e.parent = k.root; d = Kit(k.s, e, k.phase + i * 1.7, k.going); _beast(d, coats[(i * 2 + i // 3) % 3], .6, .20, .38, (.15, .36, .19), .27, False, -.24); d.ball((0, -.735, .695), .074, coats[2], .85); d.ball((0, -.80, .71), .024, k.black); [d.cyl((q * .058, -.575, .79), (q * .070, -.565, .905), .036, coats[1], .004, 8) for q in (-1, 1)]; d.cyl((0, .40, .62), (0, .50, .80), .055, coats[2], .06); d.cyl((0, .50, .80), (0, .34, .88), .06, coats[2], .02); rows.append((e, i))
+    k.cyl((0, -4.5, .55), (0, 1.1, .42), .018, k.red); [k.cyl((x, -4.3 + 1.25 * j, .58), (0, -3.7 + 1.25 * j, .53), .010, k.red) for j in range(4) for x in (-.42, .42)]
+    for e in (-1, 1): k.cyl((e * .32, .9, .06), (e * .32, 3.7, .06), .035, k.wood); k.cyl((e * .32, .9, .06), (e * .26, .55, .40), .03, k.wood); k.cyl((e * .30, 2.9, .30), (e * .28, 3.35, 1.15), .03, k.wood); [k.cyl((e * .32, y, .06), (e * .30, y, .34), .022, k.wood) for y in (1.2, 2.0, 2.8)]
+    k.cyl((-.28, 3.35, 1.15), (.28, 3.35, 1.15), .03, k.wood); k.box((0, 1.9, .36), (.66, 2.0, .05), k.wood); k.box((0, 1.75, .58), (.56, 1.5, .36), k.cloth); k.cyl((-.22, 1.5, .88), (.22, 1.5, .88), .15, k.steel); [k.cyl((-.30, y, .80), (.30, y, .80), .016, k.dark) for y in (1.25, 1.75, 2.2)]
+    fur, hood = k.m("parka", (.20, .125, .065), 1, vary=.3, bump=.5), k.m("furtrim", (.42, .35, .26), 1, vary=.3, bump=.6)
+    for e in (-1, 1): k.cyl((e * .15, 3.55, .10), (e * .13, 3.52, .85), .085, k.dark, .11); k.cyl((e * .27, 3.50, 1.42), (e * .24, 3.34, 1.16), .075, fur, .06); k.ball((e * .24, 3.33, 1.15), .075, k.dark)
+    k.cyl((0, 3.55, .72), (0, 3.50, 1.50), .27, fur, .21); k.ball((0, 3.48, 1.68), .165, fur, 1.08); k.ball((0, 3.39, 1.68), .135, hood, 1.05); k.ball((0, 3.33, 1.68), .095, k.skin, 1.1)
+    def go(t: float, u: float) -> None:
+        for o, i in rows: o.location.z = (.07 * abs(math.sin(t * 8 + i * 1.3)) if k.going else .006 * math.sin(t * 2 + i))
+    k.s.on(go)
+
+
+def _strands(k: Kit, z: float, r: float, size: float) -> None:
+    c = k.m("noodle", (.78, .52, .16), .45, vary=.12)
+    for i in range(46):
+        a = i * 2.4; q = r * .78 * math.sqrt(i / 46); k.s.path([(q * math.cos(a) + size * 5 * math.cos(a + j * .8), q * math.sin(a) + size * 5 * math.sin(a * 1.7 + j * .8), z + size * (1.2 * math.sin(j * 1.3 + i) + i % 3 * .8)) for j in range(9)], size, c).parent = k.root
+
+
+@thing(r"\bnoodles?\b|\bramen\b", (.5, .5, .24), 1, "", "table", indoors=True)
+def noodles(k: Kit) -> None:
+    """A bowl of hot noodles with an egg, spring onions and chopsticks."""
+    dish, egg, yolk, onion, soup = k.m("bowlred", (.36, .025, .018), .18, coat=True), k.m("eggwhite", (.82, .80, .74), .4), k.m("yolk", (.90, .36, .03), .35), k.m("onion", (.10, .32, .05), .5), k.m("soup", (.36, .15, .035), .08, coat=True)
+    o = k.s.lathe([(.085, 0), (.09, .025), (.16, .06), (.215, .13), (.235, .185), (.228, .187), (.205, .135), (.15, .075), (.0, .06)], dish, (0, 0, 0), 64); o.parent = k.root; k.cyl((0, 0, .145), (0, 0, .150), .207, soup, None, 48); _strands(k, .155, .19, .0062)
+    k.ball((.08, -.07, .172), .048, egg, .45).scale = (1, 1.25, .45); k.ball((.08, -.072, .187), .024, yolk, .5); [k.cyl((.13 * math.cos(i * 2.1) - .03, .10 * math.sin(i * 2.9), .176), (.13 * math.cos(i * 2.1) - .03, .10 * math.sin(i * 2.9), .182), .011, onion) for i in range(14)]
+    for e in (0, 1): k.cyl((-.20, .07 + .022 * e, .215), (.33, -.05 + .05 * e, .195), .0055, k.dark, .004)
+
+
+@thing(r"cup noodles?|\b(?:in|into) a cup\b|\bthe cup\b|\bcups\b(?= were sold)", (.34, .34, .36), 1, "", "table", since=1950, indoors=True)
+def noodle_cup(k: Kit) -> None:
+    """A white cup of noodles, narrow below and wide above, its lid half open, with a fork."""
+    w, r = k.m("foamcup", (.84, .83, .79), .6), k.m("cupred", (.55, .02, .015), .4); o = k.s.lathe([(0, 0), (.098, 0), (.140, .30), (.147, .305), (.147, .315), (.133, .315), (.128, .27), (0, .268)], w, (0, 0, 0), 64); o.parent = k.root
+    for z, h in ((.035, .018), (.215, .05)): a = .098 + .14 * z + .0015; k.cyl((0, 0, z), (0, 0, z + h), a, r, a + .14 * h, 64)
+    _strands(k, .283, .118, .0048); [k.ball((.07 * math.cos(i * 2.3), .07 * math.sin(i * 2.3), .296), .011, k.m("pea", (.10, .36, .05), .5) if i % 2 else k.m("carrot", (.72, .20, .02), .5), .7, 8) for i in range(9)]
+    k.mesh([(.142 * math.cos(a), .135 + .05 * math.sin(a), .315 + .15 * math.sin(a)) for a in (math.pi * i / 14 for i in range(15))], [tuple(range(15))], k.m("foil", (.70, .68, .62), .3, metal=.6)); k.cyl((.05, -.03, .29), (.20, -.13, .46), .006, k.steel)
+
+
+@thing(r"\bpetrol\b|\bgasoline\b", (2.4, 1.2, 2.3), 1, "", "street", since=1920)
+def petrol_pump(k: Kit) -> None:
+    for e in (-1, 1): x = e * .62; k.box((x, 0, .12), (1.0, .8, .24), k.stone); k.box((x, 0, 1.0), (.72, .5, 1.55), k.red); k.box((x, -.26, 1.38), (.58, .03, .42), k.white); k.box((x, -.27, .80), (.58, .03, .5), k.steel); k.box((x, 0, 1.86), (.78, .56, .18), k.white); k.ball((x, 0, 2.14), .20, k.s.glow("pumpglobe", (1, .88, .66), 3)); [k.box((x - .2 + .1 * i, -.28, 1.42), (.07, .02, .12), k.black) for i in range(5)]; k.s.path([(x + .38, -.05, 1.25), (x + .52, -.15, .7), (x + .50, -.2, .45), (x + .42, -.18, .9), (x + .39, -.1, 1.05)], .022, k.black).parent = k.root; k.box((x + .40, -.08, 1.14), (.06, .12, .22), k.steel)
+
+
 @thing(r"\btents?\b|\bcamps?\b(?!aign)|\bexpedition\b", (3, 3.4, 2.2), 5, "", "land")
 def tent(k: Kit) -> None: k.roof(2.8, 3.4, 0, 2.1, k.cloth if k.s.p.get("year", 1900) < 1970 else (k.m("tentred", (.60, .14, .03), .7), k.m("tentblue", (.05, .18, .42), .7))[int(k.phase * 9) % 2], 0); k.mesh([(-.5, -1.73, 0), (.5, -1.73, 0), (0, -1.73, 1.6)], [(0, 1, 2)], k.black); [k.cyl((e * 1.4, y, .7), (e * 2.4, y * 1.3, 0), .010, k.paper) for e in (-1, 1) for y in (-1.5, 1.5)]
 

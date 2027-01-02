@@ -1,0 +1,910 @@
+{
+ "id": "great-molasses-flood-boston",
+ "priority": 6,
+ "category_slug": "real-stories-events",
+ "title_en": "The Day a City Was Hit by a Wave of Syrup",
+ "title_hi": "शहर में आई 8 मीटर ऊँची लहर, मगर पानी की नहीं",
+ "subject": "Great Molasses Flood",
+ "summary_en": "On 15 January 1919 a steel vat burst in Boston, and a wave of molasses eight metres high ran through the streets at 56 kilometres an hour. For three years the vat had been giving warnings.",
+ "keywords": [
+  "Great Molasses Flood",
+  "Boston 1919",
+  "molasses disaster",
+  "strange disasters",
+  "engineering failure",
+  "true story",
+  "Boston history"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Jell",
+   "who": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Great Molasses Flood",
+   "url": "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+  },
+  {
+   "id": "smithsonian",
+   "title": "Smithsonian Magazine: Without Warning, Molasses Surged Over Boston 100 Years Ago",
+   "url": "https://www.smithsonianmag.com/history/without-warning-molasses-january-surged-over-boston-180971251/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The wave killed 21 and injured 150.",
+   "quote": "killing 21 and injuring 150 people",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The tank was 50 feet tall and 90 feet across.",
+   "quote": "50 feet (15 meters) tall and 90 ft (27 m) in diameter",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The wave was 25 ft high and ran at 35 mph.",
+   "quote": "25 ft (8 m) high at its peak, moving at 35 mph (56 km/h)",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It sounded like a machine gun.",
+   "quote": "a sound like a machine gun as the rivets shot out of the tank",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It leaked so badly that it was painted brown.",
+   "quote": "the tank leaked so badly that it was painted brown to hide the leakage",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Residents collected the leaked molasses.",
+   "quote": "Local residents collected leaked molasses for their homes",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Arthur Jell neglected basic tests.",
+   "quote": "Arthur Jell, USIA's treasurer, neglected basic safety tests",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It groaned each time it was filled.",
+   "quote": "groaning noises each time the tank was filled",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "116 cadets came first.",
+   "quote": "First to the scene were 116 cadets",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The harbour was brown until summer.",
+   "quote": "the harbor was brown with molasses until summer",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "119 residents sued.",
+   "quote": "119 residents brought a class-action lawsuit",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The steel was half as thick as it should have been.",
+   "quote": "the steel was half as thick as it should have been",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "A truck was thrown into the harbour.",
+   "quote": "A truck was picked up and hurled into the harbor",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-roar",
+   "title_en": "The Roar",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سڑک کامپی، اور پھر ایسی آواز آئی جیسے بادل پھٹ گئے ہوں۔",
+     "hi": "सड़क काँपी, और फिर ऐसी आवाज़ आई जैसे बादल फट गए हों।",
+     "en": "The street shook, and then came a roar like thunder."
+    },
+    {
+     "ur": "لوگوں نے مڑ کر دیکھا۔ ایک لہر ان کی طرف آ رہی تھی۔",
+     "hi": "लोगों ने मुड़कर देखा। एक लहर उनकी तरफ़ आ रही थी।",
+     "en": "People turned to look, and a wave of something brown was coming."
+    },
+    {
+     "ur": "آٹھ metre اونچی۔ دو منزلہ گھر سے بھی اوپر۔",
+     "hi": "आठ मीटर ऊँची। दो मंज़िला घर से भी ऊपर।",
+     "en": "It was eight metres high, higher than two floors."
+    },
+    {
+     "ur": "اور speed چھپن kilometre ایک گھنٹے میں۔ کوئی بھاگ کر نہیں بچ سکتا تھا۔",
+     "hi": "और स्पीड छप्पन किलोमीटर एक घंटे में। कोई भागकर नहीं बच सकता था।",
+     "en": "The wave of something brown moved at 56 kilometres an hour. You could not outrun it."
+    },
+    {
+     "ur": "مگر یہ پانی نہیں تھا۔ رنگ گہرا بھورا تھا۔",
+     "hi": "मगर ये पानी नहीं था। रंग गहरा भूरा था।",
+     "en": "But this was no water. The colour was dark brown."
+    },
+    {
+     "ur": "اور ہوا میں میٹھی خوشبو تھی۔",
+     "hi": "और हवा में मीठी ख़ुशबू थी।",
+     "en": "And the air smelled sweet."
+    },
+    {
+     "ur": "یہ شیرا تھا، چینی والا شیرا۔ اتنا سارا شیرا آیا کہاں سے؟",
+     "hi": "ये शीरा था, चीनी वाला शीरा। इतना सारा शीरा आया कहाँ से?",
+     "en": "It was molasses, thick sugar syrup. Where had so much of it come from?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "vat"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "syrup"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-vat",
+   "title_en": "The Vat",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Boston کے ایک موہلے میں، گھروں کے بالکل پاس، لوہے کا ایک بہت بڑا vat کھڑا تھا۔",
+     "hi": "बोस्टन के एक मोहल्ले में, घरों के बिल्कुल पास, लोहे का एक बहुत बड़ा वैट खड़ा था।",
+     "en": "In a Boston neighbourhood, right beside the houses, stood a huge steel vat."
+    },
+    {
+     "ur": "پندرہ metre اونچا، ستائیس metre چوڑا۔",
+     "hi": "पंद्रह मीटर ऊँचा, सत्ताईस मीटर चौड़ा।",
+     "en": "Fifteen metres high, twenty-seven metres wide."
+    },
+    {
+     "ur": "جہاز شیرا لے کر آتے، اور اس میں بھر دیتے۔",
+     "hi": "जहाज़ शीरा लेकर आते, और इसमें भर देते।",
+     "en": "Ships brought molasses and filled it."
+    },
+    {
+     "ur": "اس سے alcohol بنتا تھا، اور وہ alcohol ہتھیاروں میں کام آتا تھا۔",
+     "hi": "उससे अल्कोहल बनता था, और वो अल्कोहल हथियारों में काम आता था।",
+     "en": "It was made into alcohol, and the alcohol went into weapons."
+    },
+    {
+     "ur": "وہ جنگ کے سال تھے، اور مانگ بہت تھی۔",
+     "hi": "वो जंग के साल थे, और माँग बहुत थी।",
+     "en": "Those were war years, and everybody wanted more of it."
+    },
+    {
+     "ur": "اسے بنوانے کا کام Arthur Jell کے پاس تھا، جو company کا حساب دیکھتا تھا۔",
+     "hi": "इसे बनवाने का काम आर्थर जेल के पास था, जो कंपनी का हिसाब देखता था।",
+     "en": "The man in charge of building it was Arthur Jell, the company's treasurer."
+    },
+    {
+     "ur": "اس نے کبھی کوئی building نہیں بنائی تھی۔",
+     "hi": "उसने कभी कोई बिल्डिंग नहीं बनाई थी।",
+     "en": "He had no experience of building at all."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "vat"
+      ],
+      "year": 1915
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Height in metres",
+      "values": [
+       15,
+       8
+      ],
+      "labels": [
+       "The vat",
+       "The wave"
+      ],
+      "unit": ""
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-warnings",
+   "title_en": "The Warnings",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پہلے ہی دن سے vat سے شیرا ٹپکنے لگا۔",
+     "hi": "पहले ही दिन से वैट से शीरा टपकने लगा।",
+     "en": "The vat leaked, perhaps from the very first day."
+    },
+    {
+     "ur": "موہلے والے برتن لے کر آتے، اور ٹپکا ہوا شیرا گھر لے جاتے۔",
+     "hi": "मोहल्ले वाले बर्तन लेकर आते, और टपका हुआ शीरा घर ले जाते।",
+     "en": "The neighbours collected the leaking molasses, and took it home."
+    },
+    {
+     "ur": "ہر بار جب اسے بھرا جاتا، اندر سے کراہنے جیسی آواز آتی۔",
+     "hi": "हर बार जब इसे भरा जाता, अंदर से कराहने जैसी आवाज़ आती।",
+     "en": "Every time the vat was filled, it groaned."
+    },
+    {
+     "ur": "اسے ٹھیک سے check کیا ہی نہیں گیا تھا۔",
+     "hi": "इसे ठीक से चेक किया ही नहीं गया था।",
+     "en": "It had never been properly tested."
+    },
+    {
+     "ur": "تو company نے کیا کیا؟",
+     "hi": "तो कंपनी ने क्या किया?",
+     "en": "So what did the company do about the leaks?"
+    },
+    {
+     "ur": "Vat کو بھورے رنگ سے paint کرا دیا۔",
+     "hi": "वैट को भूरे रंग से पेंट करा दिया।",
+     "en": "It had the vat painted brown."
+    },
+    {
+     "ur": "اب شیرا ٹپکتا تھا، مگر کسی کو نظر نہیں آتا تھا۔",
+     "hi": "अब शीरा टपकता था, मगर किसी को नज़र नहीं आता था।",
+     "en": "Now it still leaked, but the leaks did not show."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "vat"
+      ],
+      "year": 1916
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "house"
+      ],
+      "year": 1916
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-warm-day",
+   "title_en": "The Warm Day",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جنوری انیس سو انیس۔ Boston میں کڑاکے کی ٹھنڈ تھی۔",
+     "hi": "जनवरी उन्नीस सौ उन्नीस। बोस्टन में कड़ाके की ठंड थी।",
+     "en": "January 1919. Boston, a city of brick houses, was bitterly cold."
+    },
+    {
+     "ur": "ایک جہاز آیا، اور vat میں گرم شیرا ڈالا گیا، تاکہ وہ آسانی سے بہے۔",
+     "hi": "एक जहाज़ आया, और वैट में गर्म शीरा डाला गया, ताकि वो आसानी से बहे।",
+     "en": "A ship came, and its warm load was pumped in on top of the cold one."
+    },
+    {
+     "ur": "پھر موسم اچانک بدلا۔ Minus سترہ سے سیدھا plus پانچ۔",
+     "hi": "फिर मौसम अचानक बदला। माइनस सत्रह से सीधा प्लस पाँच।",
+     "en": "Then the weather changed, from minus 17 up to plus 5."
+    },
+    {
+     "ur": "پندرہ جنوری کو لوگ دوپہر میں باہر نکل آئے، دھوپ اچھی لگ رہی تھی۔",
+     "hi": "पंद्रह जनवरी को लोग दोपहर में बाहर निकल आए, धूप अच्छी लग रही थी।",
+     "en": "On January 15 people were outdoors at midday, glad of the mild air."
+    },
+    {
+     "ur": "بچے school سے گھر جا رہے تھے۔",
+     "hi": "बच्चे स्कूल से घर जा रहे थे।",
+     "en": "Children were walking home from school."
+    },
+    {
+     "ur": "اندر دباو بڑھ رہا تھا، اور نیچے لوہے میں ایک درار تھی۔",
+     "hi": "अंदर दबाव बढ़ रहा था, और नीचे लोहे में एक दरार थी।",
+     "en": "Inside, the pressure may have been rising, and low in the steel there was a crack."
+    },
+    {
+     "ur": "ساڑھے بارہ بجے وہ درار کھل گئی۔",
+     "hi": "साढ़े बारह बजे वो दरार खुल गई।",
+     "en": "At about half past twelve, it gave way."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "vat"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "ocean_ship",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:thermometer"
+      ],
+      "year": 1919
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-wave",
+   "title_en": "The Wave",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "لوہے کے ٹکڑے اڑے، اور ایک ٹکڑے نے railway کا کھمبا توڑ دیا۔",
+     "hi": "लोहे के टुकड़े उड़े, और एक टुकड़े ने रेलवे का खंबा तोड़ दिया।",
+     "en": "Sheets of steel flew out, and one knocked a support from under the railway."
+    },
+    {
+     "ur": "آتی ہوئی train بالکل وقت پر رکی۔",
+     "hi": "आती हुई ट्रेन बिल्कुल वक़्त पर रुकी।",
+     "en": "An approaching train stopped just in time."
+    },
+    {
+     "ur": "گھر اپنی جگہ سے اکھڑ گئے۔ ایک truck سمندر میں جا گرا۔",
+     "hi": "घर अपनी जगह से उखड़ गए। एक ट्रक समुद्र में जा गिरा।",
+     "en": "Buildings were pushed off their foundations. A truck was thrown into the harbour."
+    },
+    {
+     "ur": "پھر ٹھنڈ نے اپنا کام شروع کیا۔",
+     "hi": "फिर ठंड ने अपना काम शुरू किया।",
+     "en": "And then the cold set to work."
+    },
+    {
+     "ur": "شیرا گاڑھا ہونے لگا۔ جتنا ہاتھ-پاؤں مارو، اتنا کستا گیا۔",
+     "hi": "शीरा गाढ़ा होने लगा। जितना हाथ-पाँव मारो, उतना कसता गया।",
+     "en": "The thick syrup held on. The more you struggled, the tighter it held."
+    },
+    {
+     "ur": "Anthony نام کا ایک بچہ لہر کے اوپر بہتا ہوا دور تک گیا۔",
+     "hi": "एंथनी नाम का एक बच्चा लहर के ऊपर बहता हुआ दूर तक गया।",
+     "en": "A boy named Anthony was carried along on top of the wave."
+    },
+    {
+     "ur": "ماں اسے بلا رہی تھی، اور وہ جواب نہیں دے پا رہا تھا۔",
+     "hi": "माँ उसे बुला रही थी, और वो जवाब नहीं दे पा रहा था।",
+     "en": "He heard his mother call his name, and could not answer."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "syrup"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "train",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:rubble"
+      ],
+      "year": 1919
+     }
+    }
+   ]
+  },
+  {
+   "key": "everything-sticky",
+   "title_en": "Everything Sticky",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پاس ہی ایک جہاز کھڑا تھا۔ اس کے ایک سو سولہ لڑکے دوڑتے ہوئے آئے۔",
+     "hi": "पास ही एक जहाज़ खड़ा था। उसके एक सौ सोलह लड़के दौड़ते हुए आए।",
+     "en": "A training ship lay nearby. Its 116 cadets came running."
+    },
+    {
+     "ur": "گھٹنوں تک شیرے میں اتر کر انہوں نے لوگوں کو کھینچا۔",
+     "hi": "घुटनों तक शीरे में उतरकर उन्होंने लोगों को खींचा।",
+     "en": "They went knee-deep into the syrup and pulled people out."
+    },
+    {
+     "ur": "Anthony نے آنکھیں کھولیں، تو اس کی تین بہنیں اسے دیکھ رہی تھیں۔",
+     "hi": "एंथनी ने आँखें खोलीं, तो उसकी तीन बहनें उसे देख रही थीं।",
+     "en": "Anthony opened his eyes, and three of his sisters were looking at him."
+    },
+    {
+     "ur": "مگر اکیس لوگ نہیں بچے، اور ایک سو پچاس زخمی ہوئے۔",
+     "hi": "मगर इक्कीस लोग नहीं बचे, और एक सौ पचास ज़ख़्मी हुए।",
+     "en": "But twenty-one people died, and a hundred and fifty were hurt."
+    },
+    {
+     "ur": "صفائی کے لیے سمندر کا نمکین پانی اور ریت ڈالی گئی۔",
+     "hi": "सफ़ाई के लिए समुद्र का नमकीन पानी और रेत डाली गई।",
+     "en": "They cleaned up with salt water and sand."
+    },
+    {
+     "ur": "شیرا جوتوں پر چپک کر پورے شہر میں پھیل گیا: trains، telephones، گھر۔",
+     "hi": "शीरा जूतों पर चिपककर पूरे शहर में फैल गया: ट्रेनें, टेलीफ़ोन, घर।",
+     "en": "On people's shoes it went all over the city: trains, telephones, homes."
+    },
+    {
+     "ur": "گرمیوں تک Boston کا سمندر بھورا رہا۔",
+     "hi": "गर्मियों तक बोस्टन का समुद्र भूरा रहा।",
+     "en": "The harbour stayed brown with molasses until summer."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "syrup"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "lifeboat",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 10,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "crowd"
+      ],
+      "year": 1919
+     }
+    }
+   ]
+  },
+  {
+   "key": "half-the-steel",
+   "title_en": "Half the Steel",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Company نے کہا: یہ ہماری غلطی نہیں، کسی نے bomb لگایا ہے۔",
+     "hi": "कंपनी ने कहा: ये हमारी ग़लती नहीं, किसी ने बम लगाया है।",
+     "en": "In court the company said: not our fault, somebody blew it up."
+    },
+    {
+     "ur": "ایک سو انیس لوگ عدالت گئے۔ تین سال تک سنوائی چلی۔",
+     "hi": "एक सौ उन्नीस लोग अदालत गए। तीन साल तक सुनवाई चली।",
+     "en": "A hundred and nineteen residents went to court. The hearings took three years."
+    },
+    {
+     "ur": "آخر میں فیصلہ آیا: ذمہ دار company ہے۔",
+     "hi": "आख़िर में फ़ैसला आया: ज़िम्मेदार कंपनी है।",
+     "en": "At the end the answer was clear: the company was to blame."
+    },
+    {
+     "ur": "دو ہزار چودہ میں engineers نے دوبارہ حساب لگایا۔",
+     "hi": "दो हज़ार चौदह में इंजीनियर्स ने दोबारा हिसाब लगाया।",
+     "en": "In 2014 engineers worked it out again."
+    },
+    {
+     "ur": "لوہا جتنا موٹا ہونا چاہیے تھا، اس سے آدھا تھا۔",
+     "hi": "लोहा जितना मोटा होना चाहिए था, उससे आधा था।",
+     "en": "The steel was half as thick as it should have been."
+    },
+    {
+     "ur": "اسی حادثے کے بعد نیم بدلے: اب engineer کے بنا ایسی چیز نہیں بنتی۔",
+     "hi": "इसी हादसे के बाद नियम बदले: अब इंजीनियर के बिना ऐसी चीज़ नहीं बनती।",
+     "en": "After it the rules changed: such things now need a qualified engineer."
+    },
+    {
+     "ur": "بتاؤ: اگر آپ کے موہلے میں ایسی چیز ٹپک رہی ہو، تو آپ کس کو بتاؤگے؟",
+     "hi": "बताओ: अगर आपके मोहल्ले में ऐसी चीज़ टपक रही हो, तो आप किसको बताओगे?",
+     "en": "Tell us: if something like that were leaking near your home, who would you tell?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 11,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "newspapers"
+      ],
+      "year": 1920
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 12,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "columns_building"
+      ],
+      "year": 1920
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1915",
+        "label": "The vat is filled"
+       },
+       {
+        "when": "1919",
+        "label": "The wave"
+       },
+       {
+        "when": "2014",
+        "label": "The steel is checked"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "molasses-brown-paint",
+   "title_en": "It Was Leaking. They Painted It Brown",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Vat ٹپک رہا تھا، تو company نے اسے اسی رنگ سے paint کرا دیا۔",
+     "hi": "वैट टपक रहा था, तो कंपनी ने उसे उसी रंग से पेंट करा दिया।",
+     "en": "The vat was leaking, so the company painted it the colour of the leak."
+    },
+    {
+     "ur": "Boston، انیس سو پندرہ۔ گھروں کے پاس پندرہ metre اونچا لوہے کا vat۔",
+     "hi": "बोस्टन, उन्नीस सौ पंद्रह। घरों के पास पंद्रह मीटर ऊँचा लोहे का वैट।",
+     "en": "Boston, 1915. A steel vat fifteen metres high, beside the houses."
+    },
+    {
+     "ur": "اندر تھا شیرا، چینی کا گاڑھا شیرا۔",
+     "hi": "अंदर था शीरा, चीनी का गाढ़ा शीरा।",
+     "en": "Inside was molasses, thick sugar syrup."
+    },
+    {
+     "ur": "ہر بار بھرنے پر اس میں سے کراہنے کی آواز آتی۔",
+     "hi": "हर बार भरने पर उसमें से कराहने की आवाज़ आती।",
+     "en": "Each time it was filled, it groaned."
+    },
+    {
+     "ur": "لوگ نیچے سے ٹپکا ہوا شیرا گھر لے جاتے تھے۔",
+     "hi": "लोग नीचे से टपका हुआ शीरा घर ले जाते थे।",
+     "en": "People took the leaking molasses home."
+    },
+    {
+     "ur": "کسی نے اسے ٹھیک نہیں کرایا۔ بس بھورا paint۔",
+     "hi": "किसी ने उसे ठीक नहीं कराया। बस भूरा पेंट।",
+     "en": "Nobody repaired it. It just got brown paint."
+    },
+    {
+     "ur": "اب داغ نظر نہیں آتے تھے۔",
+     "hi": "अब दाग़ नज़र नहीं आते थे।",
+     "en": "Now the leaks did not show."
+    },
+    {
+     "ur": "پھر جنوری انیس سو انیس میں ایک گرم دن آیا۔",
+     "hi": "फिर जनवरी उन्नीस सौ उन्नीस में एक गर्म दिन आया।",
+     "en": "Then, in January 1919, came a mild day."
+    },
+    {
+     "ur": "دوپہر ساڑھے بارہ بجے سڑک کامپنے لگی۔",
+     "hi": "दोपहर साढ़े बारह बजे सड़क काँपने लगी।",
+     "en": "At half past twelve the street began to shake."
+    },
+    {
+     "ur": "آگے کیا ہوا، وہ ہماری film میں دیکھئے۔",
+     "hi": "आगे क्या हुआ, वो हमारी फ़िल्म में देखिए।",
+     "en": "See what came next in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 13,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "vat"
+      ],
+      "year": 1916
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 14,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "house"
+      ],
+      "year": 1916
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 15,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "syrup"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "molasses-faster-than-you",
+   "title_en": "A Wave of Syrup at 56 km/h",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "شیرے کی لہر چھپن kilometre کی speed سے سڑک پر آ رہی تھی۔",
+     "hi": "शीरे की लहर छप्पन किलोमीटर की स्पीड से सड़क पर आ रही थी।",
+     "en": "A wave of syrup came down the street at 56 kilometres an hour."
+    },
+    {
+     "ur": "سننے میں مذاق لگتا ہے۔ مگر یہ سچ میں ہوا۔",
+     "hi": "सुनने में मज़ाक़ लगता है। मगर ये सच में हुआ।",
+     "en": "It sounds like a joke. It really happened."
+    },
+    {
+     "ur": "Boston، پندرہ جنوری انیس سو انیس۔",
+     "hi": "बोस्टन, पंद्रह जनवरी उन्नीस सौ उन्नीस।",
+     "en": "Boston, January 15, 1919."
+    },
+    {
+     "ur": "شیرا پانی سے چالیس percent بھاری ہوتا ہے۔",
+     "hi": "शीरा पानी से चालीस परसेंट भारी होता है।",
+     "en": "Molasses is forty percent heavier than water."
+    },
+    {
+     "ur": "اور دباو میں وہ گاڑھا نہیں رہتا، پتلا ہو کر دوڑتا ہے۔",
+     "hi": "और दबाव में वो गाढ़ा नहीं रहता, पतला होकर दौड़ता है।",
+     "en": "And under pressure it does not stay thick. It thins, and it runs."
+    },
+    {
+     "ur": "اسلئے لہر گھروں کو دھکا دے کر ہٹا گئی۔",
+     "hi": "इसलिए लहर घरों को धक्का देकर हटा गई।",
+     "en": "So the wave of syrup pushed buildings out of its way."
+    },
+    {
+     "ur": "پھر جیسے ہی رکا، ٹھنڈ میں گاڑھا ہو گیا۔",
+     "hi": "फिर जैसे ही रुका, ठंड में गाढ़ा हो गया।",
+     "en": "Then, as it slowed, it thickened in the cold."
+    },
+    {
+     "ur": "اب جو اس میں تھا، وہ ہل نہیں سکتا تھا۔",
+     "hi": "अब जो उसमें था, वो हिल नहीं सकता था।",
+     "en": "Now whoever was in the syrup could not move."
+    },
+    {
+     "ur": "برسوں تک گرمیوں میں وہاں میٹھی خوشبو آتی رہی۔",
+     "hi": "बरसों तक गर्मियों में वहाँ मीठी ख़ुशबू आती रही।",
+     "en": "For years afterwards the place smelled sweet on hot days."
+    },
+    {
+     "ur": "مگر وہ vat ٹوٹا کیوں؟ جواب film میں ہے۔",
+     "hi": "मगर वो वैट टूटा क्यों? जवाब फ़िल्म में है।",
+     "en": "But why did the vat break? The answer is in the film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 16,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "syrup"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "train",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 17,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:rubble"
+      ],
+      "year": 1919
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "title": "Height in metres",
+      "values": [
+       15,
+       8
+      ],
+      "labels": [
+       "The vat",
+       "The wave"
+      ],
+      "unit": ""
+     }
+    }
+   ]
+  }
+ ]
+}

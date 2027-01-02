@@ -1,0 +1,970 @@
+{
+ "id": "togo-serum-run-to-nome",
+ "priority": 5,
+ "category_slug": "real-stories-events",
+ "title_en": "The Dog Who Crossed the Breaking Ice",
+ "title_hi": "टूटती बर्फ़, −65 की हवा, और आगे एक कुत्ता",
+ "subject": "1925 serum run to Nome",
+ "summary_en": "In January 1925 the children of Nome, Alaska, were falling ill and the medicine was 1,085 kilometres away. Twenty drivers and about 150 dogs carried it through the storm. The dog who ran farthest was not the one in the statue.",
+ "keywords": [
+  "Togo sled dog",
+  "Balto",
+  "serum run 1925",
+  "Nome Alaska",
+  "Leonhard Seppala",
+  "true dog story",
+  "rescue story"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Seppala",
+   "who": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: 1925 serum run to Nome",
+   "url": "https://en.wikipedia.org/wiki/1925_serum_run_to_Nome"
+  },
+  {
+   "id": "smithsonian",
+   "title": "Smithsonian Magazine: Heroic Dog Togo Raced Across the Frozen Alaskan Wilderness",
+   "url": "https://www.smithsonianmag.com/history/this-heroic-dog-raced-across-the-frozen-alaskan-wilderness-to-deliver-life-saving-medicine-but-his-contributions-were-long-overlooked-180985905/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "20 mushers and about 150 dogs carried the serum 674 miles in five and a half days.",
+   "quote": "by 20 mushers and about 150 sled dogs across 674 miles (1,085 km) in 5+1⁄2 days",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Togo covered 261 miles, Balto 55 miles.",
+   "quote": "Togo's team covered 261 miles (420 km) while Balto's team ran 55 miles (89 km)",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The hospital's antitoxin had expired.",
+   "quote": "entire batch of diphtheria antitoxin had expired",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The doctor thought the serum would last six days on the trail.",
+   "quote": "Curtis Welch estimated that the serum would last only six days under the brutal conditions of the trail",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The trip from Nulato to Nome normally took 30 days.",
+   "quote": "The trip from Nulato to Nome normally took 30 days",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Three vintage biplanes were the only planes.",
+   "quote": "three vintage biplanes, which had been dismantled for the winter",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Kalland's hands froze to the sled.",
+   "quote": "causing Kalland's hands to freeze to the sled's handlebar",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The ice Seppala had crossed was blown out to sea.",
+   "quote": "it had blown out to sea all the ice Seppala had just crossed",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Kaasen searched for the cylinder with bare hands.",
+   "quote": "he had to use his bare hands to feel for the cylinder",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Not one ampule was broken.",
+   "quote": "Not a single ampule was broken",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Alaska Native mushers covered two thirds of the distance.",
+   "quote": "The media largely ignored the Alaska Native mushers, who covered two-thirds of the distance to Nome",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Seppala called Togo the best dog of the Alaska trail.",
+   "quote": "Togo was the best dog that ever traveled the Alaska trail",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-ice",
+   "title_en": "The Ice",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "برف کے نیچے سمندر تھا، اور برف ٹوٹ رہی تھی۔",
+     "hi": "बर्फ़ के नीचे समुद्र था, और बर्फ़ टूट रही थी।",
+     "en": "Under the ice was the sea, and the ice was breaking."
+    },
+    {
+     "ur": "رات تھی۔ ہوا اتنی تیز کہ driver کو راستہ نظر نہیں آ رہا تھا۔",
+     "hi": "रात थी। हवा इतनी तेज़ कि ड्राइवर को रास्ता नज़र नहीं आ रहा था।",
+     "en": "It was dark. In the wind the driver could not see the way."
+    },
+    {
+     "ur": "Sled پر نو kilo کا ایک ڈبہ بندھا تھا۔",
+     "hi": "स्लेज पर नौ किलो का एक डिब्बा बंधा था।",
+     "en": "Tied to the sled was a nine-kilo box."
+    },
+    {
+     "ur": "اس میں دوائی تھی، اور ایک پورا شہر اس کا انتظار کر رہا تھا۔",
+     "hi": "उसमें दवाई थी, और एक पूरा शहर उसका इंतज़ार कर रहा था।",
+     "en": "In it was medicine, and a whole town was waiting for it."
+    },
+    {
+     "ur": "اب راستہ صرف ایک کو معلوم تھا: سب سے آگے دوڑتا ہوا کتا۔",
+     "hi": "अब रास्ता सिर्फ़ एक को मालूम था: सबसे आगे दौड़ता हुआ कुत्ता।",
+     "en": "Now only one could find the way: the dog in front of the sled."
+    },
+    {
+     "ur": "اس کا نام Togo تھا۔ عمر بارہ سال۔",
+     "hi": "उसका नाम टोगो था। उम्र बारह साल।",
+     "en": "His name was Togo. He was twelve years old."
+    },
+    {
+     "ur": "مگر جس کتے کا statue بنا، وہ کوئی اور تھا۔ کیوں؟",
+     "hi": "मगर जिस कुत्ते का स्टैचू बना, वो कोई और था। क्यों?",
+     "en": "But the statue in New York shows another dog. Why?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:sled",
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "one-doctor",
+   "title_en": "One Doctor",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جنوری انیس سو پچیس، Alaska کا ایک چھوٹا سا شہر: Nome۔",
+     "hi": "जनवरी उन्नीस सौ पच्चीस, अलास्का का एक छोटा सा शहर: नोम।",
+     "en": "January 1925, a small town in Alaska: Nome."
+    },
+    {
+     "ur": "بچے بیمار ہو رہے تھے۔ گلا بند ہوتا، اور سانس رکنے لگتی۔",
+     "hi": "बच्चे बीमार हो रहे थे। गला बंद होता, और साँस रुकने लगती।",
+     "en": "Children were falling ill with a disease of the throat."
+    },
+    {
+     "ur": "بیماری کا نام تھا diphtheria، اور شہر میں doctor ایک ہی تھا: Curtis Welch۔",
+     "hi": "बीमारी का नाम था डिप्थीरिया, और शहर में डॉक्टर एक ही था: कर्टिस वेल्च।",
+     "en": "It was diphtheria, and the town had one doctor: Curtis Welch."
+    },
+    {
+     "ur": "اس نے دوائی نکالی۔ ساری کی ساری پرانی ہو چکی تھی۔",
+     "hi": "उसने दवाई निकाली। सारी की सारी पुरानी हो चुकी थी।",
+     "en": "He took out his medicine bottles. All of them had expired."
+    },
+    {
+     "ur": "نئی دوائی اس نے منگوائی تھی، مگر سمندر جم گیا، اور جہاز آیا ہی نہیں۔",
+     "hi": "नई दवाई उसने मँगवाई थी, मगर समुद्र जम गया, और जहाज़ आया ही नहीं।",
+     "en": "He had ordered more, but the sea froze before the ship came."
+    },
+    {
+     "ur": "Welch نے telegram بھیجا: مجھے فوراً دوائی چاہیے۔",
+     "hi": "वेल्च ने टेलीग्राम भेजा: मुझे फ़ौरन दवाई चाहिए।",
+     "en": "Welch sent a telegram: I am in urgent need of medicine."
+    },
+    {
+     "ur": "دوائی مل گئی۔ مگر ایک ہزار پچاسی kilometre دور۔",
+     "hi": "दवाई मिल गई। मगर एक हज़ार पचासी किलोमीटर दूर।",
+     "en": "They found some. But it was 1,085 kilometres away."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "house"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:medicine bottle"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       63.4,
+       -154.8
+      ],
+      "span": 28,
+      "markers": [
+       {
+        "label": "Nome",
+        "lat": 64.5,
+        "lon": -165.4,
+        "main": true
+       },
+       {
+        "label": "Nenana",
+        "lat": 64.56,
+        "lon": -149.09
+       },
+       {
+        "label": "Anchorage",
+        "lat": 61.22,
+        "lon": -149.9
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "six-days",
+   "title_en": "Six Days",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ راستہ عام طور پر تیس دن لیتا تھا۔",
+     "hi": "ये रास्ता आम तौर पर तीस दिन लेता था।",
+     "en": "The long trip on this trail normally took thirty days."
+    },
+    {
+     "ur": "اور doctor نے کہا: اس ٹھنڈ میں دوائی صرف چھ دن چلیگی۔",
+     "hi": "और डॉक्टर ने कहा: इस ठंड में दवाई सिर्फ़ छह दिन चलेगी।",
+     "en": "The doctor said: on a sled, in this cold the medicine will last six days."
+    },
+    {
+     "ur": "کسی نے کہا، airplane بھیجو۔",
+     "hi": "किसी ने कहा, एयरप्लेन भेजो।",
+     "en": "Somebody said: send an airplane."
+    },
+    {
+     "ur": "مگر پورے Alaska میں صرف تین planes تھے، کھلے ہوئے، اور cockpit پر چھت تک نہیں۔",
+     "hi": "मगर पूरे अलास्का में सिर्फ़ तीन प्लेन्स थे, खुले हुए, और कॉकपिट पर छत तक नहीं।",
+     "en": "But Alaska had just three planes, taken apart for the winter, with open cockpits."
+    },
+    {
+     "ur": "تو ایک ہی راستہ بچا: کتے۔",
+     "hi": "तो एक ही रास्ता बचा: कुत्ते।",
+     "en": "So there was one way left: dogs."
+    },
+    {
+     "ur": "بیس driver، ایک سو پچاس کتے، اور ایک ڈبہ جو ہاتھ سے ہاتھ جائےگا۔",
+     "hi": "बीस ड्राइवर, एक सौ पचास कुत्ते, और एक डिब्बा जो हाथ से हाथ जाएगा।",
+     "en": "Twenty sled drivers, about 150 dogs, and one box passed from hand to hand."
+    },
+    {
+     "ur": "سب سے خطرناک حصہ ملا Leonhard Seppala کو، اور اس کے کتے Togo کو۔",
+     "hi": "सबसे ख़तरनाक हिस्सा मिला लियोनार्ड सेपाला को, और उसके कुत्ते टोगो को।",
+     "en": "The most dangerous part went to the sled of Leonhard Seppala and his dog Togo."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "train",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:sled",
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:biplane"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Days on the trail",
+      "values": [
+       30,
+       6
+      ],
+      "labels": [
+       "Normal trip",
+       "Serum lasts"
+      ],
+      "unit": ""
+     }
+    }
+   ]
+  },
+  {
+   "key": "minus-fifty",
+   "title_en": "Minus Fifty",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "ستائیس جنوری کی رات، train سے ڈبہ اترا۔",
+     "hi": "सत्ताईस जनवरी की रात, ट्रेन से डिब्बा उतरा।",
+     "en": "On the night of January 27 the box came off a train."
+    },
+    {
+     "ur": "پہلا driver تھا Bill Shannon۔ ٹھنڈ تھی minus چھیالیس۔",
+     "hi": "पहला ड्राइवर था बिल शैनन। ठंड थी माइनस छियालीस।",
+     "en": "The first sled was driven by Bill Shannon. It was minus 46."
+    },
+    {
+     "ur": "وہ رکا نہیں۔ صبح تک اس کا چہرہ ٹھنڈ سے کالا پڑ چکا تھا۔",
+     "hi": "वो रुका नहीं। सुबह तक उसका चेहरा ठंड से काला पड़ चुका था।",
+     "en": "He left at once. By morning parts of his face were black with frost."
+    },
+    {
+     "ur": "دوسرے driver کے ہاتھ sled سے جم گئے۔",
+     "hi": "दूसरे ड्राइवर के हाथ स्लेज से जम गए।",
+     "en": "The next driver's hands froze to his sled."
+    },
+    {
+     "ur": "لوگوں نے ابلتا پانی ڈال کر اس کے ہاتھ چھڑائے۔",
+     "hi": "लोगों ने उबलता पानी डालकर उसके हाथ छुड़ाए।",
+     "en": "They had to pour boiling water on the sled to free him."
+    },
+    {
+     "ur": "پھر بھی ڈبہ چلتا رہا: ایک گاؤں، پھر دوسرا گاؤں۔",
+     "hi": "फिर भी डिब्बा चलता रहा: एक गाँव, फिर दूसरा गाँव।",
+     "en": "And still the box moved on, from sled to sled, village to village."
+    },
+    {
+     "ur": "ادھر Nome میں بیماروں کی گنتی ستائیس ہو گئی، اور دوائی ختم۔",
+     "hi": "उधर नोम में बीमारों की गिनती सत्ताईस हो गई, और दवाई ख़त्म।",
+     "en": "In Nome there were now 27 sick, and no medicine at all."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:sled",
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:log cabin"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:thermometer"
+      ],
+      "year": 1925
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-shortcut",
+   "title_en": "The Shortcut",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Seppala Nome سے نکلا تھا، سامنے سے آنے والے driver سے ملنے۔",
+     "hi": "सेपाला नोम से निकला था, सामने से आने वाले ड्राइवर से मिलने।",
+     "en": "Seppala had set out from Nome with his sled to meet the others."
+    },
+    {
+     "ur": "راستے میں ایک آدمی چلایا: دوائی! دوائی میرے پاس ہے!",
+     "hi": "रास्ते में एक आदमी चिल्लाया: दवाई! दवाई मेरे पास है!",
+     "en": "On the way a man with another sled shouted: the serum! I have it here!"
+    },
+    {
+     "ur": "اب واپس جانا تھا۔ اور آگے تھا جمع ہوا سمندر۔",
+     "hi": "अब वापस जाना था। और आगे था जमा हुआ समुद्र।",
+     "en": "Now his sled had to turn back. And ahead lay the frozen sea."
+    },
+    {
+     "ur": "لمبا راستہ محفوظ تھا۔ چھوٹا راستہ برف کے اوپر سے تھا، بتیس kilometre۔",
+     "hi": "लंबा रास्ता महफ़ूज़ था। छोटा रास्ता बर्फ़ के ऊपर से था, बत्तीस किलोमीटर।",
+     "en": "The long way was safe. The short way was 32 kilometres of frozen sea."
+    },
+    {
+     "ur": "Seppala نے چھوٹا راستہ چنا، اور Togo اندھیرے میں سیدھا دوڑتا رہا۔",
+     "hi": "सेपाला ने छोटा रास्ता चुना, और टोगो अंधेरे में सीधा दौड़ता रहा।",
+     "en": "Seppala took the short way, and Togo led the sled straight on through the dark."
+    },
+    {
+     "ur": "وہ پار ہو گئے، اور کتوں نے کچھ گھنٹے آرام کیا۔",
+     "hi": "वो पार हो गए, और कुत्तों ने कुछ घंटे आराम किया।",
+     "en": "They reached the other side, and the dogs rested a few hours."
+    },
+    {
+     "ur": "جب اٹھے، تو پیچھے کی ساری برف سمندر میں بہہ چکی تھی۔",
+     "hi": "जब उठे, तो पीछे की सारी बर्फ़ समुद्र में बह चुकी थी।",
+     "en": "In those hours the ice they had crossed was blown out to sea."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:sled",
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 10,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-last-box",
+   "title_en": "The Last Box",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "آگے ایک پہاڑ تھا۔ Togo نے وہ بھی پار کیا، اور ڈبہ اگلے driver کو ملا۔",
+     "hi": "आगे एक पहाड़ था। टोगो ने वो भी पार किया, और डिब्बा अगले ड्राइवर को मिला।",
+     "en": "Next came a mountain. Togo pulled the sled over that too, and the box went on."
+    },
+    {
+     "ur": "آخری حصے میں driver تھا Gunnar Kaasen، اور اس کا کتا Balto۔",
+     "hi": "आख़िरी हिस्से में ड्राइवर था गुनार कासेन, और उसका कुत्ता बाल्टो।",
+     "en": "The last driver was Gunnar Kaasen, and his dog was Balto."
+    },
+    {
+     "ur": "طوفان نے پوری sled الٹ دی، اور ڈبہ برف میں گم ہو گیا۔",
+     "hi": "तूफ़ान ने पूरी स्लेज उलट दी, और डिब्बा बर्फ़ में गुम हो गया।",
+     "en": "The storm turned his sled over, and the box was lost in the snow."
+    },
+    {
+     "ur": "Kaasen نے دستانے اتارے، اور ننگے ہاتھوں سے برف میں ڈھونڈا۔",
+     "hi": "कासेन ने दस्ताने उतारे, और नंगे हाथों से बर्फ़ में ढूँढा।",
+     "en": "Kaasen felt for it in the snow with his bare hands."
+    },
+    {
+     "ur": "مل گیا۔ ایک بھی شیشی نہیں ٹوٹی تھی۔",
+     "hi": "मिल गया। एक भी शीशी नहीं टूटी थी।",
+     "en": "He found it. Not one glass tube was broken."
+    },
+    {
+     "ur": "دو فروری، صبح ساڑھے پانچ بجے، Balto Nome کی سڑک پر تھا۔",
+     "hi": "दो फ़रवरी, सुबह साढ़े पाँच बजे, बाल्टो नोम की सड़क पर था।",
+     "en": "On February 2, at half past five in the morning, Balto reached Nome."
+    },
+    {
+     "ur": "تیس دن کا راستہ، ساڑھے پانچ دن میں!",
+     "hi": "तीस दिन का रास्ता, साढ़े पाँच दिन में!",
+     "en": "The whole trail in five and a half days!"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 11,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:sled",
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 12,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "house"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-statue",
+   "title_en": "The Statue",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پھر اخباروں میں ایک ہی نام تھا: Balto۔",
+     "hi": "फिर अख़बारों में एक ही नाम था: बाल्टो।",
+     "en": "The newspapers had one name: Balto."
+    },
+    {
+     "ur": "New York کے Central Park میں اس کا statue لگ گیا۔",
+     "hi": "न्यू यॉर्क के सेंट्रल पार्क में उसका स्टैचू लग गया।",
+     "en": "In Central Park in New York they put up his statue."
+    },
+    {
+     "ur": "مگر Balto نواسی kilometre دوڑا تھا۔ Togo چار سو بیس۔",
+     "hi": "मगर बाल्टो नवासी किलोमीटर दौड़ा था। टोगो चार सौ बीस।",
+     "en": "But Balto had run 89 kilometres. Togo ran 420."
+    },
+    {
+     "ur": "Seppala کو ساری عمر اس کا دکھ رہا۔",
+     "hi": "सेपाला को सारी उम्र इसका दुख रहा।",
+     "en": "It hurt Seppala for the rest of his life."
+    },
+    {
+     "ur": "اور جن Alaska کے اپنے لوگوں نے دو-تہائی راستہ کاٹا، ان کا نام کسی نے لیا ہی نہیں۔",
+     "hi": "और जिन अलास्का के अपने लोगों ने दो-तिहाई रास्ता काटा, उनका नाम किसी ने लिया ही नहीं।",
+     "en": "And the Native sled drivers, who covered two thirds of the way, were hardly named at all."
+    },
+    {
+     "ur": "برسوں بعد Seppala نے کہا: Togo سے اچھا کتا میرے پاس کبھی نہیں تھا۔",
+     "hi": "बरसों बाद सेपाला ने कहा: टोगो से अच्छा कुत्ता मेरे पास कभी नहीं था।",
+     "en": "Years later Seppala said: I never had a better dog than Togo."
+    },
+    {
+     "ur": "بتاؤ: آپ کے حساب سے statue کس کا ہونا چاہیے تھا؟",
+     "hi": "बताओ: आपके हिसाब से स्टैचू किसका होना चाहिए था?",
+     "en": "Tell us: whose statue should it have been?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 13,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "modern_city",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "bars",
+     "cam": 1,
+     "weight": 1.4,
+     "params": {
+      "title": "Kilometres run",
+      "values": [
+       420,
+       89
+      ],
+      "labels": [
+       "Togo",
+       "Balto"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1925",
+        "label": "The run"
+       },
+       {
+        "when": "1929",
+        "label": "Togo dies"
+       },
+       {
+        "when": "2019",
+        "label": "A film about Togo"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "togo-broken-ice",
+   "title_en": "The Ice Broke Hours After They Crossed",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "جس برف پر وہ دوڑے تھے، صبح وہ برف وہاں تھی ہی نہیں۔",
+     "hi": "जिस बर्फ़ पर वो दौड़े थे, सुबह वो बर्फ़ वहाँ थी ही नहीं।",
+     "en": "By morning, the ice they had run across was no longer there."
+    },
+    {
+     "ur": "Alaska، انیس سو پچیس۔ ایک شہر کو دوائی چاہیے تھی۔",
+     "hi": "अलास्का, उन्नीस सौ पच्चीस। एक शहर को दवाई चाहिए थी।",
+     "en": "Alaska, 1925. A town needed medicine."
+    },
+    {
+     "ur": "Leonhard Seppala کے پاس دو راستے تھے۔",
+     "hi": "लियोनार्ड सेपाला के पास दो रास्ते थे।",
+     "en": "Leonhard Seppala had two ways to go."
+    },
+    {
+     "ur": "زمین والا لمبا، یا جمے ہوئے سمندر کے اوپر سے بتیس kilometre۔",
+     "hi": "ज़मीन वाला लंबा, या जमे हुए समुद्र के ऊपर से बत्तीस किलोमीटर।",
+     "en": "The long way by land, or 32 kilometres over the frozen sea."
+    },
+    {
+     "ur": "ہوا سب کچھ اڑا رہی تھی، اور رات ہو چکی تھی۔",
+     "hi": "हवा सब कुछ उड़ा रही थी, और रात हो चुकी थी।",
+     "en": "The wind was at gale force, and night had fallen."
+    },
+    {
+     "ur": "اس نے چھوٹا راستہ چنا، اور سب کچھ اپنے کتے Togo پر چھوڑ دیا۔",
+     "hi": "उसने छोटा रास्ता चुना, और सब कुछ अपने कुत्ते टोगो पर छोड़ दिया।",
+     "en": "He chose the short way, and trusted his dog Togo."
+    },
+    {
+     "ur": "Togo اندھیرے میں بالکل سیدھا دوڑا۔",
+     "hi": "टोगो अंधेरे में बिल्कुल सीधा दौड़ा।",
+     "en": "Togo led the sled in a straight line through the dark."
+    },
+    {
+     "ur": "وہ پار پہنچے، اور کتے آرام کرنے لیٹ گئے۔",
+     "hi": "वो पार पहुँचे, और कुत्ते आराम करने लेट गए।",
+     "en": "They got across, and the dogs lay down to rest."
+    },
+    {
+     "ur": "اسی رات ساری برف ٹوٹ کر سمندر میں چلی گئی۔",
+     "hi": "उसी रात सारी बर्फ़ टूटकर समुद्र में चली गई।",
+     "en": "That same night all that ice was blown out to sea."
+    },
+    {
+     "ur": "مگر famous کوئی اور کتا ہوا۔ پوری کہانی film میں ہے۔",
+     "hi": "मगर फ़ेमस कोई और कुत्ता हुआ। पूरी कहानी फ़िल्म में है।",
+     "en": "But another dog became famous. The whole story is in our film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 14,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:sled",
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 15,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "mountains",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "style": "polar"
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 16,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "house"
+      ],
+      "year": 1925
+     }
+    }
+   ]
+  },
+  {
+   "slug": "togo-not-balto",
+   "title_en": "Balto Ran 89 Kilometres. Togo Ran 420",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "Statue اس کا بنا جو نواسی kilometre دوڑا، اس کا نہیں جو چار سو بیس دوڑا۔",
+     "hi": "स्टैचू उसका बना जो नवासी किलोमीटर दौड़ा, उसका नहीं जो चार सौ बीस दौड़ा।",
+     "en": "The statue went to the dog who ran 89 kilometres, not the one who ran 420."
+    },
+    {
+     "ur": "انیس سو پچیس میں کتوں نے ایک بیمار شہر تک دوائی پہنچائی۔",
+     "hi": "उन्नीस सौ पच्चीस में कुत्तों ने एक बीमार शहर तक दवाई पहुँचाई।",
+     "en": "In 1925 dogs carried medicine to a sick town."
+    },
+    {
+     "ur": "بیس driver تھے، اور ڈبہ ہاتھ سے ہاتھ جاتا رہا۔",
+     "hi": "बीस ड्राइवर थे, और डिब्बा हाथ से हाथ जाता रहा।",
+     "en": "There were twenty sleds, and the box went from hand to hand."
+    },
+    {
+     "ur": "Togo نے سب سے لمبا اور سب سے خطرناک حصہ کیا۔",
+     "hi": "टोगो ने सबसे लंबा और सबसे ख़तरनाक हिस्सा किया।",
+     "en": "Togo's sled did the longest and most dangerous part."
+    },
+    {
+     "ur": "ٹوٹتی برف، طوفان، اور پھر ایک پہاڑ۔",
+     "hi": "टूटती बर्फ़, तूफ़ान, और फिर एक पहाड़।",
+     "en": "Breaking ice, a snow storm, and then a mountain."
+    },
+    {
+     "ur": "مگر شہر میں آخر میں جو کتا پہنچا، وہ Balto تھا۔",
+     "hi": "मगर शहर में आख़िर में जो कुत्ता पहुँचा, वो बाल्टो था।",
+     "en": "But the dog who came into town at the end was Balto."
+    },
+    {
+     "ur": "Photo اس کی بنی، خبر اس کی چھپی، statue اس کا لگا۔",
+     "hi": "फ़ोटो उसकी बनी, ख़बर उसकी छपी, स्टैचू उसका लगा।",
+     "en": "His was the photo, his the headline, his the statue."
+    },
+    {
+     "ur": "Togo کے مالک Seppala کو یہ دکھ ساری عمر رہا۔",
+     "hi": "टोगो के मालिक सेपाला को ये दुख सारी उम्र रहा।",
+     "en": "It hurt Togo's owner Seppala all his life."
+    },
+    {
+     "ur": "وہ کہتا تھا: Togo سے اچھا کتا Alaska میں کبھی نہیں دوڑا۔",
+     "hi": "वो कहता था: टोगो से अच्छा कुत्ता अलास्का में कभी नहीं दौड़ा।",
+     "en": "He said: Togo was the best dog that ever ran the Alaska trail."
+    },
+    {
+     "ur": "آپ کس کو hero کہوگے: جو سب سے دور دوڑا، یا جو سب سے آخر میں پہنچا؟",
+     "hi": "आप किसको हीरो कहोगे: जो सबसे दूर दौड़ा, या जो सबसे आख़िर में पहुँचा?",
+     "en": "Who is your hero: the one who ran farthest, or the one who arrived at the end?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "modern_city",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 17,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "lib:sled",
+       "dog"
+      ],
+      "year": 1925
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 2,
+     "weight": 1.4,
+     "params": {
+      "title": "Kilometres run",
+      "values": [
+       420,
+       89
+      ],
+      "labels": [
+       "Togo",
+       "Balto"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 18,
+     "weight": 1.0,
+     "params": {
+      "land": "snow",
+      "things": [
+       "dog"
+      ],
+      "year": 1925
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -89,7 +89,9 @@ class Reach(unittest.TestCase):
     def test_films_have_a_hindi_title_with_the_english_name(self):
         """The owner's choice of 29 Dec 2026."""
         for f in sorted(Path("data/doc_v2/packs").glob("*.json")):
-            p = json.loads(f.read_text(encoding="utf-8")); y = seo_scheduler.build_platform_seo(p["title_en"], "History", "h", "s", p["keywords"], p["sources"], subject=p["subject"], title_hi=p["title_hi"], style="hindi"); t = y["youtube"]["title"]
+            p = json.loads(f.read_text(encoding="utf-8"))
+            if p.get("origin") != "curated" and not p.get("title_hi"): continue          # the writer found no good Hindi title: the first Hindi line stands there
+            y = seo_scheduler.build_platform_seo(p["title_en"], "History", "h", "s", p["keywords"], p["sources"], subject=p["subject"], title_hi=p["title_hi"], style="hindi"); t = y["youtube"]["title"]
             self.assertTrue(t.startswith(p["title_hi"] + " | ")); self.assertRegex(t, r"\| [A-Z0-9]"); self.assertLessEqual(len(t), 100); self.assertTrue(y["checks"][0]["passed"], t); self.assertNotRegex(y["facebook"]["title"], r"[\u0900-\u097f]")
         film = seo_scheduler.build_platform_seo("A Title of the Film", "History", "h", "s", ["a", "b"], [], subject="Film", native=("", "यह एक कहानी है।"), style="hindi"); self.assertRegex(film["youtube"]["title"], r"^यह एक कहानी है")          # a script without its own title opens with its first line
         self.assertEqual(publisher.in_their_letters("अ" * 20, "X", "हिंदी नाम | X")["hi"]["title"], "हिंदी नाम | X")
@@ -120,7 +122,7 @@ class Reach(unittest.TestCase):
         import json, tempfile
         from unittest import mock
         words = json.loads(Path("data/doc_v2/covers.json").read_text()); self.assertTrue(all(x["hi"][-1].startswith("*") and len(x["hi"]) == len(x["lines"]) for x in words.values()))
-        self.assertEqual({p.stem for p in Path("data/doc_v2/packs").glob("*.json")} - set(words), set(), "every waiting script has cover words")
+        self.assertEqual({p.stem for p in Path("data/doc_v2/packs").glob("*.json") if json.loads(p.read_text(encoding="utf-8")).get("origin") == "curated"} - set(words), set(), "every script written by hand has cover words")
         pack = {"id": "new-one", "subject": "Dalda", "title_hi": "डालडा कैसे हर घर पहुँचा?", "title_en": "Dalda: How It Won"}; real = Path.read_text
         for on in (True, False):
             with mock.patch.object(Path, "read_text", lambda s, *a, **k: json.dumps({"cover_hindi": on}) if s.name == "new_look.json" else real(s, *a, **k)):

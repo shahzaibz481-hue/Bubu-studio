@@ -1,0 +1,930 @@
+{
+ "id": "momofuku-ando-instant-noodles",
+ "priority": 7,
+ "category_slug": "business-billionaires",
+ "title_en": "He Lost Everything, Then Built a Shed",
+ "title_hi": "सब कुछ डूब गया, तो उसने घर के पीछे एक कमरा बनाया",
+ "subject": "Momofuku Ando",
+ "summary_en": "At 47 Momofuku Ando had lost his company and had been to prison. In a small hut behind his house he tried to make noodles that anyone could cook with hot water. The answer was in his wife's frying pan.",
+ "keywords": [
+  "Momofuku Ando",
+  "instant noodles",
+  "Cup Noodles",
+  "Nissin",
+  "who invented noodles",
+  "business story",
+  "Japan history"
+ ],
+ "origin": "curated",
+ "cast": [
+  {
+   "name": "Ando",
+   "who": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Wikipedia: Momofuku Ando",
+   "url": "https://en.wikipedia.org/wiki/Momofuku_Ando"
+  },
+  {
+   "id": "smithsonian",
+   "title": "Smithsonian Magazine: How Cup Noodles Became the Instant Ramen for Americans",
+   "url": "https://www.smithsonianmag.com/innovation/how-cup-noodles-became-instant-ramen-for-americans-180979183/"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "He was convicted of tax evasion in 1948 and served two years.",
+   "quote": "Ando was convicted of tax evasion in 1948 and served two years in jail",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He lost his company in a chain of bankruptcies and began again with salt.",
+   "quote": "starting off as a small family-run company producing salt",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The ministry said noodle companies were too small.",
+   "quote": "noodle companies were too small and unstable to satisfy supply needs",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "The first package was sold on 25 August 1958, when he was 48.",
+   "quote": "On August 25, 1958, at the age of 48",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "It cost 35 yen, about six times fresh noodles.",
+   "quote": "with its price of ¥35 around six times that of traditional udon and soba noodles at the time",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He saw Americans break noodles into cups.",
+   "quote": "Americans ate noodles by breaking the noodles in half, putting them into a paper cup, and pouring hot water over the noodles",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "Cup Noodle went on sale on 18 September 1971.",
+   "quote": "on September 18, 1971",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "World demand reached 98 billion servings in 2009.",
+   "quote": "Worldwide demand reached 98 billion servings in 2009",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He said peace comes when people have enough to eat.",
+   "quote": "Peace will come to the world when the people have enough to eat.",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He named golf and ramen as the secret of his long life.",
+   "quote": "the secret of his long life was playing golf and eating chicken ramen almost every day",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  },
+  {
+   "claim": "He died at the age of 96.",
+   "quote": "at the age of 96",
+   "sources": [
+    "wiki"
+   ],
+   "status": "established"
+  }
+ ],
+ "chapters": [
+  {
+   "key": "the-shed",
+   "title_en": "The Shed",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "سینتالیس سال کا ایک آدمی اپنے گھر کے پیچھے ایک چھوٹے سے کمرے میں بند تھا۔",
+     "hi": "सैंतालीस साल का एक आदमी अपने घर के पीछे एक छोटे से कमरे में बंद था।",
+     "en": "A man of forty-seven had shut himself in a small hut behind his house."
+    },
+    {
+     "ur": "اس کی company ڈوب چکی تھی۔ وہ دو سال jail میں بھی رہ چکا تھا۔",
+     "hi": "उसकी कंपनी डूब चुकी थी। वो दो साल जेल में भी रह चुका था।",
+     "en": "His company had gone under. He had spent two years in prison."
+    },
+    {
+     "ur": "اب اس کے پاس تھے بس آٹا، پانی، اور ایک چولہا۔",
+     "hi": "अब उसके पास थे बस आटा, पानी, और एक चूल्हा।",
+     "en": "Now he had flour, water and a stove."
+    },
+    {
+     "ur": "وہ ایسے noodles بنانا چاہتا تھا جو صرف گرم پانی سے تیار ہو جائیں۔",
+     "hi": "वो ऐसे नूडल्स बनाना चाहता था जो सिर्फ़ गर्म पानी से तैयार हो जाएँ।",
+     "en": "He wanted noodles that would be ready with nothing but hot water."
+    },
+    {
+     "ur": "ہر کوشش ناکام ہو رہی تھی۔ مہینے گزر گئے۔",
+     "hi": "हर कोशिश नाकाम हो रही थी। महीने गुज़र गए।",
+     "en": "Every batch of noodles failed. Months went by."
+    },
+    {
+     "ur": "پھر ایک دن اس نے kitchen میں اپنی بیوی کو کچھ پکاتے دیکھا۔",
+     "hi": "फिर एक दिन उसने किचन में अपनी बीवी को कुछ पकाते देखा।",
+     "en": "Then one day he watched his wife cooking in the kitchen."
+    },
+    {
+     "ur": "اور جو چیز اس نے وہاں دیکھی، وہ آج دنیا کے ہر گھر میں ہے۔",
+     "hi": "और जो चीज़ उसने वहाँ देखी, वो आज दुनिया के हर घर में है।",
+     "en": "What he saw there is now in kitchens all over the world."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "lib:hut"
+      ],
+      "year": 1957
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:bowl"
+      ],
+      "year": 1957
+     }
+    },
+    {
+     "scene": "night_village",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "the-line",
+   "title_en": "The Line",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "بات شروع ہوتی ہے جنگ کے بعد کے Japan سے۔",
+     "hi": "बात शुरू होती है जंग के बाद के जापान से।",
+     "en": "It begins in Japan, after the war."
+    },
+    {
+     "ur": "شہر ٹوٹ چکے تھے، اور کھانا بہت کم تھا۔",
+     "hi": "शहर टूट चुके थे, और खाना बहुत कम था।",
+     "en": "Cities lay in ruins, and there was little food."
+    },
+    {
+     "ur": "Momofuku Ando نے دیکھا کہ لوگ لمبی line میں کھڑے ہیں۔",
+     "hi": "मोमोफ़ुकु आंदो ने देखा कि लोग लंबी लाइन में खड़े हैं।",
+     "en": "Momofuku Ando saw a crowd standing in a long line."
+    },
+    {
+     "ur": "کس لیے؟ صرف noodles کے ایک گرم bowl کے لیے۔",
+     "hi": "किस लिए? सिर्फ़ नूडल्स के एक गर्म बोल के लिए।",
+     "en": "For what? For one cheap helping of hot noodles."
+    },
+    {
+     "ur": "حکومت کہہ رہی تھی: bread کھاؤ، آٹا America سے آ رہا ہے۔",
+     "hi": "सरकार कह रही थी: ब्रेड खाओ, आटा अमेरिका से आ रहा है।",
+     "en": "The government was saying: eat bread, the flour comes from America."
+    },
+    {
+     "ur": "Ando نے پوچھا: bread کیوں؟ ہمارے لوگ تو noodles کھاتے ہیں۔",
+     "hi": "आंदो ने पूछा: ब्रेड क्यों? हमारे लोग तो नूडल्स खाते हैं।",
+     "en": "Ando asked: why bread? Our people eat noodles."
+    },
+    {
+     "ur": "جواب ملا: noodles والے بہت چھوٹے ہیں، سب کو نہیں کھلا سکتے۔",
+     "hi": "जवाब मिला: नूडल्स वाले बहुत छोटे हैं, सबको नहीं खिला सकते।",
+     "en": "The answer: the men who make them are too small to feed a whole country."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 2,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "crowd"
+      ],
+      "year": 1946
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 3,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:bowl"
+      ],
+      "year": 1946
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 4,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:rubble"
+      ],
+      "year": 1946
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-fall",
+   "title_en": "The Fall",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "یہ بات Ando کے دل میں بیٹھ گئی۔ مگر ابھی اس کا برا وقت باقی تھا۔",
+     "hi": "ये बात आंदो के दिल में बैठ गई। मगर अभी उसका बुरा वक़्त बाक़ी था।",
+     "en": "The words stayed with Ando. But his worst years were still to come."
+    },
+    {
+     "ur": "وہ Taiwan میں پیدا ہوا، اور دادا-دادی نے اسے پالا تھا۔",
+     "hi": "वो ताइवान में पैदा हुआ, और दादा-दादी ने उसे पाला था।",
+     "en": "He was born in Taiwan, and his grandparents raised him."
+    },
+    {
+     "ur": "بائیس سال کی عمر میں اس نے کپڑے کی company کھولی، اور پھر Osaka آ گیا۔",
+     "hi": "बाईस साल की उम्र में उसने कपड़े की कंपनी खोली, और फिर ओसाका आ गया।",
+     "en": "At twenty-two he started a cloth company, and later moved to Osaka."
+    },
+    {
+     "ur": "انیس سو اڑتالیس میں اسے tax کے case میں دو سال کی jail ہوئی۔",
+     "hi": "उन्नीस सौ अड़तालीस में उसे टैक्स के केस में दो साल की जेल हुई।",
+     "en": "In 1948 he was sent to prison for two years over taxes."
+    },
+    {
+     "ur": "پھر ایک کے بعد ایک کئی business ڈوبے، اور اس کی company بھی ساتھ گئی۔",
+     "hi": "फिर एक के बाद एक कई कारोबार डूबे, और उसकी कंपनी भी साथ गई।",
+     "en": "Then one business after another went bankrupt, and his company went with them."
+    },
+    {
+     "ur": "Ando نے نمک بنا کر دوبارہ شروع کیا، ایک چھوٹی سی گھر کی company۔",
+     "hi": "आंदो ने नमक बनाकर दोबारा शुरू किया, एक छोटी सी घर की कंपनी।",
+     "en": "Ando started again with a small family company that made salt."
+    },
+    {
+     "ur": "اور رات کو وہی پرانی بات سوچتا: لوگ line میں کیوں کھڑے ہوں؟",
+     "hi": "और रात को वही पुरानी बात सोचता: लोग लाइन में क्यों खड़े हों?",
+     "en": "And the old thought kept coming back: why should people stand in line?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 5,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "newspapers"
+      ],
+      "year": 1948
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 6,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "columns_building"
+      ],
+      "year": 1948
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 7,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "house"
+      ],
+      "year": 1950
+     }
+    },
+    {
+     "scene": "map3d",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "center": [
+       29.1,
+       128.0
+      ],
+      "span": 26,
+      "markers": [
+       {
+        "label": "Chiayi",
+        "lat": 23.48,
+        "lon": 120.45,
+        "main": true
+       },
+       {
+        "label": "Osaka",
+        "lat": 34.69,
+        "lon": 135.5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-frying-pan",
+   "title_en": "The Frying Pan",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مسئلہ یہ تھا: noodles کو مہینوں تک خراب ہونے سے کیسے روکیں؟",
+     "hi": "मसला ये था: नूडल्स को महीनों तक ख़राब होने से कैसे रोकें?",
+     "en": "The problem was this: how do you keep noodles from going bad?"
+    },
+    {
+     "ur": "انہیں سوکھا بھی ہونا تھا، اور گرم پانی میں پھر سے نرم بھی۔",
+     "hi": "उन्हें सूखा भी होना था, और गर्म पानी में फिर से नर्म भी।",
+     "en": "They had to be dry, and still turn soft again in hot water."
+    },
+    {
+     "ur": "انیس سو اٹھاون میں اس کی بیوی Masako tempura تل رہی تھی۔",
+     "hi": "उन्नीस सौ अट्ठावन में उसकी बीवी मसाको टेम्पुरा तल रही थी।",
+     "en": "In 1958 his wife Masako had tempura in the frying pan."
+    },
+    {
+     "ur": "Ando نے گرم تیل کو دھیان سے دیکھا۔",
+     "hi": "आंदो ने गर्म तेल को ध्यान से देखा।",
+     "en": "Ando looked closely at the oil in the frying pan."
+    },
+    {
+     "ur": "تیل میں جاتے ہی کھانے کا پانی باہر نکل رہا تھا!",
+     "hi": "तेल में जाते ही खाने का पानी बाहर निकल रहा था!",
+     "en": "In the frying pan, the oil was driving the water out of the food!"
+    },
+    {
+     "ur": "یعنی noodles کو تیل میں ڈالو، تو وہ کچھ ہی دیر میں سوکھ جائےنگے۔",
+     "hi": "यानी नूडल्स को तेल में डालो, तो वो कुछ ही देर में सूख जाएँगे।",
+     "en": "So noodles dropped in oil would dry out quickly."
+    },
+    {
+     "ur": "اور پانی جہاں سے نکلا، وہاں گرم پانی واپس بھی جا سکتا ہے۔",
+     "hi": "और पानी जहाँ से निकला, वहाँ गर्म पानी वापस भी जा सकता है।",
+     "en": "And hot water could find its way back into the noodles."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 8,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:frying pan"
+      ],
+      "year": 1958
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 9,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:bowl"
+      ],
+      "year": 1958
+     }
+    },
+    {
+     "scene": "laboratory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "key": "too-expensive",
+   "title_en": "Too Expensive",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "پچیس اگست انیس سو اٹھاون کو اس کا پہلا packet دکان میں آیا۔",
+     "hi": "पच्चीस अगस्त उन्नीस सौ अट्ठावन को उसका पहला पैकेट दुकान में आया।",
+     "en": "On August 25, 1958, his first packet went on sale."
+    },
+    {
+     "ur": "نام تھا Chikin Ramen۔ گرم پانی ڈالو، اور کھانا تیار۔",
+     "hi": "नाम था चिकिन रामेन। गर्म पानी डालो, और खाना तैयार।",
+     "en": "It was called Chikin Ramen. Add hot water, and dinner is ready."
+    },
+    {
+     "ur": "مگر price دیکھ کر لوگ حیران رہ گئے: پینتیس yen۔",
+     "hi": "मगर प्राइस देखकर लोग हैरान रह गए: पैंतीस येन।",
+     "en": "But customers were surprised by the price: 35 yen."
+    },
+    {
+     "ur": "تازہ noodles اس سے چھ گنا سستے تھے!",
+     "hi": "ताज़ा नूडल्स इससे छह गुना सस्ते थे!",
+     "en": "Fresh noodles cost about one sixth of that!"
+    },
+    {
+     "ur": "آج جو سب سے سستا کھانا ہے، وہ تب امیروں کی چیز تھی۔",
+     "hi": "आज जो सबसे सस्ता खाना है, वो तब अमीरों की चीज़ थी।",
+     "en": "The cheap meal of today was a luxury then."
+    },
+    {
+     "ur": "پھر بھی لوگوں نے خریدا، اور دھیرے-دھیرے price نیچے آتی گئی۔",
+     "hi": "फिर भी लोगों ने ख़रीदा, और धीरे-धीरे प्राइस नीचे आती गई।",
+     "en": "Customers bought them all the same, and little by little the price came down."
+    },
+    {
+     "ur": "اور Ando اب اڑتالیس سال کا تھا۔ سب سے بڑی چیز ابھی باقی تھی۔",
+     "hi": "और आंदो अब अड़तालीस साल का था। सबसे बड़ी चीज़ अभी बाक़ी थी।",
+     "en": "Ando was now forty-eight. And his biggest idea was still ahead."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 10,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:market stall"
+      ],
+      "year": 1958
+     }
+    },
+    {
+     "scene": "bars",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "title": "Price in yen in 1958",
+      "values": [
+       6,
+       35
+      ],
+      "labels": [
+       "Fresh noodles",
+       "Instant noodles"
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 11,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:bowl"
+      ],
+      "year": 1958
+     }
+    }
+   ]
+  },
+  {
+   "key": "the-cup",
+   "title_en": "The Cup",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "انیس سو چھیاسٹھ میں وہ اپنے noodles بیچنے America گیا۔",
+     "hi": "उन्नीस सौ छियासठ में वो अपने नूडल्स बेचने अमेरिका गया।",
+     "en": "In 1966 he went to America to sell his noodles."
+    },
+    {
+     "ur": "وہاں اس نے دیکھا کہ لوگ noodles کھا کیسے رہے ہیں۔",
+     "hi": "वहाँ उसने देखा कि लोग नूडल्स खा कैसे रहे हैं।",
+     "en": "There he noticed how people were eating them."
+    },
+    {
+     "ur": "وہ noodles توڑتے، cup میں ڈالتے، اور اوپر گرم پانی۔",
+     "hi": "वो नूडल्स तोड़ते, कप में डालते, और ऊपर गर्म पानी।",
+     "en": "They broke the noodles, put them in a cup, and poured hot water on top."
+    },
+    {
+     "ur": "کھانے کے لیے chopsticks بھی نہیں، بس ایک fork۔",
+     "hi": "खाने के लिए चॉपस्टिक्स भी नहीं, बस एक फ़ोर्क।",
+     "en": "No chopsticks either, just a fork."
+    },
+    {
+     "ur": "Ando انہیں دیکھتا رہا۔ یعنی packet بھی cup، اور bowl بھی cup!",
+     "hi": "आंदो उन्हें देखता रहा। यानी पैकेट भी कप, और बोल भी कप!",
+     "en": "Ando watched. So the cup could be the packet, and the bowl as well!"
+    },
+    {
+     "ur": "پانچ سال بعد، انیس سو اکہتر میں، Cup Noodle market میں آیا۔",
+     "hi": "पाँच साल बाद, उन्नीस सौ इकहत्तर में, कप नूडल बाज़ार में आया।",
+     "en": "Five years later, in 1971, Cup Noodle went on sale."
+    },
+    {
+     "ur": "Tokyo کی ایک ہی سڑک پر چار گھنٹے میں بیس ہزار cup بک گئے۔",
+     "hi": "टोक्यो की एक ही सड़क पर चार घंटे में बीस हज़ार कप बिक गए।",
+     "en": "On one street in Tokyo, 20,000 cups were sold in four hours."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 12,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:cup"
+      ],
+      "year": 1966
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 13,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "crates"
+      ],
+      "year": 1971
+     }
+    }
+   ]
+  },
+  {
+   "key": "every-day",
+   "title_en": "Every Day",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "اب نہ دکان چاہیے تھی، نہ kitchen، نہ برتن۔",
+     "hi": "अब न दुकान चाहिए थी, न किचन, न बर्तन।",
+     "en": "Now you needed no restaurant, no kitchen and no dishes."
+    },
+    {
+     "ur": "دو ہزار نو تک دنیا ایک سال میں اٹھانوے ارب بار یہ noodles کھا رہی تھی۔",
+     "hi": "दो हज़ार नौ तक दुनिया एक साल में अट्ठानवे अरब बार ये नूडल्स खा रही थी।",
+     "en": "By 2009 the world was eating 98 billion servings a year."
+    },
+    {
+     "ur": "Ando چھیانوے سال تک زندہ رہے۔",
+     "hi": "आंदो छियानवे साल तक ज़िंदा रहे।",
+     "en": "Ando lived to be ninety-six."
+    },
+    {
+     "ur": "کہتے تھے: میری لمبی عمر کا راز ہے golf، اور روز noodles۔",
+     "hi": "कहते थे: मेरी लंबी उम्र का राज़ है गोल्फ़, और रोज़ नूडल्स।",
+     "en": "The secret of his long life, he said, was golf, and noodles almost every day."
+    },
+    {
+     "ur": "ان کی ایک بات آج بھی یاد کی جاتی ہے:",
+     "hi": "उनकी एक बात आज भी याद की जाती है:",
+     "en": "One thing he said is still remembered:"
+    },
+    {
+     "ur": "جب سب کا پیٹ بھرا ہوگا، تب دنیا میں امن آئےگا۔",
+     "hi": "जब सबका पेट भरा होगा, तब दुनिया में अमन आएगा।",
+     "en": "Peace will come to the world when people have enough to eat."
+    },
+    {
+     "ur": "سینتالیس کی عمر میں سب کچھ کھو کر، کیا آپ اس چھوٹے کمرے میں دوبارہ شروع کرتے؟",
+     "hi": "सैंतालीस की उम्र में सब कुछ खोकर, क्या आप उस छोटे कमरे में दोबारा शुरू करते?",
+     "en": "At forty-seven, with everything lost, would you have gone into that hut and begun again?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 14,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:vending machine"
+      ],
+      "year": 1975
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 0,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "timeline",
+     "cam": 0,
+     "weight": 1.4,
+     "params": {
+      "events": [
+       {
+        "when": "1948",
+        "label": "Prison"
+       },
+       {
+        "when": "1958",
+        "label": "First packet"
+       },
+       {
+        "when": "1971",
+        "label": "The cup"
+       },
+       {
+        "when": "2007",
+        "label": "Dies at 96"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "shorts": [
+  {
+   "slug": "ando-tempura-moment",
+   "title_en": "The Answer Was in His Wife's Frying Pan",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "مہینوں سے وہ ناکام تھا، اور جواب اس کی بیوی کی کڑاہی میں تھا۔",
+     "hi": "महीनों से वो नाकाम था, और जवाब उसकी बीवी की कड़ाही में था।",
+     "en": "For months he had failed, and the answer was in his wife's frying pan."
+    },
+    {
+     "ur": "Japan، انیس سو اٹھاون۔ Momofuku Ando ایک نئی چیز بنانا چاہتے تھے۔",
+     "hi": "जापान, उन्नीस सौ अट्ठावन। मोमोफ़ुकु आंदो एक नई चीज़ बनाना चाहते थे।",
+     "en": "Japan, 1958. Momofuku Ando wanted to make something new."
+    },
+    {
+     "ur": "ایسے noodles جو بس گرم پانی سے تیار ہو جائیں۔",
+     "hi": "ऐसे नूडल्स जो बस गर्म पानी से तैयार हो जाएँ।",
+     "en": "Noodles that would be ready with just hot water."
+    },
+    {
+     "ur": "مگر سکھانے پر وہ کبھی ٹھیک نہیں بنتے تھے۔",
+     "hi": "मगर सुखाने पर वो कभी ठीक नहीं बनते थे।",
+     "en": "But dried noodles never came out right."
+    },
+    {
+     "ur": "ایک دن ان کی بیوی tempura تل رہی تھی۔",
+     "hi": "एक दिन उनकी बीवी टेम्पुरा तल रही थी।",
+     "en": "One day his wife was frying tempura."
+    },
+    {
+     "ur": "Ando نے دیکھا: گرم تیل کھانے کا سارا پانی باہر نکال دیتا ہے۔",
+     "hi": "आंदो ने देखा: गर्म तेल खाने का सारा पानी बाहर निकाल देता है।",
+     "en": "Ando saw it in the frying pan: hot oil pulls the water out of the food."
+    },
+    {
+     "ur": "انہوں نے یہی noodles کے ساتھ کیا۔",
+     "hi": "उन्होंने यही नूडल्स के साथ किया।",
+     "en": "He did the same with his noodles."
+    },
+    {
+     "ur": "وہ سوکھ گئے، اور گرم پانی میں پھر سے نرم ہو گئے!",
+     "hi": "वो सूख गए, और गर्म पानी में फिर से नर्म हो गए!",
+     "en": "They dried, and in hot water they turned soft again!"
+    },
+    {
+     "ur": "مگر پہلا packet اتنا مہنگا تھا کہ عام آدمی سوچ میں پڑ گیا۔",
+     "hi": "मगर पहला पैकेट इतना महँगा था कि आम आदमी सोच में पड़ गया।",
+     "en": "But the first packet cost six times as much as fresh noodles."
+    },
+    {
+     "ur": "پھر یہ دنیا کا سب سے عام کھانا کیسے بنا؟ پوری film دیکھئے۔",
+     "hi": "फिर ये दुनिया का सबसे आम खाना कैसे बना? पूरी फ़िल्म देखिए।",
+     "en": "So how did it reach the whole world? Watch the full film."
+    }
+   ],
+   "shots": [
+    {
+     "scene": "story_set",
+     "cam": 15,
+     "weight": 1.0,
+     "params": {
+      "land": "field",
+      "things": [
+       "lib:hut"
+      ],
+      "year": 1958
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 16,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:frying pan"
+      ],
+      "year": 1958
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 17,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:bowl"
+      ],
+      "year": 1958
+     }
+    },
+    {
+     "scene": "factory",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "slug": "ando-cup-idea",
+   "title_en": "How Cup Noodles Were Born",
+   "sources": [
+    "wiki"
+   ],
+   "lines": [
+    {
+     "ur": "کسی نے noodles توڑے، cup میں ڈالے، اور ایک نیا business پیدا ہو گیا۔",
+     "hi": "किसी ने नूडल्स तोड़े, कप में डाले, और एक नया कारोबार पैदा हो गया।",
+     "en": "Somebody broke up some noodles in a cup, and a new business was born."
+    },
+    {
+     "ur": "انیس سو چھیاسٹھ میں Momofuku Ando America گئے تھے۔",
+     "hi": "उन्नीस सौ छियासठ में मोमोफ़ुकु आंदो अमेरिका गए थे।",
+     "en": "In 1966 Momofuku Ando was in America."
+    },
+    {
+     "ur": "وہ Japan کے noodles وہاں بیچنا چاہتے تھے۔",
+     "hi": "वो जापान के नूडल्स वहाँ बेचना चाहते थे।",
+     "en": "He wanted to sell his Japanese noodles there."
+    },
+    {
+     "ur": "مگر وہاں لوگ اپنے ہی طریقے سے کھا رہے تھے۔",
+     "hi": "मगर वहाँ लोग अपने ही तरीक़े से खा रहे थे।",
+     "en": "But people there ate noodles in their own way."
+    },
+    {
+     "ur": "Noodles توڑے، cup میں ڈالے، گرم پانی، اور fork۔",
+     "hi": "नूडल्स तोड़े, कप में डाले, गर्म पानी, और फ़ोर्क।",
+     "en": "Noodles broken, into a cup, hot water, and a fork."
+    },
+    {
+     "ur": "کوئی اور ہوتا تو کہتا: ایسے نہیں کھاتے!",
+     "hi": "कोई और होता तो कहता: ऐसे नहीं खाते!",
+     "en": "Another man might have said: that is not how you eat them!"
+    },
+    {
+     "ur": "Ando نے کہا: تو پھر اسے cup میں ہی بیچتے ہیں۔",
+     "hi": "आंदो ने कहा: तो फिर इसे कप में ही बेचते हैं।",
+     "en": "Ando thought: then let us sell them in a cup."
+    },
+    {
+     "ur": "نیچے سے پتلا، اوپر سے چوڑا، تاکہ ہاتھ میں ٹھیک آئے۔",
+     "hi": "नीचे से पतला, ऊपर से चौड़ा, ताकि हाथ में ठीक आए।",
+     "en": "Narrow at the bottom, wide at the top, and it keeps them warm."
+    },
+    {
+     "ur": "انیس سو اکہتر میں، Tokyo میں، چار گھنٹے میں بیس ہزار cup بکے۔",
+     "hi": "उन्नीस सौ इकहत्तर में, टोक्यो में, चार घंटे में बीस हज़ार कप बिके।",
+     "en": "In Tokyo in 1971, 20,000 cups were sold in four hours."
+    },
+    {
+     "ur": "آج تک پچاس ارب بک چکے ہیں۔ آپ کا پسندیدہ کون سا ہے؟",
+     "hi": "आज तक पचास अरब बिक चुके हैं। आपका पसंदीदा कौन सा है?",
+     "en": "By 2021 it was 50 billion. Which one is your favourite?"
+    }
+   ],
+   "shots": [
+    {
+     "scene": "airplane",
+     "cam": 1,
+     "weight": 1.0,
+     "params": {}
+    },
+    {
+     "scene": "story_set",
+     "cam": 18,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "lib:cup"
+      ],
+      "year": 1966
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 19,
+     "weight": 1.0,
+     "params": {
+      "land": "street",
+      "things": [
+       "lib:vending machine"
+      ],
+      "year": 1975
+     }
+    },
+    {
+     "scene": "story_set",
+     "cam": 20,
+     "weight": 1.0,
+     "params": {
+      "land": "table",
+      "things": [
+       "crates"
+      ],
+      "year": 1971
+     }
+    }
+   ]
+  }
+ ]
+}
