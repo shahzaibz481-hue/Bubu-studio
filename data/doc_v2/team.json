@@ -1,116 +1,116 @@
 {
-  "made_at": "2027-01-02T02:46:33+00:00",
-  "news": "a2ff3707901a",
-  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-0655014fbe.mp3",
-  "seconds": 64.52,
+  "made_at": "2027-01-02T11:37:55+00:00",
+  "news": "05a2d35133e3",
+  "audio": "https://github.com/shahzaibz481-hue/Bubu-studio/releases/download/doc-v2-team/meeting-e8735d2fd7.mp3",
+  "seconds": 66.05,
   "lines": [
     {
       "who": "rocky",
-      "text": "Chalo bhai, meeting shuru! Boss aa gaye hain.",
+      "text": "Assalam o alaikum Boss! Team, sab aa gaye?",
       "start": 0.0,
-      "end": 3.73
+      "end": 3.75
     },
     {
       "who": "pintu",
       "text": "Pintu haazir, Boss!",
-      "start": 4.01,
-      "end": 5.94
+      "start": 4.03,
+      "end": 5.96
     },
     {
       "who": "sheru",
-      "text": "Film tayyar hai Boss. Main ne raat bhar kaam kiya hai.",
-      "start": 6.22,
-      "end": 10.08
+      "text": "Meri machinein tayyar hain. Shaam 6 bajay film shuru karunga.",
+      "start": 6.24,
+      "end": 11.02
     },
     {
       "who": "rangeela",
-      "text": "Log pehle mera thumbnail dekhte hain, phir film!",
-      "start": 10.36,
-      "end": 13.48
-    },
-    {
-      "who": "sheru",
-      "text": "Is ko koi chup karwao!",
-      "start": 13.76,
-      "end": 15.04
+      "text": "Main ne rang itne achay lagaye ke khud hairan hun!",
+      "start": 11.3,
+      "end": 14.44
     },
     {
       "who": "meenu",
-      "text": "Agli film ka topic: Son Doong Cave.",
-      "start": 15.32,
-      "end": 18.15
+      "text": "Tum har cheez par hairan ho jate ho.",
+      "start": 14.72,
+      "end": 16.82
     },
     {
       "who": "meenu",
-      "text": "Mere paas 21 scripts tayyar hain.",
-      "start": 18.43,
-      "end": 20.68
+      "text": "Aaj shaam ka topic: Son Doong Cave.",
+      "start": 17.1,
+      "end": 19.83
+    },
+    {
+      "who": "meenu",
+      "text": "Mere paas 27 scripts tayyar hain.",
+      "start": 20.11,
+      "end": 22.5
     },
     {
       "who": "rocky",
-      "text": "Pichle 24 ghante mein team ne 18 post pohancha di.",
-      "start": 20.96,
-      "end": 24.73
+      "text": "Pichle 24 ghante mein team ne 12 post pohancha di.",
+      "start": 22.78,
+      "end": 26.29
     },
     {
       "who": "dakiya",
-      "text": "Agli post subah 10 bajay jayegi.",
-      "start": 25.01,
-      "end": 27.04
+      "text": "Agli post shaam 5 bajay jayegi.",
+      "start": 26.57,
+      "end": 28.69
     },
     {
       "who": "professor",
-      "text": "YouTube par documentaries ke 281 views hain.",
-      "start": 27.32,
-      "end": 30.89
+      "text": "YouTube par documentaries ke 283 views hain.",
+      "start": 28.97,
+      "end": 32.49
     },
     {
       "who": "pintu",
-      "text": "TikTok par documentaries ke 1,425 views hain.",
-      "start": 31.17,
-      "end": 34.92
+      "text": "TikTok par documentaries ke 1,426 views hain.",
+      "start": 32.77,
+      "end": 36.47
     },
     {
       "who": "professor",
       "text": "Boss, abhi kam hain. Main jhoot nahi bolunga.",
-      "start": 35.2,
-      "end": 39.41
+      "start": 36.75,
+      "end": 40.96
     },
     {
-      "who": "rani",
-      "text": "Professor, thora muskura bhi liya karo!",
-      "start": 39.69,
-      "end": 41.82
+      "who": "gulabo",
+      "text": "Professor, kabhi achi khabar bhi diya karo!",
+      "start": 41.24,
+      "end": 44.12
     },
     {
       "who": "professor",
       "text": "Achi khabar: sab se aage hai \"VOC: The Company With Its Own Army\", 305 views.",
-      "start": 42.1,
-      "end": 48.73
+      "start": 44.4,
+      "end": 51.02
     },
     {
       "who": "rani",
       "text": "Brands ke liye mera jawab tayyar hai. Bas koi email to aaye!",
-      "start": 49.01,
-      "end": 52.88
+      "start": 51.3,
+      "end": 55.17
     },
     {
       "who": "rangeela",
       "text": "Email nahi aati, tum taj pehan kar baithi ho!",
-      "start": 53.16,
-      "end": 56.02
+      "start": 55.45,
+      "end": 58.31
     },
     {
       "who": "rocky",
-      "text": "Boss, 9 videos aap ke Approve ka intezar kar rahi hain.",
-      "start": 56.3,
-      "end": 60.02
+      "text": "Boss, aap ka koi kaam baqi nahi. Aap chai piyen.",
+      "start": 58.59,
+      "end": 62.83
     },
     {
       "who": "rocky",
-      "text": "Theek hai team, sab kaam par! Allah Hafiz Boss!",
-      "start": 60.3,
-      "end": 64.52
+      "text": "Meeting khatam! Khuda Hafiz Boss!",
+      "start": 63.11,
+      "end": 66.05
     }
   ],
   "facts": {
@@ -118,15 +118,15 @@
     "stage": null,
     "steps_done": null,
     "next_topic": "Son Doong Cave",
-    "next_is_today": false,
-    "scripts_ready": 21,
-    "waiting": 9,
-    "posted_24h": 18,
-    "next_post": "2027-01-02T10:00:00+05:00",
-    "posts_coming": 6,
+    "next_is_today": true,
+    "scripts_ready": 27,
+    "waiting": 0,
+    "posted_24h": 12,
+    "next_post": "2027-01-02T17:06:00+05:00",
+    "posts_coming": 20,
     "views": {
-      "youtube": 281,
-      "tiktok": 1425
+      "youtube": 283,
+      "tiktok": 1426
     },
     "best": {
       "title": "VOC: The Company With Its Own Army",
