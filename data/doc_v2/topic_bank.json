@@ -2021,14 +2021,16 @@
         "about": "Epic poem attributed to Homer",
         "kind": "Mythological places",
         "readers": 218605,
-        "languages": 135
+        "languages": 135,
+        "refused": "2027-01-02"
       },
       {
         "title": "Malaysia Airlines Flight 370",
         "about": "2014 aircraft disappearance",
         "kind": "Missing aircraft",
         "readers": 202199,
-        "languages": 68
+        "languages": 68,
+        "refused": "2027-01-02"
       },
       {
         "title": "Nancy Grace Roman Space Telescope",
@@ -2084,7 +2086,8 @@
         "about": "Great Lakes freighter sunk in Lake Superior",
         "kind": "Rogue wave incidents",
         "readers": 82779,
-        "languages": 21
+        "languages": 21,
+        "refused": "2027-01-02"
       },
       {
         "title": "Rogue wave",
@@ -2252,7 +2255,8 @@
         "about": "Curse brought by a malevolent glare",
         "kind": "Curses",
         "readers": 33552,
-        "languages": 56
+        "languages": 56,
+        "refused": "2027-01-02"
       },
       {
         "title": "Vasa (ship)",
@@ -2280,7 +2284,8 @@
         "about": "Colossal statue of Vallabhbhai Patel in Gujarat, India",
         "kind": "Colossal statues",
         "readers": 31088,
-        "languages": 68
+        "languages": 68,
+        "refused": "2027-01-02"
       },
       {
         "title": "Iron Cross",
@@ -2294,7 +2299,8 @@
         "about": "2012 cruise ship sinking off the Italian coast",
         "kind": "Shipwrecks in the Mediterranean Sea",
         "readers": 29654,
-        "languages": 32
+        "languages": 32,
+        "refused": "2027-01-02"
       },
       {
         "title": "Wreck of the Titanic",
@@ -2343,14 +2349,16 @@
         "about": "Corona discharge from atmospheric electric field",
         "kind": "Atmospheric ghost lights",
         "readers": 27683,
-        "languages": 59
+        "languages": 59,
+        "refused": "2027-01-02"
       },
       {
         "title": "Costa Concordia",
         "about": "Cruise ship that ran aground in a 2012 maritime accident",
         "kind": "Shipwrecks in the Mediterranean Sea",
         "readers": 27130,
-        "languages": 46
+        "languages": 46,
+        "refused": "2027-01-02"
       },
       {
         "title": "HMHS Britannic",
@@ -2385,21 +2393,24 @@
         "about": "Vengeful ghost in Latin American folklore",
         "kind": "Curses",
         "readers": 24647,
-        "languages": 32
+        "languages": 32,
+        "refused": "2027-01-02"
       },
       {
         "title": "Flying Dutchman",
         "about": "Legendary ghost ship",
         "kind": "Ghost ships",
         "readers": 23131,
-        "languages": 52
+        "languages": 52,
+        "refused": "2027-01-02"
       },
       {
         "title": "Will-o'-the-wisp",
         "about": "Atmospheric ghost lights",
         "kind": "Atmospheric ghost lights",
         "readers": 23095,
-        "languages": 58
+        "languages": 58,
+        "refused": "2027-01-02"
       },
       {
         "title": "Dark energy",
@@ -2588,7 +2599,8 @@
         "about": "US Navy training flight lost in 1945",
         "kind": "Missing aircraft",
         "readers": 13968,
-        "languages": 27
+        "languages": 27,
+        "refused": "2027-01-02"
       },
       {
         "title": "Gawain",
@@ -2602,7 +2614,8 @@
         "about": "Paintings, often prehistoric, on cave walls and ceilings",
         "kind": "Archaeological artifacts",
         "readers": 13337,
-        "languages": 62
+        "languages": 62,
+        "refused": "2027-01-02"
       },
       {
         "title": "International Red Cross and Red Crescent Movement",
