@@ -1,0 +1,807 @@
+{
+  "id": "the-rise-and-fall-of-alexandria-s-library",
+  "subject": "Library of Alexandria",
+  "category_slug": "history-civilizations",
+  "title_en": "The Rise and Fall of Alexandria's Library",
+  "title_hi": "राजा ने कवि को समंदर में डुबो दिया!",
+  "summary_en": "The documentary explores the ambitious collection of global knowledge by the Ptolemaic rulers and the scholarly innovations of its head librarians. It traces the library's decline through centuries of conflict, fire, and eventual destruction by invading forces.",
+  "keywords": [
+    "Library of Alexandria",
+    "Library of Alexandria history",
+    "Ptolemaic dynasty scholars",
+    "Aristophanes of Byzantium",
+    "destruction of ancient scrolls",
+    "ancient Greek literature",
+    "history of lost knowledge"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Library of Alexandria",
+      "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.co.uk: BBC Radio 4 - In Our Time, The Library of Alexandria",
+      "url": "https://www.bbc.co.uk/programmes/b00j0q53"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "The king sealed a poet in a lead jar and dropped him into the sea.",
+      "quote": "The king sealed Sotades in a lead jar and dropped him into the sea.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "This poet wrote an epigram making fun of the king for marrying his sister.",
+      "quote": "The epigram mocked Ptolemy II for marrying his sister.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Scribes pulled scrolls from the shelves to copy every word for the royal collection.",
+      "quote": "Official scribes copied these texts and the copies were delivered to the owners.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The fire from the Roman ships licked the docks and reached the storehouses of books.",
+      "quote": "The fire burned the dockyards and storehouses of grain and books and destroyed 40,000 scrolls.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The heat of the city baths was fueled by the very paper that held the world's secrets.",
+      "quote": "The general ordered that the books be burned to fuel the fires heating the city baths.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They favored older copies because they were more likely to resemble what the original author had written.",
+      "quote": "Older copies of texts were favored over newer ones",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Ptolemy II ordered any books found on ships that came into port to be taken to the library.",
+      "quote": "under the decree of Ptolemy II, any books found on ships that came into port were taken to the library",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Official scribes copied these texts and the copies were delivered to the owners.",
+      "quote": "The original texts were kept in the library and the copies delivered to the owners.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Library focused on finding many different manuscripts of the Homeric poems.",
+      "quote": "The Library particularly focused on acquiring manuscripts of the Homeric poems, which were the foundation of Greek education and revered above all other poems.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The scholars had academic freedom to study what they chose.",
+      "quote": "scholars who studied there had considerable academic freedom",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The scholars were subject to the authority of the king.",
+      "quote": "They were, however, subject to the authority of the king.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A poet named Sotades wrote an obscene epigram making fun of Ptolemy II.",
+      "quote": "a poet named Sotades, who wrote an obscene epigram",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The epigram mocked Ptolemy II for marrying his sister.",
+      "quote": "making fun of Ptolemy II for marrying his sister",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He sat as a judge for a poetry competition held by King Ptolemy III.",
+      "quote": "Aristophanes was one of seven judges appointed for a poetry competition hosted by Ptolemy III Euergetes.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He told the king that every other poet had stolen their words from others.",
+      "quote": "Aristophanes declared that all of the poets except for the one he had chosen had committed plagiarism",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The king demanded proof, so Aristophanes pulled the stolen texts from the shelves by memory.",
+      "quote": "the king demanded that he prove this, so he retrieved the texts that the authors had plagiarized from the Library, locating them by memory.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The king rewarded his perfect memory by making him the head of the library.",
+      "quote": "On account of his impressive memory and diligence, Ptolemy III appointed him as head librarian.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He began dividing long poems into separate lines on the page for the first time.",
+      "quote": "Aristophanes of Byzantium edited poetic texts and introduced the division of poems into separate lines on the page",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Most of the scholars and their students no longer conducted research in association with the Library.",
+      "quote": "expulsion of the scholars from Alexandria brought about a shift",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "The Library of Alexandria began to decline in respect and prestige.",
+      "quote": "Library of Alexandria began to decline in respect and prestige.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Caesar ordered his soldiers to set fire to the Roman ships docked at the wharves.",
+      "quote": "forced to divert that danger by setting fire to his ships",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The fire spread from the ships to the docks and the houses near the sea.",
+      "quote": "after burning the docks, thence spread on",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The fire burned the dockyards and storehouses of grain and books and destroyed 40,000 scrolls.",
+      "quote": "destroyed 40,000 scrolls from the Library of Alexandria",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Vault of Knowledge",
+      "lines": [
+        {
+          "ur": "Badshah نے ایک شعائر کو سیسے کے jar میں بند کیا اور اسے سمندر میں پھینک دیا۔",
+          "hi": "बादशाह ने एक शायर को सीसे के जार में बंद किया और उसे समंदर में फेंक दिया।",
+          "en": "The king sealed a poet in a lead jar and dropped him into the sea."
+        },
+        {
+          "ur": "اس شعائر نے ایک epigram لکھا جس میں اس نے بادشاہ کا مذاق اڑایا کہ اس نے اپنی بہن سے شادی کی۔",
+          "hi": "इस शायर ने एक एपिग्राम लिखा जिसमें उसने बादशाह का मज़ाक उड़ाया कि उसने अपनी बहन से शादी की।",
+          "en": "This poet wrote an epigram making fun of the king for marrying his sister."
+        },
+        {
+          "ur": "Scribes نے shelves سے scrolls نکالے تاکہ royal collection کے لیے ہر ایک لفظ کو copy کر سکیں۔",
+          "hi": "स्क्राइब्स ने शेल्व्स से स्क्रॉल्स निकाले ताकि रॉयल कलेक्शन के लिए हर एक लफ़्ज़ को कॉपी कर सकें।",
+          "en": "Scribes pulled scrolls from the shelves to copy every word for the royal collection."
+        },
+        {
+          "ur": "Roman جہازوں سے نکلی آگ نے docks کو چھو لیا اور کتابوں کے storehouses تک پہنچ گئی۔",
+          "hi": "रोमन जहाज़ों से निकली आग ने डॉक्स को छू लिया और किताबों के स्टोरहाउसिस तक पहुंच गई।",
+          "en": "The fire from the Roman ships licked the docks and reached the storehouses of books."
+        },
+        {
+          "ur": "شہر کے baths کی گرمی اسی paper سے پیدا ہو رہی تھی جس میں دنیا کے راز دفن تھے۔",
+          "hi": "शहर के बाथ्स की गर्मी उसी पेपर से पैदा हो रही थी जिसमें दुनिया के राज़ दफ़्न थे।",
+          "en": "The heat of the city baths was fueled by the very paper that held the world's secrets."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Gathering of Knowledge",
+      "lines": [
+        {
+          "ur": "Ptolemaic rulers چاہتے تھے کہ Library سارا کا سارا علم جمع کرنے کی جگہ ہو۔",
+          "hi": "टॉलेमिक रूलर्स चाहते थे कि लाइब्रेरी सारा का सारा इल्म जमा करने की जगह हो।",
+          "en": "The Ptolemaic rulers intended the Library to be a collection of all knowledge."
+        },
+        {
+          "ur": "Rulers نے Rhodes اور Athens کے کتاب کے fairs میں اپنے agents بھیجے۔",
+          "hi": "रूलर्स ने रोड्स और एथेंस के किताब के फेयर्स में अपने एजेंट्स भेजे।",
+          "en": "The rulers sent agents to the book fairs of Rhodes and Athens."
+        },
+        {
+          "ur": "انہوں نے agents کو order دیا کہ کسی بھی subject اور کسی بھی author کی جتنی ہو سکے texts خرید لیں۔",
+          "hi": "उन्होंने एजेंट्स को ऑर्डर दिया कि किसी भी सब्जेक्ट और किसी भी ऑथर की जितनी हो सके टेक्स्ट्स ख़रीद लें।",
+          "en": "They ordered agents to purchase as many texts as possible about any subject and by any author."
+        },
+        {
+          "ur": "Ptolemy II نے order دیا کہ port پر آنے والے ships پر جو بھی کتابیں ملیں، انہیں library لے جایا جائے۔",
+          "hi": "टॉलेमी टू ने ऑर्डर दिया कि पोर्ट पर आने वाले शिप्स पर जो भी किताबें मिलें, उन्हें लाइब्रेरी ले जाया जाए।",
+          "en": "Ptolemy II ordered any books found on ships that came into port to be taken to the library."
+        },
+        {
+          "ur": "Official scribes نے ان texts کی copies بنائیں اور پھر وہ copies owners کو دے دی گئیں۔",
+          "hi": "ऑफिशियल स्क्राइब्स ने इन टेक्स्ट्स की कॉपीज़ बनाईं और फिर वो कॉपीज़ ओनर्स को दे दी गईं।",
+          "en": "Official scribes copied these texts and the copies were delivered to the owners."
+        },
+        {
+          "ur": "Library کا focus Homeric poems کی بہت ساری الگ-الگ manuscripts ڈھونڈنے پر تھا۔",
+          "hi": "लाइब्रेरी का फोकस होमेरिक पोयम्स की बहुत सारी अलग-अलग मॅन्यूस्क्रिप्ट्स ढूंढने पर था।",
+          "en": "The Library focused on finding many different manuscripts of the Homeric poems."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The King's Order",
+      "lines": [
+        {
+          "ur": "Scholars کے پاس اپنی مرضی سے چیزیں پڑھنے کی academic freedom تھی۔",
+          "hi": "स्कॉलर्स के पास अपनी मर्ज़ी से चीज़ें पढ़ने की अकादमिक फ्रीडम थी।",
+          "en": "The scholars had academic freedom to study what they chose."
+        },
+        {
+          "ur": "لیکن scholars کو بادشاہ کے authority کے نیچے کام کرنا پڑتا تھا۔",
+          "hi": "लेकिन स्कॉलर्स को बादशाह के अथॉरिटी के नीचे काम करना पड़ता था।",
+          "en": "The scholars were subject to the authority of the king."
+        },
+        {
+          "ur": "Sotades نام کے ایک poet نے ایک گندی سی epigram لکھی جس میں اس نے Ptolemy II کا مذاق اڑایا۔",
+          "hi": "सोटेडेस नाम के एक पोएट ने एक गंदी सी एपिग्राम लिखी जिसमें उसने टॉलेमी टू का मज़ाक उड़ाया।",
+          "en": "A poet named Sotades wrote an obscene epigram making fun of Ptolemy II."
+        },
+        {
+          "ur": "اس epigram میں Ptolemy II پر تنج کسا گیا تھا کیونکہ اس نے اپنی بہن سے شادی کی تھی۔",
+          "hi": "उस एपिग्राम में टॉलेमी टू पर तंज कसा गया था क्योंकि उसने अपनी बहन से शादी की थी।",
+          "en": "The epigram mocked Ptolemy II for marrying his sister."
+        },
+        {
+          "ur": "کتابوں پر نظر کون رکھتا تھا؟",
+          "hi": "किताबों पर नज़र कौन रखता था?",
+          "en": "Who watched over the books?"
+        },
+        {
+          "ur": "Muses کے ایک priest اور ایک scholar، جو بادشاہ کے بیٹے کا tutor تھا، وہ اس جگہ کو manage کرتے تھے۔",
+          "hi": "म्यूजेस के एक प्रिस्ट और एक स्कॉलर, जो बादशाह के बेटे का ट्यूटर था, वो इस जगह को मैनेज करते थे।",
+          "en": "A priest of the Muses and a scholar who was a tutor to the king's son managed the site."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Judge of Poetry",
+      "lines": [
+        {
+          "ur": "Aristophanes of Byzantium تقریباً دو سو BC کے آس-پاس چوتھے librarian کے سر بنے۔",
+          "hi": "अरिस्टोफेनेस ऑफ़ बाइजेंटियम लगभग दो सौ बीसी के आस-पास चौथे लाइब्रेरियन के सर बने।",
+          "en": "Aristophanes of Byzantium became the fourth head librarian around 200 BC."
+        },
+        {
+          "ur": "وہ King Ptolemy III کی طرف سے ایک poetry competition میں judge کے طور پر بیٹھے۔",
+          "hi": "वो किंग टॉलेमी थ्री की तरफ़ से एक पोएट्री मुक़ाबला में जज के तौर पर बैठे।",
+          "en": "He sat as a judge for a poetry competition held by King Ptolemy III."
+        },
+        {
+          "ur": "King Ptolemy III نے ایک poetry competition کو score کرنے کے لیے سات judges appoint کیے۔",
+          "hi": "किंग टॉलेमी थ्री ने एक पोएट्री मुक़ाबला को स्कोर करने के लिए सात जजेस अपॉइंट किए।",
+          "en": "King Ptolemy III appointed seven judges to score a poetry competition."
+        },
+        {
+          "ur": "انہوں نے بادشاہ کو بتایا کہ ہر دوسرے poet نے اپنے لفظ دوسروں سے چرائے ہیں۔",
+          "hi": "उन्होंने बादशाह को बताया कि हर दूसरे पोएट ने अपने लफ़्ज़ दूसरों से चुराए हैं।",
+          "en": "He told the king that every other poet had stolen their words from others."
+        },
+        {
+          "ur": "بادشاہ نے ان کی perfect memory کے لیے انہیں library کے سر بنا دیا۔",
+          "hi": "बादशाह ने उनकी परफेक्ट मेमरी के लिए उन्हें लाइब्रेरी के सर बना दिया।",
+          "en": "The king rewarded his perfect memory by making him the head of the library."
+        },
+        {
+          "ur": "انہوں نے پہلی بار لمبی poems کو page پر الگ-الگ lines میں بانٹنا شروع کیا۔",
+          "hi": "उन्होंने पहली बार लंबी पोयम्स को पेज पर अलग-अलग लाइन्स में बांटना शुरू किया।",
+          "en": "He began dividing long poems into separate lines on the page for the first time."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Great Scattering",
+      "lines": [
+        {
+          "ur": "زیادہ تر scholars اور ان کے students اب Library کے ساتھ مل کر research نہیں کرتے تھے۔",
+          "hi": "ज़्यादातर स्कॉलर्स और उनके स्टूडेंट्स अब लाइब्रेरी के साथ मिलकर रिसर्च नहीं करते थे।",
+          "en": "Most of the scholars and their students no longer conducted research in association with the Library."
+        },
+        {
+          "ur": "Alexandria کی Library کی عزت اور prestige کم ہونے لگی۔",
+          "hi": "अलेक्जेंड्रिया की लाइब्रेरी की इज़्ज़त और प्रेस्टीज कम होने लगी।",
+          "en": "The Library of Alexandria began to decline in respect and prestige."
+        },
+        {
+          "ur": "Library کے scholars پہلے eastern Mediterranean میں اور پھر western Mediterranean میں پھیل گئے۔",
+          "hi": "लाइब्रेरी के स्कॉलर्स पहले ईस्टर्न मेडिटेरनियन में और फिर वेस्टर्न मेडिटेरनियन में फैल गए।",
+          "en": "Scholars of the Library dispersed first into the eastern Mediterranean and then into the western Mediterranean."
+        },
+        {
+          "ur": "Dionysius Thrax نے Rhodes کے Greek island پر ایک school بنایا۔",
+          "hi": "डायोनिसियस थ्रैक्स ने रोड्स के ग्रीक आइलैंड पर एक स्कूल बनाया।",
+          "en": "Dionysius Thrax established a school on the Greek island of Rhodes."
+        },
+        {
+          "ur": "Athens کے Apollodorus Alexandria کے سب سے بڑے rival، Pergamum میں چلے گئے۔",
+          "hi": "एथेंस के अपोलोडोरस अलेक्जेंड्रिया के सबसे बड़े राइवल, पर्गमम में चले गए।",
+          "en": "Apollodorus of Athens went to Alexandria's greatest rival, Pergamum."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1248",
+                "label": "Earliest historical mention"
+              },
+              {
+                "when": "1974",
+                "label": "Revival idea proposed"
+              },
+              {
+                "when": "1989",
+                "label": "Design competition won"
+              },
+              {
+                "when": "2002",
+                "label": "Library completed"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Fire at Alexandria",
+      "lines": [
+        {
+          "ur": "Julius Caesar اپنی civil war کے دوران Alexandria میں تھا۔",
+          "hi": "जूलियस सीज़र अपनी सिविल वॉर के दौरान अलेक्जेंड्रिया में था।",
+          "en": "Julius Caesar was at Alexandria during his civil war."
+        },
+        {
+          "ur": "Ptolemy XIII Theos Philopator نے سمندر کے راستے سے Caesar کا راستہ روکنے کے لیے ایک fleet بھیجی۔",
+          "hi": "टॉलेमी थर्टीन थियोस फिलोपेटर ने समंदर के रास्ते से सीज़र का रास्ता रोकने के लिए एक फ़्लीट भेजी।",
+          "en": "Ptolemy XIII Theos Philopator sent a fleet to block Caesar's path by sea."
+        },
+        {
+          "ur": "Caesar نے اپنے فوجی لوگوں کو حکم دیا کہ wharves پر کھڑے Roman ships میں آگ لگا دیں۔",
+          "hi": "सीज़र ने अपने फ़ौजी लोगों को हुक्म दिया कि वर्व्स पर खड़े रोमन शिप्स में आग लगा दें।",
+          "en": "Caesar ordered his soldiers to set fire to the Roman ships docked at the wharves."
+        },
+        {
+          "ur": "آگ ships سے پھیل کر docks اور سمندر کے پاس والے گھروں تک پہنچ گئی۔",
+          "hi": "आग शिप्स से फैलकर डॉक्स और समंदर के पास वाले घरों तक पहुंच गई।",
+          "en": "The fire spread from the ships to the docks and the houses near the sea."
+        },
+        {
+          "ur": "آگ نے dockyards اور اناج اور کتابوں کے storehouses کو جلا دیا اور چالیس ہزار scrolls تباہ کر دیے۔",
+          "hi": "आग ने डॉकयार्ड्स और अनाज और किताबों के स्टोरहाउसिस को जला दिया और चालीस हज़ार स्क्रॉल्स तबाह कर दिए।",
+          "en": "The fire burned the dockyards and storehouses of grain and books and destroyed 40,000 scrolls."
+        },
+        {
+          "ur": "کیا پوری library آگ میں غائب ہو گئی؟",
+          "hi": "क्या पूरी लाइब्रेरी आग में ग़ायब हो गई?",
+          "en": "Did the entire library vanish in the fire?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ocean_ship",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 4,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Final Fire",
+      "lines": [
+        {
+          "ur": "چھ سو بیالیس AD میں، ایک Arab فوج نے Alexandria پر قبضہ کر لیا۔",
+          "hi": "छह सौ बयालीस एडी में, एक अरब फ़ौज ने अलेक्जेंड्रिया पर कब्ज़ा कर लिया।",
+          "en": "In 642 AD, an Arab army captured Alexandria."
+        },
+        {
+          "ur": "Caliph Omar نے library کو تباہ کرنے کا حکم دیا۔",
+          "hi": "खलीफा उमर ने लाइब्रेरी को तबाह करने का हुक्म दिया।",
+          "en": "Caliph Omar ordered the destruction of the library."
+        },
+        {
+          "ur": "General نے حکم دیا کہ کتابوں کو جلا دیا جائے تاکہ شہر کے baths کو گرم کرنے کے لیے آگ جلتی رہے۔",
+          "hi": "जनरल ने हुक्म दिया कि किताबों को जला दिया जाए ताकि शहर के बाथ्स को गर्म करने के लिए आग जलती रहे।",
+          "en": "The general ordered that the books be burned to fuel the fires heating the city baths."
+        },
+        {
+          "ur": "کتابوں سے چھ مہینوں تک گرمی ملتی رہی۔",
+          "hi": "किताबों से छह महीनों तक गर्मी मिलती रही।",
+          "en": "The books provided heating for six months."
+        },
+        {
+          "ur": "اب سوچو: کیا چھ سو بیالیس AD میں جب Arab فوج نے شہر پر قبضہ کیا، تب Library of Alexandria موجود تھی؟",
+          "hi": "अब सोचो: क्या छह सौ बयालीस एडी में जब अरब फ़ौज ने शहर पर कब्ज़ा किया, तब लाइब्रेरी ऑफ़ अलेक्जेंड्रिया मौजूद थी?",
+          "en": "Now think: did the Library of Alexandria exist when the Arab army captured the city in 642 AD?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "great_bath",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-fuel-that-heated-the-ancient-baths",
+      "title_en": "The Fuel That Heated the Ancient Baths",
+      "lines": [
+        {
+          "ur": "General نے حکم دیا کہ کتابوں کو جلا دیا جائے تاکہ شہر کے baths کو گرم کرنے والی آگ کو fuel مل سکے۔",
+          "hi": "जनरल ने हुक्म दिया कि किताबों को जला दिया जाए ताकि शहर के बाथ्स को गर्म करने वाली आग को फ़्यूल मिल सके।",
+          "en": "The general ordered that the books be burned to fuel the fires heating the city baths."
+        },
+        {
+          "ur": "یہ کتابیں Library of Alexandria کے scrolls تھیں۔",
+          "hi": "ये किताबें लाइब्रेरी ऑफ़ अलेक्जेंड्रिया के स्क्रॉल्स थीं।",
+          "en": "These books were the scrolls of the Library of Alexandria."
+        },
+        {
+          "ur": "Paper سے نکلنے والی گرمی چھ مہینے تک رہی۔",
+          "hi": "पेपर से निकलने वाली गर्मी छह महीने तक रही।",
+          "en": "The heat from the paper lasted for six months."
+        },
+        {
+          "ur": "Library میں دنیا کے سب سے پرانے authors کے راز دفن تھے۔",
+          "hi": "लाइब्रेरी में दुनिया के सबसे पुराने ऑथर्स के राज़ दफ़न थे।",
+          "en": "The Library held the secrets of the oldest authors of the world."
+        },
+        {
+          "ur": "چھ سو بیالیس AD میں Caliph Omar نے اس تباہی کا حکم دیا۔",
+          "hi": "छह सौ बयालीस एडी में खलीफा उमर ने इस तबाही का हुक्म दिया।",
+          "en": "The Caliph Omar commanded this destruction in 642 AD."
+        },
+        {
+          "ur": "آگ نے ہزاروں سالوں کے لفظوں کو تباہ کر دیا۔",
+          "hi": "आग ने हज़ारों सालों के लफ़्ज़ों को तबाह कर दिया।",
+          "en": "The fire destroyed the words of thousands of years."
+        },
+        {
+          "ur": "کتابوں نے چھ مہینے تک heating دی۔",
+          "hi": "किताबों ने छह महीने तक हीटिंग दी।",
+          "en": "The books provided heating for six months."
+        },
+        {
+          "ur": "Julius Caesar اپنی civil war کے دوران Alexandria میں تھا۔",
+          "hi": "जूलियस सीज़र अपनी सिविल वॉर के दौरान अलेक्जेंड्रिया में था।",
+          "en": "Julius Caesar was at Alexandria during his civil war."
+        },
+        {
+          "ur": "اب سوچو: کیا Arab army نے جب شہر کو قبضہ کیا، تب Library of Alexandria موجود تھی؟",
+          "hi": "अब सोचो: क्या अरब फ़ौज ने जब शहर को कब्ज़ा किया, तब लाइब्रेरी ऑफ़ अलेक्जेंड्रिया मौजूद थी?",
+          "en": "Now think: did the Library of Alexandria exist when the Arab army captured the city?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "great_bath",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "great_bath",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-day-the-world-s-knowledge-burned",
+      "title_en": "The Day the World's Knowledge Burned",
+      "lines": [
+        {
+          "ur": "ایک civil war کے دوران فوجیوں نے کتابوں کا ایک storehouse جلا دیا۔",
+          "hi": "एक सिविल वॉर के दौरान फ़ौजियों ने किताबों का एक स्टोरहाउस जला दिया।",
+          "en": "Soldiers burned a storehouse of books during a civil war."
+        },
+        {
+          "ur": "آگ Roman جہازوں سے docks تک پھیل گئی۔",
+          "hi": "आग रोमन जहाज़ों से डॉक्स तक फैल गई।",
+          "en": "The flames spread from the Roman ships to the docks."
+        },
+        {
+          "ur": "آگ Library of Alexandria تک پہنچ گئی۔",
+          "hi": "आग लाइब्रेरी ऑफ़ अलेक्जेंड्रिया तक पहुंच गई।",
+          "en": "The fire reached the Library of Alexandria."
+        },
+        {
+          "ur": "گرمی نے Homeric poems کے scrolls کو اپنی چپیٹ میں لے لیا۔",
+          "hi": "गर्मी ने होमेरिक पोयम्स के स्क्रॉल्स को अपनी चपेट में ले लिया।",
+          "en": "The heat licked the scrolls of the Homeric poems."
+        },
+        {
+          "ur": "آگ نے چالیس ہزار scrolls تباہ کر دیے۔",
+          "hi": "आग ने चालीस हज़ार स्क्रॉल्स तबाह कर दिए।",
+          "en": "The fire destroyed 40,000 scrolls."
+        },
+        {
+          "ur": "Ptolemaic rulers کا سارا علم راکھ بن گیا۔",
+          "hi": "टॉलेमिक रूलर्स का सारा इल्म राख बन गया।",
+          "en": "The knowledge of the Ptolemaic rulers turned to ash."
+        },
+        {
+          "ur": "paper پر لکھے سارے راز آگ میں جل گئے۔",
+          "hi": "पेपर पर लिखे सारे राज़ आग में जल गए।",
+          "en": "The secrets on the paper were destroyed by the fire."
+        },
+        {
+          "ur": "Julius Caesar اپنی civil war کے دوران Alexandria میں تھا۔",
+          "hi": "जूलियस सीज़र अपनी सिविल वॉर के दौरान अलेक्जेंड्रिया में था।",
+          "en": "Julius Caesar was at Alexandria during his civil war."
+        },
+        {
+          "ur": "Ptolemy XIII Theos Philopator نے سمندر کے ذریعے Caesar کا راستہ روکنے کے لیے ایک fleet بھیجی۔",
+          "hi": "टॉलेमी थर्टीन थियोस फिलोपेटर ने समंदर के ज़रिए सीज़र का रास्ता रोकने के लिए एक फ़्लीट भेजी।",
+          "en": "Ptolemy XIII Theos Philopator sent a fleet to block Caesar's path by sea."
+        },
+        {
+          "ur": "Caesar نے اپنے فوجیوں کو order دیا کہ wharves پر کھڑے Roman جہازوں میں آگ لگا دیں۔",
+          "hi": "सीज़र ने अपने फ़ौजियों को ऑर्डर दिया कि वर्व्स पर खड़े रोमन जहाज़ों में आग लगा दें।",
+          "en": "Caesar ordered his soldiers to set fire to the Roman ships docked at the wharves."
+        },
+        {
+          "ur": "کیا پوری library اس آگ میں غائب ہو گئی؟",
+          "hi": "क्या पूरी लाइब्रेरी उस आग में ग़ायब हो गई?",
+          "en": "Did the entire library vanish in that fire?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
