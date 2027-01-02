@@ -7537,7 +7537,8 @@
         "about": "American industrialist (1892–1976)",
         "kind": "American industrialists",
         "readers": 140474,
-        "languages": 50
+        "languages": 50,
+        "refused": "2027-01-02"
       },
       {
         "title": "Muammar Gaddafi",
@@ -7663,7 +7664,8 @@
         "about": "Large twin-aisle airliner family",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 70605,
-        "languages": 76
+        "languages": 76,
+        "refused": "2027-01-02"
       },
       {
         "title": "Tesla, Inc.",
@@ -7792,7 +7794,8 @@
         "about": "American boxer (1923–1969)",
         "kind": "Companies based in Seattle",
         "readers": 55785,
-        "languages": 54
+        "languages": 54,
+        "refused": "2027-01-02"
       },
       {
         "title": "The Voice (American TV series)",
@@ -7814,7 +7817,8 @@
         "about": "American multinational automotive company",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 54418,
-        "languages": 83
+        "languages": 83,
+        "refused": "2027-01-02"
       },
       {
         "title": "Sony",
@@ -7880,7 +7884,8 @@
         "about": "Single-aisle airliner family",
         "kind": "Aircraft manufacturers of the United States",
         "readers": 49884,
-        "languages": 87
+        "languages": 87,
+        "refused": "2027-01-02"
       },
       {
         "title": "Scuderia Ferrari",
@@ -7910,7 +7915,8 @@
         "about": "American multinational e-commerce corporation",
         "kind": "Multinational companies headquartered in the United States",
         "readers": 47681,
-        "languages": 89
+        "languages": 89,
+        "refused": "2027-01-02"
       },
       {
         "title": "Starbucks",
@@ -7925,7 +7931,8 @@
         "about": "Italian luxury sports car manufacturer",
         "kind": "Car manufacturers of Italy",
         "readers": 46047,
-        "languages": 90
+        "languages": 90,
+        "refused": "2027-01-02"
       },
       {
         "title": "Toyota Corolla",
@@ -8140,7 +8147,8 @@
         "about": "Handheld game console",
         "kind": "Video game companies of Japan",
         "readers": 38791,
-        "languages": 66
+        "languages": 66,
+        "refused": "2027-01-02"
       },
       {
         "title": "Boeing B-17 Flying Fortress",
@@ -8176,7 +8184,8 @@
         "about": "German multinational conglomerate automotive manufacturer",
         "kind": "Multinational companies headquartered in Germany",
         "readers": 38066,
-        "languages": 68
+        "languages": 68,
+        "refused": "2027-01-02"
       },
       {
         "title": "Air India",
@@ -8198,7 +8207,8 @@
         "about": "American fast food restaurant chain",
         "kind": "Fast-food chains of the United States",
         "readers": 37334,
-        "languages": 105
+        "languages": 105,
+        "refused": "2027-01-02"
       },
       {
         "title": "Volkswagen Beetle",
@@ -8446,7 +8456,8 @@
         "about": "Japanese multinational electronics corporation",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 29673,
-        "languages": 77
+        "languages": 77,
+        "refused": "2027-01-02"
       },
       {
         "title": "Mercedes-Benz in Formula One",
@@ -8523,7 +8534,8 @@
         "about": "Japanese multinational automaker",
         "kind": "Multinational companies headquartered in Japan",
         "readers": 27475,
-        "languages": 79
+        "languages": 79,
+        "refused": "2027-01-02"
       },
       {
         "title": "Subaru",
@@ -8667,7 +8679,8 @@
         "about": "Chinese multinational electronics company",
         "kind": "Multinational companies headquartered in China",
         "readers": 24773,
-        "languages": 86
+        "languages": 86,
+        "refused": "2027-01-02"
       },
       {
         "title": "FedEx",
