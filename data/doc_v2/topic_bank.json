@@ -9868,7 +9868,8 @@
         "about": "American charitable organization",
         "kind": "Peninsulas",
         "readers": 79956,
-        "languages": 185
+        "languages": 185,
+        "refused": "2027-01-02"
       },
       {
         "title": "Curaçao",
@@ -9896,7 +9897,8 @@
         "about": "Second highest mountain on Earth",
         "kind": "Eight-thousanders",
         "readers": 63672,
-        "languages": 106
+        "languages": 106,
+        "refused": "2027-01-02"
       },
       {
         "title": "Mariana Trench",
@@ -9917,28 +9919,32 @@
         "about": "Largest ocean on Earth",
         "kind": "Extreme points of Earth",
         "readers": 57415,
-        "languages": 249
+        "languages": 249,
+        "refused": "2027-01-02"
       },
       {
         "title": "AMD",
         "about": "American multinational semiconductor company",
         "kind": "Exclusion zones",
         "readers": 52781,
-        "languages": 75
+        "languages": 75,
+        "refused": "2027-01-02"
       },
       {
         "title": "Lake Baikal",
         "about": "Freshwater rift lake in Russia",
         "kind": "Lakes of Russia",
         "readers": 51312,
-        "languages": 169
+        "languages": 169,
+        "refused": "2027-01-02"
       },
       {
         "title": "Mount Fuji",
         "about": "Volcano in Japan",
         "kind": "Active volcanoes",
         "readers": 49515,
-        "languages": 131
+        "languages": 131,
+        "refused": "2027-01-02"
       },
       {
         "title": "Carthage",
@@ -9952,7 +9958,8 @@
         "about": "Northernmost point on Earth",
         "kind": "Extreme points of Earth",
         "readers": 48406,
-        "languages": 156
+        "languages": 156,
+        "refused": "2027-01-02"
       },
       {
         "title": "Mount St. Helens",
@@ -9980,14 +9987,16 @@
         "about": "Shipping route across Central America",
         "kind": "Ship canals",
         "readers": 45202,
-        "languages": 154
+        "languages": 154,
+        "refused": "2027-01-02"
       },
       {
         "title": "Borneo",
         "about": "Island in Southeast Asia",
         "kind": "Oceanic trenches",
         "readers": 43375,
-        "languages": 132
+        "languages": 132,
+        "refused": "2027-01-02"
       },
       {
         "title": "Anchorage, Alaska",
@@ -10787,7 +10796,8 @@
         "about": "Natural pit or sinkhole that exposes groundwater underneath",
         "kind": "Caves of Mexico",
         "readers": 14596,
-        "languages": 42
+        "languages": 42,
+        "refused": "2027-01-02"
       },
       {
         "title": "Rainforest",
@@ -10879,7 +10889,8 @@
         "about": "Part of the Indian campaign of Alexander the Great",
         "kind": "Mountains of Pakistan",
         "readers": 12873,
-        "languages": 48
+        "languages": 48,
+        "refused": "2027-01-02"
       },
       {
         "title": "Clipperton Island",
