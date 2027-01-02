@@ -304,7 +304,8 @@
         "about": "Founding of the United States",
         "kind": "Trade routes",
         "readers": 49674,
-        "languages": 83
+        "languages": 83,
+        "refused": "2027-01-02"
       },
       {
         "title": "Austrian Empire",
@@ -377,7 +378,8 @@
         "about": "Egyptian stele with three versions of a 196 BC decree",
         "kind": "Archaeological sites in Egypt",
         "readers": 42618,
-        "languages": 98
+        "languages": 98,
+        "refused": "2027-01-02"
       },
       {
         "title": "First French Empire",
@@ -420,14 +422,16 @@
         "about": "Artificial sea-level waterway in Egypt",
         "kind": "Archaeological sites in Egypt",
         "readers": 39353,
-        "languages": 169
+        "languages": 169,
+        "refused": "2027-01-02"
       },
       {
         "title": "Forbidden City",
         "about": "Imperial palace complex in Beijing, China",
         "kind": "World Heritage Sites in China",
         "readers": 39279,
-        "languages": 100
+        "languages": 100,
+        "refused": "2027-01-02"
       },
       {
         "title": "Gallipoli campaign",
@@ -448,7 +452,8 @@
         "about": "Bell tower in Pisa, Italy",
         "kind": "World Heritage Sites in Italy",
         "readers": 37471,
-        "languages": 114
+        "languages": 114,
+        "refused": "2027-01-02"
       },
       {
         "title": "Carolingian Empire",
@@ -491,7 +496,8 @@
         "about": "Ancient lighthouse in Egypt",
         "kind": "Seven Wonders of the Ancient World",
         "readers": 35296,
-        "languages": 93
+        "languages": 93,
+        "refused": "2027-01-02"
       },
       {
         "title": "Cancer",
@@ -563,7 +569,8 @@
         "about": "Major river in Asia",
         "kind": "Bronze Age civilizations",
         "readers": 30692,
-        "languages": 170
+        "languages": 170,
+        "refused": "2027-01-02"
       },
       {
         "title": "Bangladesh Liberation War",
@@ -591,7 +598,8 @@
         "about": "Art museum in Paris, France",
         "kind": "Bronze Age civilizations",
         "readers": 29006,
-        "languages": 157
+        "languages": 157,
+        "refused": "2027-01-02"
       },
       {
         "title": "Code of Hammurabi",
@@ -1224,7 +1232,8 @@
         "about": "Second Pandava in the Indian epic Mahabharata",
         "kind": "Archaeological cultures of South Asia",
         "readers": 9097,
-        "languages": 45
+        "languages": 45,
+        "refused": "2027-01-02"
       },
       {
         "title": "Serbian Empire",
@@ -1337,7 +1346,8 @@
         "about": "1352–1576 kingdom in Bengal",
         "kind": "Former empires",
         "readers": 7259,
-        "languages": 31
+        "languages": 31,
+        "refused": "2027-01-02"
       },
       {
         "title": "Lucian",
@@ -1386,7 +1396,8 @@
         "about": "Caves near Dunhuang City, Gansu, China",
         "kind": "World Heritage Sites in China",
         "readers": 6876,
-        "languages": 64
+        "languages": 64,
+        "refused": "2027-01-02"
       },
       {
         "title": "Sardis",
@@ -1407,7 +1418,8 @@
         "about": "Ancient Sanskrit grammarian",
         "kind": "Archaeological cultures of South Asia",
         "readers": 6738,
-        "languages": 72
+        "languages": 72,
+        "refused": "2027-01-02"
       },
       {
         "title": "Mehrgarh",
