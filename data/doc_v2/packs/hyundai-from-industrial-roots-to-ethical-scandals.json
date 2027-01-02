@@ -1,0 +1,802 @@
+{
+  "id": "hyundai-from-industrial-roots-to-ethical-scandals",
+  "subject": "Hyundai Motor Company",
+  "category_slug": "business-billionaires",
+  "title_en": "Hyundai: From Industrial Roots to Ethical Scandals",
+  "summary_en": "The documentary traces Hyundai's evolution from its early manufacturing origins and global expansion into the aerospace and motorsport industries. It also exposes the company's dark history involving fuel economy fraud, safety vulnerabilities, and the use of child labor in its supply chain.",
+  "keywords": [
+    "Hyundai Motor Company",
+    "Hyundai Motor Company history",
+    "Hyundai Supernal flying taxis",
+    "Hyundai Kia fuel economy scandal",
+    "Hyundai child labor controversy",
+    "Hyundai Motorsport history",
+    "Chung Ju-yung Hyundai founder"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Hyundai Motor Company",
+      "url": "https://en.wikipedia.org/wiki/Hyundai_Motor_Company"
+    },
+    {
+      "id": "src1",
+      "title": "news.bbc.co.uk: BBC SPORT | Motorsport | World Rally | Hyundai to quit World Rally",
+      "url": "https://news.bbc.co.uk/sport2/hi/motorsport/world_rally/3117802.stm"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Children as young as twelve operated heavy machinery at parts suppliers.",
+      "quote": "Some of these children were as young as 12. They operated heavy machinery at the parts suppliers.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The Ulsan plant has an annual production capacity of 1.52 million vehicles.",
+      "quote": "an annual completed vehicle production capacity of 1.52 million units.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Hyundai wanted to develop its own car and hired George Turnbull.",
+      "quote": "When Hyundai wanted to develop its own car, it hired George Turnbull",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Turnbull hired five British car engineers to design the car.",
+      "quote": "He in turn hired five other top British car engineers",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They released the first South Korean car in 1975.",
+      "quote": "In 1975, the Pony, the first South Korean car, was released",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The prototype uses four propellers on booms and a tail like a plane.",
+      "quote": "four propellers fixed on booms that connect the wing to a \"Bronco tail\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A technology demonstrator is undergoing ground testing.",
+      "quote": "full-scale technology demonstrator was undergoing ground testing.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "They planned to return in 2006, but that return never happened.",
+      "quote": "planned to return in 2006, which did not happen.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The United States Environmental Protection Agency investigated the cars and found the numbers were inflated.",
+      "quote": "After an investigation in 2012, the United States Environmental Protection Agency (EPA) found...",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The cars used six miles per gallon more fuel than the numbers showed.",
+      "quote": "...inflated fuel economy numbers by as much as six miles per gallon.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Hyundai and Kia started a reimbursement program for the owners of the affected vehicles.",
+      "quote": "Hyundai and Kia started a reimbursement program for the owners of the affected vehicles.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In 2014, the US government issued the company three hundred and fifty million dollars in penalties.",
+      "quote": "In 2014, the company was issued $350 million in penalties by the US government.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The company agreed to pay three hundred and ninety-five million dollars to the vehicle owners.",
+      "quote": "...pay $395 million in 2013 to resolve claims from vehicle owners,",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The trend led to eight fatalities in the United States.",
+      "quote": "the trend has led to eight fatalities in the U.S.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The companies had to pay millions to settle a lawsuit.",
+      "quote": "pay about $200 million to settle a U.S. class-action lawsuit",
+      "sources": [
+        "wiki"
+      ],
+      "status": "estimate"
+    },
+    {
+      "claim": "A federal judge rejected the settlement.",
+      "quote": "The settlement, announced on 18 May 2023, was rejected by a federal judge.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "These refugees worked for subsidiaries like Hyundai Glovis and SMART.",
+      "quote": "These refugees worked for subsidiaries like Hyundai Glovis and SMART.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Price of Progress",
+      "lines": [
+        {
+          "ur": "صرف بارہ سال کے بچے parts کے suppliers پر heavy machinery چلا رہے تھے۔",
+          "hi": "सिर्फ़ बारह साल के बच्चे पार्ट्स के सप्लायर्स पर हैवी मशीनरी चला रहे थे।",
+          "en": "Children as young as twelve operated heavy machinery at parts suppliers."
+        },
+        {
+          "ur": "گاڑیوں کے parts کون بنا رہا تھا؟",
+          "hi": "गाड़ियों के पार्ट्स कौन बना रहा था?",
+          "en": "Who was building the parts for the cars?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The First Korean Car",
+      "lines": [
+        {
+          "ur": "اس کے اس Chung Se-yung انیس سو سڑسٹھ میں اس کے ساتھ جڑے تاکہ Hyundai Motor Company شروع کر سکیں۔",
+          "hi": "उसके भाई चंग सी-यंग उन्नीस सौ सड़सठ में उसके साथ जुड़े ताकि हुंडई मोटर कंपनी शुरू कर सकें।",
+          "en": "His brother Chung Se-yung joined him in 1967 to start the Hyundai Motor Company."
+        },
+        {
+          "ur": "انہوں نے Ford کی مدد سے انیس سو اڑسٹھ میں Cortina car رلیز کی۔",
+          "hi": "उन्होंने फोर्ड की मदद से उन्नीस सौ अड़सठ में कोर्टिना कार रिलीज़ की।",
+          "en": "They released the Cortina car in 1968 with the help of Ford."
+        },
+        {
+          "ur": "Hyundai اپنی خود کی car بنانا چاہتا تھا اور انہوں نے George Turnbull کو hire کیا۔",
+          "hi": "हुंडई अपनी ख़ुद की कार बनाना चाहता था और उन्होंने जॉर्ज टर्नबुल को हायर किया।",
+          "en": "Hyundai wanted to develop its own car and hired George Turnbull."
+        },
+        {
+          "ur": "Turnbull نے car design کرنے کے لیے پانچ British car engineers کو hire کیا۔",
+          "hi": "टर्नबुल ने कार डिज़ाइन करने के लिए पाँच ब्रिटिश कार इंजीनियर्स को हायर किया।",
+          "en": "Turnbull hired five British car engineers to design the car."
+        },
+        {
+          "ur": "انہوں نے انیس سو پچہتر میں پہلی South Korean car رلیز کی۔",
+          "hi": "उन्होंने उन्नीस सौ पचहत्तर में पहली साउथ कोरियन कार रिलीज़ की।",
+          "en": "They released the first South Korean car in 1975."
+        },
+        {
+          "ur": "car Ecuador کو export ہونے لگی۔",
+          "hi": "कार इक्वाडोर को एक्सपोर्ट होने लगी।",
+          "en": "The car began exporting to Ecuador."
+        },
+        {
+          "ur": "انیس سو چوراسی میں Pony Canada میں سب سے زیادہ بکنے والی car بن گئی۔",
+          "hi": "उन्नीस सौ चौरासी में पोनी कनाडा में सबसे ज़्यादा बिकने वाली कार बन गई।",
+          "en": "The Pony became the top-selling car in Canada in 1984."
+        },
+        {
+          "ur": "Hyundai انیس سو بیاسی میں British market میں آئی اور دو ہزار نو سو ترانوے cars بیچیں۔",
+          "hi": "हुंडई उन्नीस सौ बयासी में ब्रिटिश बाज़ार में आई और दो हज़ार नौ सौ तिरानवे कार्स बेचीं।",
+          "en": "Hyundai entered the British market in 1982 and sold 2,993 cars."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              35.54489,
+              129.372108
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Hyundai Motor Company",
+                "lat": 35.54489,
+                "lon": 129.372108,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "Taking to the Sky",
+      "lines": [
+        {
+          "ur": "دو ہزار بیس میں، Hyundai Motor Company نے Supernal نام کی ایک company بنائی۔",
+          "hi": "दो हज़ार बीस में, हुंडई मोटर कंपनी ने सुपर्नल नाम की एक कंपनी बनाई।",
+          "en": "In 2020, the Hyundai Motor Company established a company called Supernal."
+        },
+        {
+          "ur": "Supernal نام کا مطلب ہے Best Quality اور Heavenly۔",
+          "hi": "सुपर्नल नाम का मतलब है बेस्ट क्वालिटी और हेवनली।",
+          "en": "The name Supernal means Best Quality and Heavenly."
+        },
+        {
+          "ur": "Supernal نے دو ہزار تئیس میں Washington، D.C. میں اپنا headquarters بنایا۔",
+          "hi": "सुपर्नल ने दो हज़ार तेईस में वाशिंगटन, डी.सी. में अपना हेडक्वार्टर्स बनाया।",
+          "en": "Supernal established its headquarters in Washington, D.C. in 2023."
+        },
+        {
+          "ur": "یہ company urban air mobility پر focus کرتی ہے۔",
+          "hi": "ये कंपनी अर्बन एयर मोबिलिटी पर फोकस करती है।",
+          "en": "This company focuses on urban air mobility."
+        },
+        {
+          "ur": "دو ہزار تئیس میں، Hyundai نے United States میں ایک plant بنانے کے plans announce کیے تاکہ flying taxis بنا سکیں۔",
+          "hi": "दो हज़ार तेईस में, हुंडई ने यूनाइटेड स्टेट्स में एक प्लांट बनाने के प्लान्स अनाउंस किए ताकि फ्लाइंग टैक्सिस बना सकें।",
+          "en": "In 2023, Hyundai announced plans to build a plant in the United States to produce flying taxis."
+        },
+        {
+          "ur": "Prototype میں booms پر چار propellers ہیں اور ایک tail ہے جو plane جیسی ہے۔",
+          "hi": "प्रोटोटाइप में बूम्स पर चार प्रोपेलर्स हैं और एक टेल है जो प्लेन जैसी है।",
+          "en": "The prototype uses four propellers on booms and a tail like a plane."
+        },
+        {
+          "ur": "ایک technology demonstrator کی زمین پر testing ہو رہی ہے۔",
+          "hi": "एक टेक्नोलॉजी डेमोंस्ट्रेटर की ज़मीन पर टेस्टिंग हो रही है।",
+          "en": "A technology demonstrator is undergoing ground testing."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Rally Road",
+      "lines": [
+        {
+          "ur": "Team نے دو ہزار دو season کے لیے Juha Kankkunen کو hire کیا، جو چار-time world champion تھے۔",
+          "hi": "टीम ने दो हज़ार दो सीजन के लिए जुहा कंककुनेन को हायर किया, जो चार-टाइम वर्ल्ड चैंपियन थे।",
+          "en": "The team hired Juha Kankkunen, a four-time world champion, for the 2002 season."
+        },
+        {
+          "ur": "Korea نے دو ہزار دس میں اپنا پہلا Grand Prix host کیا۔",
+          "hi": "कोरिया ने दो हज़ार दस में अपना पहला ग्रैंड प्रिक्स होस्ट किया।",
+          "en": "Korea hosted its first Grand Prix in 2010."
+        },
+        {
+          "ur": "ان کا plan تھا کہ وہ دو ہزار چھ میں واپس آئیں گے، لیکن وہ کبھی نہیں ہوا۔",
+          "hi": "उनका प्लान था कि वो दो हज़ार छह में वापस आएंगे, लेकिन वो कभी नहीं हुआ।",
+          "en": "They planned to return in 2006, but that return never happened."
+        },
+        {
+          "ur": "دو ہزار چھ میں، Hyundai نے Formula One championship میں گھسنے کا plan بنایا تھا۔",
+          "hi": "दो हज़ार छह में, हुंडई ने फॉर्मूला वन चैंपियनशिप में घुसने का प्लान बनाया था।",
+          "en": "In 2006, Hyundai planned to enter the Formula One championship."
+        },
+        {
+          "ur": "Hyundai دو ہزار چودہ میں واپس series میں آئے۔",
+          "hi": "हुंडई दो हज़ार चौदह में वापस सीरीज में आए।",
+          "en": "Hyundai returned to the series in 2014."
+        },
+        {
+          "ur": "Hyundai Motorsport کی foundation دو ہزار بارہ میں Alzenau میں ہوئی تھی۔",
+          "hi": "हुंडई मोटरस्पोर्ट की फाउंडेशन दो हज़ार बारह में अल्ज़ेनाउ में हुई थी।",
+          "en": "Hyundai Motorsport was founded in Alzenau in 2012."
+        },
+        {
+          "ur": "Company کے پاس Kia Corporation کے تینتیس percent ہسیداری ہے۔",
+          "hi": "कंपनी के पास किया कॉरपोरेशन के तैंतीस परसेंट हिस्सेदारी है।",
+          "en": "The company owns thirty-three percent of Kia Corporation."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "globe",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 3,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Fuel Deception",
+      "lines": [
+        {
+          "ur": "Hyundai اور Kia نے ایسی cars بیچیں جن کے fuel economy کے numbers بڑھا-چڑھا کر دکھائے گئے تھے۔",
+          "hi": "हुंडई और किया ने ऐसी कार्स बेचीं जिनके फ़्यूल इकोनॉमी के नंबरों बढ़ा-चढ़ाकर दिखाए गए थे।",
+          "en": "Hyundai and Kia sold cars with fuel economy numbers that were inflated."
+        },
+        {
+          "ur": "United States Environmental Protection Agency نے cars کی جانچ کی اور پایا کہ numbers بڑھا-چڑھا کر دکھائے گئے تھے۔",
+          "hi": "यूनाइटेड स्टेट्स एनवायरनमेंटल प्रोटेक्शन एजेंसी ने कार्स की जांच की और पाया कि नंबरों बढ़ा-चढ़ाकर दिखाए गए थे।",
+          "en": "The United States Environmental Protection Agency investigated the cars and found the numbers were inflated."
+        },
+        {
+          "ur": "Cars میں numbers کے مقابلے چھ miles per gallon زیادہ fuel use ہو رہا تھا۔",
+          "hi": "कार्स में नंबरों के मुकाबले छह माइल्स पर गैलन ज़्यादा फ़्यूल यूज़ हो रहा था।",
+          "en": "The cars used six miles per gallon more fuel than the numbers showed."
+        },
+        {
+          "ur": "Hyundai اور Kia نے ان vehicles کے owners کے لیے ایک reimbursement program شروع کیا جو اس سے پربھاوت ہوئے تھے۔",
+          "hi": "हुंडई और किया ने उन व्हीकल्स के ओनर्स के लिए एक रीइम्बर्समेंट प्रोग्राम शुरू किया जो इससे प्रभावित हुए थे।",
+          "en": "Hyundai and Kia started a reimbursement program for the owners of the affected vehicles."
+        },
+        {
+          "ur": "دو ہزار چودہ میں، US government نے company پر پینتیس کروڑ ڈالر کا جرمانہ لگایا۔",
+          "hi": "दो हज़ार चौदह में, यूएस गवर्नमेंट ने कंपनी पर पैंतीस करोड़ डॉलर का जुर्माना लगाया।",
+          "en": "In 2014, the US government issued the company three hundred and fifty million dollars in penalties."
+        },
+        {
+          "ur": "Company نے vehicle owners کو انتالیس کروڑ پچاس لاکھ ڈالر دینے پر راجی ہو گئی۔",
+          "hi": "कंपनी ने व्हीकल ओनर्स को उनतालीस करोड़ पचास लाख डॉलर देने पर राजी हो गई।",
+          "en": "The company agreed to pay three hundred and ninety-five million dollars to the vehicle owners."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1975",
+                "label": "First Korean Car"
+              },
+              {
+                "when": "2006",
+                "label": "Planned Return Failed"
+              },
+              {
+                "when": "2014",
+                "label": "Government Penalty Issued"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "modern_city",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Digital Keyhole",
+      "lines": [
+        {
+          "ur": "TikTok پر ایک video Post کی گئی۔",
+          "hi": "टिकटॉक पर एक वीडियो पोस्ट की गई।",
+          "en": "A video was posted on TikTok."
+        },
+        {
+          "ur": "اس process سے گاڑیاں صحیح سے سٹارٹ ہو جاتی ہیں۔",
+          "hi": "इस प्रोसेस से गाड़ियां सही से स्टार्ट हो जाती हैं।",
+          "en": "This process successfully starts the cars."
+        },
+        {
+          "ur": "اس action نے گاڑیوں کے engines چالو کر دیے۔",
+          "hi": "इस एक्शन ने गाड़ियों के इंजन चालू कर दिए।",
+          "en": "This action started the engines of the cars."
+        },
+        {
+          "ur": "اس vulnerability نے دو ہزار سولہ سے دو ہزار اکیس کے بیچ بنی Hyundai اور Kia models کو اثر میں ڈال دیا۔",
+          "hi": "इस वल्नरेबिलिटी ने दो हज़ार सोलह से दो हज़ार इक्कीस के बीच बनी हुंडई और किया मॉडल्स को असर में डाल दिया।",
+          "en": "The vulnerability affected Hyundai and Kia models manufactured from 2016 to 2021."
+        },
+        {
+          "ur": "اس trend کی وجہ سے United States میں آٹھ لوگوں کی موت ہو گئی۔",
+          "hi": "इस ट्रेंड की वजह से यूनाइटेड स्टेट्स में आठ लोगों की मौत हो गई।",
+          "en": "The trend led to eight fatalities in the United States."
+        },
+        {
+          "ur": "companies کو lawsuit سیٹل کرنے کے لیے millions دینے پڑے۔",
+          "hi": "कंपनियों को लॉसूट सेटल करने के लिए मिलियंस देने पड़े।",
+          "en": "The companies had to pay millions to settle a lawsuit."
+        },
+        {
+          "ur": "ایک federal judge نے settlement کو رجیکٹ کر دیا۔",
+          "hi": "एक फेडरल जज ने सेटलमेंट को रिजेक्ट कर दिया।",
+          "en": "A federal judge rejected the settlement."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "modern_city",
+          "cam": 5,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 5,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Hidden Cost",
+      "lines": [
+        {
+          "ur": "جولائی دو ہزار بائیس میں ایک Reuters report آئی۔",
+          "hi": "जुलाई दो हज़ार बाईस में एक रूटर्स रिपोर्ट आई।",
+          "en": "A Reuters report came out in July 2022."
+        },
+        {
+          "ur": "اس میں دکھایا گیا کہ Hyundai اور U.S. میں اس کے parts کے suppliers نے بچوں سے کام لیا۔",
+          "hi": "उसमें दिखाया गया कि हुंडई और यू.एस. में उसके पार्ट्स के सप्लायर्स ने बच्चों से काम लिया।",
+          "en": "It showed that Hyundai and its parts suppliers in the U.S. used child labor."
+        },
+        {
+          "ur": "ان میں سے کچھ بچے تو صرف بارہ سال کے تھے۔",
+          "hi": "इनमें से कुछ बच्चे तो सिर्फ़ बारह साल के थे।",
+          "en": "Some of these children were as young as 12."
+        },
+        {
+          "ur": "companies نے ان underage workers کو ڈھونڈنے کے لیے temporary work agencies کا use کیا۔",
+          "hi": "कंपनियों ने इन अंडरएज वर्कर्स को ढूंढने के लिए टेम्परेरी वर्क एजेंसीज़ का यूज़ किया।",
+          "en": "The companies used temporary work agencies to find these underage workers."
+        },
+        {
+          "ur": "SL اور Hwashin سمیت suppliers نے ان minors کو کام پر رکھا۔",
+          "hi": "एसएल और ह्वशिन समेत सप्लायर्स ने इन माइनर्स को काम पर रखा।",
+          "en": "Suppliers including SL and Hwashin hired these minors."
+        },
+        {
+          "ur": "ایجینسیوں نے labor gap کو بھرنے کے لیے Central America سے refugees کو recruit کیا۔",
+          "hi": "एजेंसियों ने लेबर गैप को भरने के लिए सेंट्रल अमेरिका से रिफ्यूजीज को रिक्रूट किया।",
+          "en": "The agencies recruited refugees from Central America to fill the labor gap."
+        },
+        {
+          "ur": "یہ refugees Hyundai Glovis اور SMART جیسی subsidiaries کے لیے کام کرتے تھے۔",
+          "hi": "ये रिफ्यूजीज हुंडई ग्लोविस और स्मार्ट जैसी सबसिडियरीज के लिए काम करते थे।",
+          "en": "These refugees worked for subsidiaries like Hyundai Glovis and SMART."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 6,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-secret-vulnerability-in-your-car",
+      "title_en": "The Secret Vulnerability in Your Car",
+      "lines": [
+        {
+          "ur": "ایک process کاروں کے engines شروع کرتا ہے۔",
+          "hi": "एक प्रोसेस कारों के इंजन शुरू करता है।",
+          "en": "A process starts the engines of the cars."
+        },
+        {
+          "ur": "اس vulnerability کی وجہ سے دو ہزار سولہ سے دو ہزار اکیس تک بنی Hyundai اور Kia کی models پر اثر پڑا۔",
+          "hi": "इस वल्नरेबिलिटी की वजह से दो हज़ार सोलह से दो हज़ार इक्कीस तक बनी हुंडई और किया की मॉडल्स पर असर पड़ा।",
+          "en": "The vulnerability affected Hyundai and Kia models manufactured from 2016 to 2021."
+        },
+        {
+          "ur": "اس trend کی وجہ سے United States میں آٹھ لوگوں کی موت ہو گئی۔",
+          "hi": "इस ट्रेंड की वजह से यूनाइटेड स्टेट्स में आठ लोगों की मौत हो गई।",
+          "en": "The trend led to eight fatalities in the United States."
+        },
+        {
+          "ur": "United States Environmental Protection Agency نے ان کاروں کی investigation کی۔",
+          "hi": "यूनाइटेड स्टेट्स एनवायरनमेंटल प्रोटेक्शन एजेंसी ने इन कारों की इन्वेस्टिगेशन की।",
+          "en": "The United States Environmental Protection Agency investigated the cars."
+        },
+        {
+          "ur": "انہیں پتا چلا کہ fuel economy کے numbers کو چھ miles per gallon تک بڑھا-چڑھا کر دکھایا گیا تھا۔",
+          "hi": "उन्हें पता चला कि फ़्यूल इकोनॉमी के नंबरों को छह माइल्स पर गैलन तक बढ़ा-चढ़ाकर दिखाया गया था।",
+          "en": "They found the fuel economy numbers were inflated by six miles per gallon."
+        },
+        {
+          "ur": "US government نے company پر پینتیس کروڑ ڈالر کا جرمانہ لگایا۔",
+          "hi": "यूएस गवर्नमेंट ने कंपनी पर पैंतीस करोड़ डॉलर का जुर्माना लगाया।",
+          "en": "The US government issued the company three hundred and fifty million dollars in penalties."
+        },
+        {
+          "ur": "Hyundai اور Kia نے ایسی کاریں بیچیں جن کے fuel economy کے numbers بڑھا-چڑھا کر دکھائے گئے تھے۔",
+          "hi": "हुंडई और किया ने ऐसी कारें बेचीं जिनके फ़्यूल इकोनॉमी के नंबरों बढ़ा-चढ़ाकर दिखाए गए थे।",
+          "en": "Hyundai and Kia sold cars with fuel economy numbers that were inflated."
+        },
+        {
+          "ur": "Company نے گاڑی کے مالکوں کو انتالیس کروڑ پچاس لاکھ ڈالر دینے پر راجی ہو گئی۔",
+          "hi": "कंपनी ने गाड़ी के मालिकों को उनतालीस करोड़ पचास लाख डॉलर देने पर राजी हो गई।",
+          "en": "The company agreed to pay three hundred and ninety-five million dollars to the vehicle owners."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              35.54489,
+              129.372108
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Hyundai Motor Company",
+                "lat": 35.54489,
+                "lon": 129.372108,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "factory",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "modern_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-hidden-cost-of-your-new-car",
+      "title_en": "The Hidden Cost of Your New Car",
+      "lines": [
+        {
+          "ur": "Central America کے refugees کو factories میں workers کی کمی پوری کرنے کے لیے بھرتی کیا گیا۔",
+          "hi": "सेंट्रल अमेरिका के रिफ्यूजीज को फैक्ट्रीज़ में वर्कर्स की कमी पूरी करने के लिए भर्ती किया गया।",
+          "en": "Refugees from Central America were recruited to fill labor gaps in factories."
+        },
+        {
+          "ur": "یہ refugees Hyundai Glovis اور SMART جیسی subsidiaries کے لیے کام کرتے تھے۔",
+          "hi": "ये रिफ्यूजीज हुंडई ग्लोविस और स्मार्ट जैसी सबसिडियरीज के लिए काम करते थे।",
+          "en": "These refugees worked for subsidiaries like Hyundai Glovis and SMART."
+        },
+        {
+          "ur": "Temporary work agencies کو یہ underage بچے مل گئے۔",
+          "hi": "टेम्परेरी वर्क एजेंसीज़ को ये अंडरएज बच्चे मिल गए।",
+          "en": "Temporary work agencies found these underage workers."
+        },
+        {
+          "ur": "Hyundai اور Kia کے suppliers نے ان minors کو کام پر رکھا۔",
+          "hi": "हुंडई और किया के सप्लायर्स ने इन माइनर्स को काम पर रखा।",
+          "en": "Suppliers for Hyundai and Kia hired these minors."
+        },
+        {
+          "ur": "ان میں سے کچھ بچے تو صرف بارہ سال کے تھے۔",
+          "hi": "इनमें से कुछ बच्चे तो सिर्फ़ बारह साल के थे।",
+          "en": "Some of these children were as young as 12."
+        },
+        {
+          "ur": "وہ parts suppliers پر بھاری مشینیں چلاتے تھے۔",
+          "hi": "वो पार्ट्स सप्लायर्स पर भारी मशीनें चलाते थे।",
+          "en": "They operated heavy machinery at parts suppliers."
+        },
+        {
+          "ur": "Reuters کی report نے دکھایا کہ یہ سب United States میں ہوا۔",
+          "hi": "रूटर्स की रिपोर्ट ने दिखाया कि ये सब यूनाइटेड स्टेट्स में हुआ।",
+          "en": "The Reuters report showed this happened in the United States."
+        },
+        {
+          "ur": "companies کو lawsuit ختم کرنے کے لیے millions دینے پڑے۔",
+          "hi": "कंपनियों को लॉसूट ख़त्म करने के लिए मिलियंस देने पड़े।",
+          "en": "The companies had to pay millions to settle a lawsuit."
+        },
+        {
+          "ur": "جولائی دو ہزار بائیس میں ایک Reuters report آئی۔",
+          "hi": "जुलाई दो हज़ार बाईस में एक रूटर्स रिपोर्ट आई।",
+          "en": "A Reuters report came out in July 2022."
+        },
+        {
+          "ur": "Hyundai اور Kia نے ایسی cars بیچیں جن کے fuel economy کے numbers بڑھا-چڑھا کر دکھائے گئے تھے۔",
+          "hi": "हुंडई और किया ने ऐसी कार्स बेचीं जिनके फ़्यूल इकोनॉमी के नंबरों बढ़ा-चढ़ाकर दिखाए गए थे।",
+          "en": "Hyundai and Kia sold cars with fuel economy numbers that were inflated."
+        },
+        {
+          "ur": "گاڑیوں کے parts کون بنا رہا تھا؟",
+          "hi": "गाड़ियों के पार्ट्स कौन बना रहा था?",
+          "en": "Who was building the parts for the cars?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "factory",
+          "cam": 9,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "factory",
+          "cam": 10,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 3,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
