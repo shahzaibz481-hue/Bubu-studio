@@ -5211,7 +5211,7 @@
     "approved_at": "2026-12-30T03:06:59.559951+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2026-12-30T03:07:32.066351+00:00",
-    "updated_at": "2027-01-02T19:08:15.048901+00:00",
+    "updated_at": "2027-01-02T19:08:17.035088+00:00",
     "history": [
       {
         "at": "2026-12-30T08:21:46.195051+00:00",
@@ -5245,17 +5245,21 @@
         "at": "2027-01-02T19:08:15.048891+00:00",
         "old_title": "वो दो लाख डॉलर ले कर उड़ते जहाज़ से कूदा, और हमेशा के लिए ग़ायब हो गया! | D. B. Cooper | True Story",
         "views": 9
+      },
+      {
+        "at": "2027-01-02T19:08:17.035102+00:00"
       }
     ],
     "post_id": "a153295f-645e-4da8-8e2d-3e0dfcc9ad18",
     "audience_checked": true,
     "finished": true,
-    "localized": true,
-    "listed": true,
+    "localized": false,
+    "listed": false,
     "seen_public": true,
     "first_style": "hindi",
     "retitled": true,
-    "edit": true
+    "edit": false,
+    "edit_error": ""
   },
   {
     "key": "doc2-20261229-mystery-unso-a46eef17-short-01|tiktok",
