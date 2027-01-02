@@ -1298,7 +1298,11 @@
         "comments": 0
       }
     },
-    "doc2-20261231-business-bil-170d9266-short-01|tiktok": {},
+    "doc2-20261231-business-bil-170d9266-short-01|tiktok": {
+      "6": {
+        "views": 1
+      }
+    },
     "doc2-20261231-business-bil-170d9266-short-01|facebook": {
       "6": {
         "views": 47,
@@ -1501,7 +1505,7 @@
     "2027-01-02": {
       "youtube": {
         "videos": 21,
-        "views": 281,
+        "views": 283,
         "likes": 6,
         "comments": 0,
         "shares": 2,
@@ -1510,7 +1514,7 @@
       },
       "tiktok": {
         "videos": 55,
-        "views": 1425,
+        "views": 1426,
         "likes": 23,
         "comments": 0,
         "shares": 4,
@@ -1528,11 +1532,11 @@
       },
       "facebook": {
         "videos": 19,
-        "views": 714,
+        "views": 716,
         "likes": 1,
         "comments": 7,
         "shares": null,
-        "watch_minutes": 45.4,
+        "watch_minutes": 45.5,
         "followers": 1020
       }
     }
