@@ -20,7 +20,7 @@ from documentary_v2.standards import YOUTUBE_NAME
 WEEKLY_QUOTAS: dict[str, dict[str, Any]] = {
     "youtube_long": {"per_week": 7, "aspect": "16:9", "resolution": "1920x1080"},
     "youtube_shorts": {"per_week": 14, "aspect": "9:16", "resolution": "1080x1920"},
-    "tiktok": {"per_day": 8, "per_week": 56, "min_spacing_hours": 1.5, "aspect": "9:16"},
+    "tiktok": {"per_day": 2, "per_week": 14, "min_spacing_hours": 6.0, "aspect": "9:16"},
     "instagram": {"preserve_existing_quota": True, "aspect": "9:16"},
     "facebook": {"preserve_existing_quota": True, "aspect": "16:9 / 9:16"},
 }
@@ -99,7 +99,7 @@ def hindi_hook(said: str, name: str, room: int) -> str:
     """A Short's title: as many whole sentences of its Hindi opening line as fit, then the English name. Empty when not even the first sentence fits."""
     ends = [m.end() for m in re.finditer(r"[।?!](?=\s|$)", said)] or ([len(said)] if said else []); fit = [t for e in ends if len(t := f"{said[:e].rstrip(' ।')} | {name}") <= room]; return fit[-1] if fit else ""
 
-EASY = ("Kya aap ko yeh pehle se pata tha?", "Is kahani ka kaun sa hissa sab se ajeeb laga?", "Aap yeh kis shehar se dekh rahe hain?")          # for films and parts whose narration asks the viewer nothing
+EASY = ("Aap ke khayal mein is qisse ka asli zimmedar kaun tha?", "Agar aap is waqt wahan hote, to kya faisla karte?", "Is kahani par aap ko yaqeen hota hai ya koi cheez chhupai gayi hai?", "Part 2 mein kaun sa angle sab se pehle dekhein?")          # for films and parts whose narration asks the viewer nothing
 
 
 def _hashtags(limit: int, *items: str) -> str:
@@ -131,16 +131,24 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     easy = f"{asked or EASY[(part[0] or len(topic_title)) % len(EASY)]} Comment mein batao."          # an open question: Facebook shows posts less that ask for a set word
     lim = limits or seo_learning.rules(); yl, tt, ig, fb = lim["youtube"], lim["tiktok"], lim["instagram"], lim["facebook"]; top = yl["title"]; opens = opening if opening and (any(w in _words(opening) for w in _words(subject) if len(w) > 3 and w not in STOP)) else ""
     about_it = topic_title if named else f"{topic_title} | {subject}"      # the subject is always in the title
-    long_titles = {"search": _fit(top, *([] if named else [f"{topic_title} | {subject} Urdu Hindi Documentary", f"{topic_title} | {subject} Urdu Documentary"]), f"{topic_title} | Urdu Hindi Documentary", f"{topic_title} | Urdu Documentary", topic_title), "plain": _fit(top, about_it, topic_title), "question": _fit(top, *([f"{opening} | {subject} Urdu Documentary", f"{opening} | {subject}"] if opening else []), *([opens] if opens else []), f"{topic_title} | Urdu Hindi Documentary", topic_title)}
-    short_titles = {"search": _fit(top, *([] if named else [f"{topic_title} | {subject} #Shorts"]), f"{topic_title} #Shorts", f"{topic_title[:top - 9]} #Shorts"), "plain": _fit(top, about_it, topic_title), "question": _fit(top, *([f"{opening} | {subject} #Shorts", f"{opening} | {subject}"] if opening else []), f"{topic_title} #Shorts", topic_title)}
-    if mode == "short" and (hindi := hindi_hook(native[1] if len(native) > 1 else "", topic_title if named else subject, top)): short_titles["hindi"] = hindi
     # Of 226 videos of channels like ours, those that said "true story" were hits 70 times in 100, the others 45 (Shorts 69 and 36; December 2026). Only films about something that happened to people say it.
-    true = (" True Story | Urdu Hindi Documentary", " True Story Urdu Hindi") if re.search(r"Real Stor|Myster|Business|Histor", category_title) else ()
-    if mode == "short" and true and "hindi" in short_titles and len(short_titles["hindi"]) + 13 <= top: short_titles["hindi"] += " | True Story"
-    if mode == "main":          # the film's own Hindi title when it has one, else its first Hindi sentence; the English name stays behind it, because people search for that
-        name_en = topic_title.split(":")[0] if named else subject; name_en = subject if len(subject) > len(name_en) or len(name_en) > 30 else name_en
-        if hindi := (_fit(top, *(f"{title_hi} | {name_en}{x}" for x in (*true, " Urdu Hindi Documentary", " Documentary", ""))) if title_hi else hindi_hook(native[1] if len(native) > 1 else "", name_en, top)): long_titles["hindi"] = hindi
-    style = style if style in (short_titles if mode == "short" else long_titles) and (opening or style != "question") else "search"; long_title, short_title = long_titles.get(style, long_titles["search"]), short_titles.get(style, short_titles["search"])
+    true_tag = " | True Story" if re.search(r"Real Stor|Myster|Business|Histor", category_title) else ""
+    long_titles = {
+        "search": _fit(top, *([] if named else [f"{topic_title} | {subject}{true_tag} Urdu Documentary", f"{topic_title} | {subject}{true_tag}", f"{topic_title} | {subject}"]), f"{topic_title}{true_tag} | Urdu Documentary", f"{topic_title}{true_tag}", topic_title),
+        "plain": _fit(top, f"{about_it}{true_tag}" if true_tag else about_it, about_it, topic_title),
+        "question": _fit(top, *([f"{opening} | {subject}{true_tag}", f"{opening} | {subject}"] if opening else []), *([f"{opens}{true_tag}", opens] if opens else []), f"{topic_title}{true_tag}", topic_title),
+        "roman": _fit(top, *([f"{roman} | {subject}{true_tag}", f"{roman} | {subject}"] if roman else []), *([f"{opening} | {subject}{true_tag}", f"{opening} | {subject}"] if opening else []), f"{about_it}{true_tag}" if true_tag else about_it, topic_title),
+    }
+    short_titles = {
+        "search": _fit(top, *([] if named else [f"{topic_title} | {subject}{true_tag}", f"{topic_title} | {subject}"]), f"{topic_title}{true_tag}", topic_title),
+        "plain": _fit(top, f"{about_it}{true_tag}" if true_tag else about_it, about_it, topic_title),
+        "question": _fit(top, *([f"{opening} | {subject}{true_tag}", f"{opening} | {subject}"] if opening else []), *([f"{opens}{true_tag}", opens] if opens else []), f"{topic_title}{true_tag}", topic_title),
+        "roman": _fit(top, *([f"{roman} | {subject}{true_tag}", f"{roman} | {subject}"] if roman else []), *([f"{opening} | {subject}{true_tag}", f"{opening} | {subject}"] if opening else []), f"{about_it}{true_tag}" if true_tag else about_it, topic_title),
+    }
+    pool = short_titles if mode == "short" else long_titles
+    if style == "search" and (roman or opening): style = "roman"
+    style = style if style in pool and (opening or style != "question") and (roman or opening or style != "roman") else ("roman" if (roman or opening) else "search")
+    long_title, short_title = long_titles.get(style, long_titles["search"]), short_titles.get(style, short_titles["search"])
     tags = _tags([subject, f"{subject} documentary", f"{subject} urdu", f"{subject} hindi", *found, *kw, "Urdu documentary", "documentary in Urdu", category_title], yl["tags"])
     body = lambda room, *blocks: _blocks(room, [b for b in blocks if b]); social = lambda x, *letters: body(x["caption"], f"{roman} | {lead}" if roman else lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", *letters, f"{easy if roman else ask}\n{follow}", tag(x["hashtags"], word(subject), "#documentary", "#urdu", "#hindi"))
     # TikTok had marked all 18 posts as English, although the voice is Urdu, and it recommends by language: its captions became everyday Urdu in English letters. Of the first seven none
@@ -150,7 +158,7 @@ def build_platform_seo(topic_title: str, category_title: str, hook: str, summary
     out = {
         "youtube": {"title": long_title, "titles": long_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", (summary, 2), (own, 1), note, "Chapters\n" + marks if marks else "", f"{ask}", f"Sources\n{src}", tag(yl["hashtags"], word(subject), "#UrduDocumentary", "#Documentary")), "tags": tags, "schedule": when("youtube")},
         "youtube_shorts": {"title": short_title, "titles": short_titles, "description": body(yl["description"] - 80, f"{hook}\n{about}", ask, (own, 1), note, f"Sources\n{src}", tag(min(4, yl["hashtags"]), "#Shorts", word(subject), "#UrduDocumentary")), "tags": tags, "aspect_ratio": "9:16", "schedule": when("youtube_shorts")},
-        "tiktok": {"caption": body(tt["caption"], f"{roman} | {lead}", "Poori kahani Urdu / Hindi mein, sirf asli facts.", f"{easy}\n{more}", tag(tt["hashtags"], word(subject), "#documentary", "#urdu", "#hindi")) if roman and tiktok != "english" else body(tt["caption"], lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", f"{ask}\n{follow}", tag(tt["hashtags"], word(subject), "#documentary", "#urdu", "#hindi")), "min_spacing_hours": 1.5, "daily_target": 8, "aspect_ratio": "9:16", "schedule": when("tiktok")},
+        "tiktok": {"caption": body(tt["caption"], f"{roman} | {lead}", "Poori kahani Urdu / Hindi mein, sirf asli facts.", f"{easy}\n{more}", tag(tt["hashtags"], "#documentary", "#truestory", "#urdu", "#history", word(subject))) if roman and tiktok != "english" else body(tt["caption"], lead, f"{hook}\n{subject} documentary in Urdu / Hindi.", f"{ask}\n{follow}", tag(tt["hashtags"], "#documentary", "#truestory", "#urdu", "#history", word(subject))), "min_spacing_hours": 6.0, "daily_target": 2, "aspect_ratio": "9:16", "schedule": when("tiktok")},
         "instagram": {"caption": social(ig, (own, 1)), "aspect_ratio": "9:16", "schedule": when("instagram")},
         "facebook": {"title": name[:fb["title"]], "caption": body(fb["caption"], roman, f"{hook}\n{about}", (summary, 2), easy if roman else ask, (own, 1), note, f"Sources\n{src}", tag(fb["hashtags"], word(subject), "#UrduDocumentary")), "aspect_ratio": "16:9 / 9:16", "schedule": when("facebook")},
     }

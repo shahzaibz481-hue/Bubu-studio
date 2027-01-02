@@ -230,7 +230,7 @@ def upload(row: dict[str, Any], folder: Path) -> str:
         try: return ig.post(requests_final(row["video_url"]), row["text"])
         finally: with_key()
     from googleapiclient.http import MediaFileUpload
-    yt = publish._yt(); body = {"snippet": {"title": publish.clean(row["title"])[:100], "description": publish.clean(row["text"])[:4900], "tags": row["tags"], "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}, "status": {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "selfDeclaredMadeForKids": False}}
+    yt = publish._yt(); body = {"snippet": {"title": publish.clean(row["title"])[:100], "description": publish.clean(row["text"])[:4900], "tags": row["tags"], "categoryId": "27", "defaultLanguage": "ur", "defaultAudioLanguage": "ur"}, "status": {"privacyStatus": "private", "publishAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), "selfDeclaredMadeForKids": False}}
     req, res = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True)), None
     while res is None: _, res = req.next_chunk()
     try: yt.thumbnails().set(videoId=res["id"], media_body=MediaFileUpload(str(fetch(row["thumbnail_url"], folder / "thumb.jpg")))).execute()
@@ -300,7 +300,7 @@ def finish_youtube(rows: list[dict[str, Any]], items: dict[str, dict[str, Any]],
     yt = publish._yt(); mine = {p["snippet"]["title"]: p["id"] for p in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])}
     for v in yt.videos().list(part="snippet", id=",".join(list(todo)[:50])).execute().get("items", []):
         row, s = todo[v["id"]], v["snippet"]; name = f"{items[row['production_id']]['category']} | Urdu Hindi Documentaries"
-        yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "description", "tags") if k in s}, "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "ur"}}).execute()
+        yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "description", "tags") if k in s}, "categoryId": "27", "defaultLanguage": "ur", "defaultAudioLanguage": "ur"}}).execute()
         if new := name not in mine: mine[name] = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": name, "description": "A new documentary every day. Narration in Urdu, subtitles in English. Real facts with sources.", "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}).execute()["id"]
         if new: time.sleep(20)          # YouTube needs a moment before a new playlist can be used
         there = [] if new else yt.playlistItems().list(part="id", playlistId=mine[name], videoId=v["id"]).execute().get("items")
@@ -330,7 +330,7 @@ def full_films(rows: list[dict[str, Any]], save: Callable[[str], Any]) -> None:
             except Exception: put()          # YouTube allows a place only in lists that are sorted by hand
         if line not in text and len(text) + len(line) + 2 <= 4900:
             head, gap, rest = text.partition("\n\n")
-            yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in s}, "description": f"{head}\n\n{line}{gap}{rest}"}}).execute()
+            yt.videos().update(part="snippet", body={"id": v["id"], "snippet": {**{k: s[k] for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in s}, "categoryId": "27", "defaultLanguage": "ur", "defaultAudioLanguage": "ur", "description": f"{head}\n\n{line}{gap}{rest}"}}).execute()
         save(row["key"]); print(f"[publish] {row['key']}: linked to the list of full films")
 
 
@@ -379,7 +379,7 @@ def edit_live(rows: list[dict[str, Any]], save: Callable[..., Any]) -> None:
         try:
             if r["platform"] == "youtube":
                 yt = publish._yt(); s = yt.videos().list(part="snippet", id=video_id(r["url"])).execute()["items"][0]["snippet"]
-                yt.videos().update(part="snippet", body={"id": video_id(r["url"]), "snippet": {**{k: s[k] for k in ("categoryId", "defaultLanguage", "defaultAudioLanguage") if k in s}, "title": publish.clean(r["title"])[:100], "description": publish.clean(r["text"])[:4900], "tags": r["tags"]}}).execute()
+                yt.videos().update(part="snippet", body={"id": video_id(r["url"]), "snippet": {**{k: s[k] for k in ("categoryId", "defaultLanguage", "defaultAudioLanguage") if k in s}, "categoryId": "27", "defaultLanguage": "ur", "defaultAudioLanguage": "ur", "title": publish.clean(r["title"])[:100], "description": publish.clean(r["text"])[:4900], "tags": r["tags"]}}).execute()
             else:
                 a = requests.post(f"https://graph.facebook.com/v21.0/{r['url'].rstrip('/').rsplit('/', 1)[1]}", data={"description": r["text"] if r["mode"] == "main" else f"{r['title']}\n\n{r['text']}", "access_token": publish._fb_page_token(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"])}, timeout=60).json()
                 if "error" in a: raise RuntimeError(a["error"].get("message", "refused"))

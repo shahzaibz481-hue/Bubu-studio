@@ -16,11 +16,10 @@ PUSH = 10               # frames of the quick move at the very start
 
 
 def vivid(size: tuple[int, int], fps: int) -> str:
-    """Bright, many-coloured pictures from any source, black and white photographs too: lighter middle tones, warm light against
-    cool shadows, and a slowly moving wash of orange, pink and turquoise light that leaves black black and gives snow, paper and bright sky a little colour instead of plain white."""
-    return ("curves=all='0/0 0.2/0.27 0.5/0.61 0.8/0.85 1/0.95',vibrance=intensity=0.35,colorbalance=rh=.10:gh=.03:bh=-.12:rm=.04:bm=-.05,format=gbrp[vivid];"
-            f"gradients=s=192x108:c0=0xFF7A1A:c1=0x808080:c2=0xFF3D9A:c3=0x18C8E8:nb_colors=4:type=linear:speed=0.012:seed=7:rate={fps}:x0=0:y0=0:x1=191:y1=107,scale={size[0]}:{size[1]}:flags=bicubic,setsar=1,format=gbrp[light];"
-            "[vivid][light]blend=all_mode=softlight:all_opacity=0.7:shortest=1,format=yuv420p,")
+    """Subtle filmic noir grade from any source: balanced contrast curve, gentle vibrance, restrained warm-cool split, and a faint softlight gradient wash."""
+    return ("curves=all='0/0 0.25/0.22 0.5/0.51 0.78/0.82 1/0.96',vibrance=intensity=0.12,colorbalance=rh=.04:gh=.01:bh=-.04:rm=.02:bm=-.02,format=gbrp[vivid];"
+            f"gradients=s=192x108:c0=0xD4A373:c1=0x808080:c2=0x5C6B73:c3=0x2B3A42:nb_colors=4:type=linear:speed=0.004:seed=7:rate={fps}:x0=0:y0=0:x1=191:y1=107,scale={size[0]}:{size[1]}:flags=bicubic,setsar=1,format=gbrp[light];"
+            "[vivid][light]blend=all_mode=softlight:all_opacity=0.12:shortest=1,format=yuv420p,")
 
 
 def depth(size: tuple[int, int], fps: int) -> str:
@@ -34,16 +33,16 @@ def depth(size: tuple[int, int], fps: int) -> str:
             "[lit][shade]blend=all_mode=multiply:all_opacity=0.6:shortest=1,format=yuv420p,")
 
 
-SWEEP = 6               # frames a picture takes to rush out, and the next one to arrive
+SWEEP = 4               # frames a picture takes to rush out, and the next one to arrive
 
 
 def sweeps(shots: list[dict[str, Any]], first: int, last: int) -> list[tuple[int, int]]:
-    """The cuts that become a fast camera move, with its direction: two of every three, never into or out of a map or a chart, and never through a fade."""
+    """The cuts that become a fast camera move, with its direction: used sparingly (one of every five), never into or out of a map or a chart, and never through a fade."""
     out, at = [], 0
     for a, b in zip(shots, shots[1:]):
         at += a["frames"]
         if first + 2 * SWEEP < at < last - 2 * SWEEP and not {a["scene"], b["scene"]} & DATA_SCENES and not a.get("fade_out") and not b.get("fade_in"): out.append(at - first)
-    return [(c, -1 if k % 3 else 1) for k, c in enumerate(out) if k % 3 != 2]
+    return [(c, -1 if k % 3 else 1) for k, c in enumerate(out) if k % 5 == 0]
 
 
 def rush(shots: list[dict[str, Any]], first: int, last: int, size: tuple[int, int]) -> str:
@@ -53,7 +52,7 @@ def rush(shots: list[dict[str, Any]], first: int, last: int, size: tuple[int, in
     w, h = size; go = "+".join(f"{d}*(between(n,{c - SWEEP},{c - 1})*pow((n-{c - SWEEP - 1})/{SWEEP},2)-between(n,{c},{c + SWEEP - 1})*pow(({c + SWEEP}-n)/{SWEEP},2))" for c, d in cuts)
     blur = lambda near, far: "+".join(f"between(n,{c - far},{c - near - 1})+between(n,{c + near},{c + far - 1})" for c, _ in cuts)
     return (f"split=3[m0][m1][m2];[m0]hflip[m0];[m2]hflip[m2];[m0][m1][m2]hstack=inputs=3,crop={w}:{h}:x='{w}+{w * .7:.0f}*({go})':y=0,"
-            f"dblur=angle=0:radius={w // 16}:enable='{blur(0, 3)}',dblur=angle=0:radius={w // 48}:enable='{blur(3, SWEEP)}',setsar=1,")
+            f"dblur=angle=0:radius={w // 32}:enable='{blur(0, 2)}',dblur=angle=0:radius={w // 64}:enable='{blur(2, SWEEP)}',setsar=1,")
 
 
 def dark_frames(shots: list[dict[str, Any]], fps: float, first: int, last: int) -> int:

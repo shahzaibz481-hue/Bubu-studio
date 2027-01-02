@@ -21,11 +21,11 @@ from documentary_v2.pronounce import for_voice
 
 # Measured on 100 real lines (27 Dec 2026): a phoneme recogniser wrote down what each free voice said. Reading Devanagari, Brian came
 # closest to the right sounds (.83, Madhur .83, Asad from Urdu script .80), without English r, t or vowels.
-NARRATORS = {"brian": ("en-US-BrianMultilingualNeural", -2, -8), "asad": ("ur-PK-AsadNeural", -9, -6)}      # name, pace and pitch of a storyteller; the owner chooses by ear, "narrator" in data/doc_v2/new_look.json
+NARRATORS = {"asad": ("ur-PK-AsadNeural", 3, -4), "brian": ("en-US-BrianMultilingualNeural", 4, -5)}      # name, pace and pitch of a storyteller; the owner chooses by ear, "narrator" in data/doc_v2/new_look.json
 
 
 def narrator() -> tuple[str, int, int]:
-    p = Path("data/doc_v2/new_look.json"); return NARRATORS.get(json.loads(p.read_text(encoding="utf-8")).get("narrator", "") if p.exists() else "", NARRATORS["brian"])
+    p = Path("data/doc_v2/new_look.json"); return NARRATORS.get(json.loads(p.read_text(encoding="utf-8")).get("narrator", "") if p.exists() else "", NARRATORS["asad"])
 
 
 VOICE, PACE, PITCH = narrator()
