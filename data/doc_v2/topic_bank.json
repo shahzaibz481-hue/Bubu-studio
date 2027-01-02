@@ -9738,7 +9738,8 @@
         "about": "Earth's highest mountain",
         "kind": "Eight-thousanders",
         "readers": 144279,
-        "languages": 216
+        "languages": 216,
+        "refused": "2027-01-02"
       },
       {
         "title": "Korean War",
@@ -9794,14 +9795,16 @@
         "about": "Digital archive by the Internet Archive",
         "kind": "Peninsulas",
         "readers": 84413,
-        "languages": 119
+        "languages": 119,
+        "refused": "2027-01-02"
       },
       {
         "title": "Jersey",
         "about": "Crown Dependency in the English Channel",
         "kind": "Straits",
         "readers": 82004,
-        "languages": 127
+        "languages": 127,
+        "refused": "2027-01-02"
       },
       {
         "title": "Canary Islands",
@@ -9969,7 +9972,8 @@
         "about": "Mountain range in Asia",
         "kind": "Mountains of Pakistan",
         "readers": 41976,
-        "languages": 192
+        "languages": 192,
+        "refused": "2027-01-02"
       },
       {
         "title": "Sakha Republic",
@@ -10195,7 +10199,8 @@
         "about": "Death of eight climbers",
         "kind": "Eight-thousanders",
         "readers": 30448,
-        "languages": 19
+        "languages": 19,
+        "refused": "2027-01-02"
       },
       {
         "title": "Cinnamon",
@@ -10470,7 +10475,8 @@
         "about": "Rank in many uniformed organizations",
         "kind": "Islands of the Indian Ocean",
         "readers": 20068,
-        "languages": 63
+        "languages": 63,
+        "refused": "2027-01-02"
       },
       {
         "title": "Nanga Parbat",
@@ -10547,7 +10553,8 @@
         "about": "Abandoned settlement with intact features",
         "kind": "Ghost towns",
         "readers": 17311,
-        "languages": 55
+        "languages": 55,
+        "refused": "2027-01-02"
       },
       {
         "title": "Euphrates",
@@ -10836,7 +10843,8 @@
         "about": "Active stratovolcano on Sumbawa, Indonesia",
         "kind": "Volcanoes of Indonesia",
         "readers": 12638,
-        "languages": 69
+        "languages": 69,
+        "refused": "2027-01-02"
       },
       {
         "title": "Dunkirk",
@@ -10857,7 +10865,8 @@
         "about": "Mountain range in Central Asia",
         "kind": "Mountains of Pakistan",
         "readers": 12483,
-        "languages": 88
+        "languages": 88,
+        "refused": "2027-01-02"
       },
       {
         "title": "South China Sea",
@@ -10906,7 +10915,8 @@
         "about": "Sea of the northern Indian Ocean",
         "kind": "Islands of the Indian Ocean",
         "readers": 11650,
-        "languages": 137
+        "languages": 137,
+        "refused": "2027-01-02"
       },
       {
         "title": "Jan Mayen",
