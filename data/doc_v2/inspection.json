@@ -1,11 +1,11 @@
 {
-  "checked_at": "2027-01-01T20:55:36.565054+00:00",
-  "checks": 698,
-  "passed": 680,
+  "checked_at": "2027-01-02T02:45:58.203486+00:00",
+  "checks": 722,
+  "passed": 701,
   "areas": {
     "Scripts": [
-      194,
-      199
+      214,
+      223
     ],
     "Topics": [
       7,
@@ -32,7 +32,7 @@
       19
     ],
     "Numbers": [
-      7,
+      8,
       11
     ],
     "Growth": [
@@ -91,6 +91,26 @@
       "found": "2 pictures"
     },
     {
+      "area": "Scripts",
+      "should": "Great Pyramid of Giza: strong first line in \"The Secret Cavity Hidden Inside the Great Pyramid\"",
+      "found": "too long for a beginning; at most 16 words in the first sentence"
+    },
+    {
+      "area": "Scripts",
+      "should": "Great Pyramid of Giza: both scripts say the same words",
+      "found": "तीन अलग-अलग टेक्नोलॉजीज़ ने इस कॅविटी के होने की बात कन्फर्म की।"
+    },
+    {
+      "area": "Scripts",
+      "should": "Colosseum: both scripts say the same words",
+      "found": "एलिवेटर्स और पुलिज़ से सीनरी ऊपर-नीचे होती थी, और हाइड्रोलिक मेकनिज़म्स भी थे।"
+    },
+    {
+      "area": "Scripts",
+      "should": "Mariana Trench: both scripts say the same words",
+      "found": "उसने समंदर की गहराई में लगभग तीस सेंटीमीटर्स लंबी एक फ्लैटफिश देखी।"
+    },
+    {
       "area": "Posting",
       "should": "tiktok: not more than 8 a day",
       "found": "{'2026-12-29': 9, '2026-12-30': 8, '2026-12-31': 8, '2027-01-01': 8, '2027-01-02': 1}"
@@ -107,11 +127,6 @@
     },
     {
       "area": "Numbers",
-      "should": "the numbers are less than seven hours old",
-      "found": "2027-01-01T13:02:25.396256+00:00"
-    },
-    {
-      "area": "Numbers",
       "should": "YouTube impressions: gives its numbers",
       "found": "YouTube needs one more permission from the owner for this (YouTube Analytics reports)"
     },
@@ -123,7 +138,7 @@
     {
       "area": "Growth",
       "should": "facebook: newer films are not seen less than older ones",
-      "found": "15 views a film instead of 66"
+      "found": "15 views a film instead of 52"
     },
     {
       "area": "Engagement",
@@ -133,17 +148,17 @@
     {
       "area": "Engagement",
       "should": "facebook: one reaction or more in fifty views",
-      "found": "8 on 650 views"
+      "found": "8 on 714 views"
     },
     {
       "area": "Growth",
       "should": "tiktok: newer films are not seen less than older ones",
-      "found": "31 views a film instead of 48"
+      "found": "26 views a film instead of 45"
     },
     {
       "area": "Engagement",
       "should": "tiktok: one reaction or more in fifty views",
-      "found": "27 on 1417 views"
+      "found": "27 on 1425 views"
     },
     {
       "area": "Numbers",
@@ -156,13 +171,8 @@
       "found": "not given"
     }
   ],
-  "rounds": 90,
+  "rounds": 91,
   "history": [
-    [
-      "2026-12-29T20:52:09.454369+00:00",
-      758,
-      767
-    ],
     [
       "2026-12-29T20:53:39.487582+00:00",
       767,
@@ -457,6 +467,11 @@
       "2027-01-01T20:55:36.565054+00:00",
       680,
       698
+    ],
+    [
+      "2027-01-02T02:45:58.203486+00:00",
+      701,
+      722
     ]
   ]
 }
