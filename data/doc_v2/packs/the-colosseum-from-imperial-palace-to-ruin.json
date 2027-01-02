@@ -1,0 +1,868 @@
+{
+  "id": "the-colosseum-from-imperial-palace-to-ruin",
+  "subject": "Colosseum",
+  "category_slug": "history-civilizations",
+  "title_en": "The Colosseum: From Imperial Palace to Ruin",
+  "title_hi": "नरो के महल पर बना महल! सोने से बनी इमारत",
+  "summary_en": "The documentary explores the Colosseum's transformation from Nero's private lake into a public arena of spectacle and blood. It traces the structure's architectural evolution, its use as a source of building materials, and its eventual transition into a sacred site.",
+  "keywords": [
+    "Colosseum",
+    "Colosseum history",
+    "Roman amphitheatre architecture",
+    "Nero's Domus Aurea",
+    "gladiatorial games",
+    "Roman engineering",
+    "history of Rome"
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Colosseum",
+      "url": "https://en.wikipedia.org/wiki/Colosseum"
+    },
+    {
+      "id": "src1",
+      "title": "bbc.co.uk: BBC - History - The Colosseum: Emblem of Rome",
+      "url": "https://www.bbc.co.uk/history/ancient/romans/colosseum_01.shtml"
+    },
+    {
+      "id": "wikidata",
+      "title": "Wikidata: Colosseum",
+      "url": "https://www.wikidata.org/wiki/Q10285"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Vespasian used the gold stolen from the Jewish Temple to pay for the first stones of the amphitheatre.",
+      "quote": "He used the gold stolen from the Jewish Temple to pay for the first stones.",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Spectators watched the gladiatorial contests and public spectacles in the arena.",
+      "quote": "It was used for gladiatorial contests and public spectacles",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Vespasian took the land back to build a gift for the public.",
+      "quote": "the emperor Vespasian ordered this new amphitheatre to be erected",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Over nine thousand wild animals were killed during the inaugural games of the amphitheatre.",
+      "quote": "over 9,000 wild animals were killed during the inaugural games",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Commemorative coins were issued to celebrate the inauguration.",
+      "quote": "Commemorative coinage was issued celebrating the inauguration",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Emperor Domitian constructed the hypogeum, which was a series of tunnels used to house animals and slaves.",
+      "quote": "constructed the hypogeum, a series of tunnels used to house animals and slaves",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He added a gallery to the top of the Colosseum to increase its seating capacity.",
+      "quote": "added a gallery to the top of the Colosseum to increase its seating capacity",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "A public outcry caused the idea to be hastily abandoned.",
+      "quote": "a public outcry caused the idea to be hastily abandoned",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Emperor Domitian ordered a structure to be built beneath the sand.",
+      "quote": "ordered to be built by Domitian",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "This hypogeum was a two-level network of tunnels and cages for slaves.",
+      "quote": "two-level subterranean network of tunnels and cages",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Eighty vertical shafts provided access to the arena for caged animals.",
+      "quote": "Eighty vertical shafts provided instant access to the arena",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Hinged platforms called hegmata provided access for elephants.",
+      "quote": "hinged platforms, called hegmata, provided access for elephants",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The arena held rhinoceroses, hippopotamuses, elephants, and leopards.",
+      "quote": "included creatures such as rhinoceros, hippopotamuses, elephants, giraffes, aurochs, wisents, Barbary lions, panthers, leopards",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "During lunch, they sent naked men into the arena to face the beasts of death.",
+      "quote": "During lunch intervals, executions ad bestias would be staged. Those condemned to death would be sent into the arena, naked and unarmed",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In the Middle Ages, the Colosseum was not regarded as a monument.",
+      "quote": "In the Middle Ages, the Colosseum was not regarded as a monument, and was used as what some modern sources label a \"quarry,\"",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "In the Middle Ages, stones from the Colosseum were taken to build other sacred sites.",
+      "quote": "stones from the Colosseum were taken for the building of other sacred sites",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Pilgrims did not include the Colosseum on their travel itineraries.",
+      "quote": "It was not included in the itineraries compiled for the use of pilgrims",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Pope Pius V recommended that pilgrims gather sand from the arena of the Colosseum.",
+      "quote": "Pope Pius V (1566–1572) is said to have recommended that pilgrims gather sand from the arena",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "He claimed the sand was impregnated with the blood of martyrs.",
+      "quote": "on the grounds that it was impregnated with the blood of martyrs",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Fioravante Martinelli later put the ruins at the top of a sacred list.",
+      "quote": "Fioravante Martinelli listed the Colosseum at the head of a list of places sacred to the martyrs",
+      "sources": [
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "The height of Colosseum is 48 m.",
+      "quote": "The height of Colosseum is 48 m.",
+      "sources": [
+        "wikidata",
+        "wiki"
+      ],
+      "status": "established"
+    },
+    {
+      "claim": "Colosseum had 21 employees in 2021.",
+      "quote": "Colosseum had 21 employees in 2021.",
+      "sources": [
+        "wikidata",
+        "wiki"
+      ],
+      "status": "established"
+    }
+  ],
+  "chapters": [
+    {
+      "key": "c1",
+      "title_en": "The Flavian Gift",
+      "lines": [
+        {
+          "ur": "Vespasian نے Jewish Temple سے چوری کیا ہوا سونا amphitheatre کے پہلے پتھروں کے لیے use کیا۔",
+          "hi": "वेस्पेशियन ने ज्यूइश टेंपल से चोरी किया हुआ सोना एम्फीथिएटर के पहले पत्थरों के लिए यूज़ किया।",
+          "en": "Vespasian used the gold stolen from the Jewish Temple to pay for the first stones of the amphitheatre."
+        },
+        {
+          "ur": "اب سوچو: Nero کے محل کی زمین پر ایک public تحفہ کیوں بنایا جائے؟",
+          "hi": "अब सोचो: नेरो के महल की ज़मीन पर एक पब्लिक तोहफ़ा क्यों बनाया जाए?",
+          "en": "Now think: why build a public gift on the land of Nero's palace?"
+        },
+        {
+          "ur": "Vespasian نے amphitheatre بنانے کے لیے Nero کی جھیل کی جھلسی ہوئی زمین لے لی۔",
+          "hi": "वेस्पेशियन ने एम्फीथिएटर बनाने के लिए नेरो की झील की झुलसी हुई ज़मीन ले ली।",
+          "en": "Vespasian took the scorched land of Nero's lake to build the amphitheatre."
+        },
+        {
+          "ur": "لوگ arena میں gladiatorial contests اور public spectacles دیکھتے تھے۔",
+          "hi": "लोग अरीना में ग्लैडिएटरियल कॉन्टेस्ट्स और पब्लिक स्पेक्टाकल्स देखते थे।",
+          "en": "Spectators watched the gladiatorial contests and public spectacles in the arena."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "great_bath",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "desert_pyramid",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c2",
+      "title_en": "The Emperor's Lake",
+      "lines": [
+        {
+          "ur": "اسے سمجھنے کے لیے، چونسٹھ AD کے سال میں واپس چلے جاؤ۔",
+          "hi": "इसे समझने के लिए, चौंसठ एडी के साल में वापस चले जाओ।",
+          "en": "To understand it, go back to the year 64 AD."
+        },
+        {
+          "ur": "ایک آگ پورے شہر میں پھیل گئی اور Caelian Hill کی گھاٹی کو برباد کر دیا۔",
+          "hi": "एक आग पूरे शहर में फैल गई और कैलियन हिल की घाटी को बर्बाद कर दिया।",
+          "en": "A fire burned through the city and left the valley of the Caelian Hill in ruins."
+        },
+        {
+          "ur": "Nero نے اپنی personal palace، Domus Aurea بنانے کے لیے جلی ہوئی زمین پر قبضہ کر لیا۔",
+          "hi": "नेरो ने अपनी पर्सनल पैलेस, डोमस ऑरिया बनाने के लिए जली हुई ज़मीन पर कब्ज़ा कर लिया।",
+          "en": "Nero seized the scorched land to build his personal palace, the Domus Aurea."
+        },
+        {
+          "ur": "اس نے ایک بہت بڑی جھیل کھودی اور entrance پر bronze کا Colossus رکھ دیا۔",
+          "hi": "उसने एक बहुत बड़ी झील खोदी और एंट्रेंस पर ब्रॉन्ज़ का कोलोसस रख दिया।",
+          "en": "He dug a massive lake and placed a bronze Colossus at the entrance."
+        },
+        {
+          "ur": "Vespasian نے وہ زمین واپس لی تاکہ پبلک کے لیے ایک تحفہ بنا سکے۔",
+          "hi": "वेस्पेशियन ने वो ज़मीन वापस ली ताकि पब्लिक के लिए एक तोहफ़ा बना सके।",
+          "en": "Vespasian took the land back to build a gift for the public."
+        },
+        {
+          "ur": "لیکن اتنے بڑے giant کو بنانے کے لیے بھاری limestone اور tuff کو کون ہلائے گا؟",
+          "hi": "लेकिन इतने बड़े जायंट को बनाने के लिए भारी लाइमस्टोन और टफ को कौन हिलाएगा?",
+          "en": "But who would move the heavy limestone and tuff to build such a giant?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "center": [
+              41.8903,
+              12.4922
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Colosseum",
+                "lat": 41.8903,
+                "lon": 12.4922,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 0,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c3",
+      "title_en": "The Blood and Tunnels",
+      "lines": [
+        {
+          "ur": "Amphitheatre کے پہلے games کے دوران نو ہزار سے زیادہ جنگلی جانور مارے گئے۔",
+          "hi": "एम्फीथिएटर के पहले गेम्स के दौरान नौ हज़ार से ज़्यादा जंगली जानवर मारे गए।",
+          "en": "Over nine thousand wild animals were killed during the inaugural games of the amphitheatre."
+        },
+        {
+          "ur": "Inauguration کی خوشی میں commemorative coins جاری کیے گئے۔",
+          "hi": "इनॉग्रेशन की ख़ुशी में कममेमोरेटिव सिक्के जारी किए गए।",
+          "en": "Commemorative coins were issued to celebrate the inauguration."
+        },
+        {
+          "ur": "Emperor Domitian نے hypogeum بنایا، جو tunnels کی ایک سیریز تھی جہاں جانوروں اور غلاموں کو رکھا جاتا تھا۔",
+          "hi": "एम्परर डोमिटियन ने हाइपोगियम बनाया, जो टनल्स की एक सीरीज़ थी जहां जानवरों और ग़ुलामों को रखा जाता था।",
+          "en": "Emperor Domitian constructed the hypogeum, which was a series of tunnels used to house animals and slaves."
+        },
+        {
+          "ur": "اس نے Colosseum کے اوپر ایک gallery جوڑ دی تاکہ بیٹھنے کی capacity بڑھ سکے۔",
+          "hi": "उसने कोलोसियम के ऊपर एक गैलरी जोड़ दी ताकि बैठने की कैपेसिटी बढ़ सके।",
+          "en": "He added a gallery to the top of the Colosseum to increase its seating capacity."
+        },
+        {
+          "ur": "دو سو سترہ میں، بجلی کی وجہ سے لگی آگ نے amphitheatre کے لکڑی کے اوپری حصوں کو تباہ کر دیا۔",
+          "hi": "दो सौ सत्रह में, बिजली की वजह से लगी आग ने एम्फीथिएटर के लकड़ी के ऊपरी हिस्सों को तबाह कर दिया।",
+          "en": "In 217, a fire caused by lightning destroyed the wooden upper levels of the amphitheatre."
+        },
+        {
+          "ur": "تین سو بیس تک repairs ہوئے، اور چار سو تینتالیس میں آئے earthquake کے بعد اور بھی کام ہوا۔",
+          "hi": "तीन सौ बीस तक रिपेयर्स हुए, और चार सौ तैंतालीस में आए अर्थक्वेक के बाद और भी काम हुआ।",
+          "en": "Repairs were made until 320, and more work followed after an earthquake in 443."
+        },
+        {
+          "ur": "Amphitheatre سال اسی میں پورا ہوا۔",
+          "hi": "एम्फीथिएटर साल अस्सी में पूरा हुआ।",
+          "en": "The amphitheatre was completed in the year 80."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "excavation",
+          "cam": 0,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c4",
+      "title_en": "The Sacred Stone",
+      "lines": [
+        {
+          "ur": "Colosseum، Rome کے سب سے popular tourist attractions میں سے ایک ہے۔",
+          "hi": "कोलोसियम, रोम के सबसे पॉपुलर टूरिस्ट अट्रैक्शन्स में से एक है।",
+          "en": "The Colosseum is one of Rome's most popular tourist attractions."
+        },
+        {
+          "ur": "Church کے officials نے Colosseum کے لیے کوئی productive رول ڈھونڈا۔",
+          "hi": "चर्च के ऑफिशियल्स ने कोलोसियम के लिए कोई प्रोडक्टिव रोल ढूंढा।",
+          "en": "Church officials sought a productive role for the Colosseum."
+        },
+        {
+          "ur": "Pope Sixtus V چاہتے تھے کہ اس building کو wool factory میں بدل دیا جائے۔",
+          "hi": "पोप सिक्स्टस वी चाहते थे कि इस बिल्डिंग को वूल फ़ैक्ट्री में बदल दिया जाए।",
+          "en": "Pope Sixtus V wanted to turn the building into a wool factory."
+        },
+        {
+          "ur": "انہوں نے Rome کی prostitutes کے لیے روزگار دینے کا plan بنایا تھا۔",
+          "hi": "उन्होंने रोम की प्रोस्टिट्यूट्स के लिए रोज़गार देने का प्लान बनाया था।",
+          "en": "He planned to provide employment for the prostitutes of Rome."
+        },
+        {
+          "ur": "لیکن ان کی جلدی موت کی وجہ سے یہ proposal فیل ہو گیا۔",
+          "hi": "लेकिन उनकी जल्दी मौत की वजह से ये प्रपोजल फ़ेल हो गया।",
+          "en": "The proposal fell through with his premature death."
+        },
+        {
+          "ur": "سولہ سو اکہتر میں، Cardinal Paluzzo Altieri نے اسے bullfights کے لیے use کرنے کی اجازت دی۔",
+          "hi": "सोलह सौ इकहत्तर में, कार्डिनल पलुज़ो अल्तिएरी ने इसे बुलफाइट्स के लिए यूज़ करने की इजाज़त दी।",
+          "en": "In 1671, Cardinal Paluzzo Altieri authorized its use for bullfights."
+        },
+        {
+          "ur": "لوگوں کے ورودھ کی وجہ سے اس idea کو جھٹپٹ چھوڑ دیا گیا۔",
+          "hi": "लोगों के विरोध की वजह से इस विचार को झटपट छोड़ दिया गया।",
+          "en": "A public outcry caused the idea to be hastily abandoned."
+        }
+      ],
+      "grown": 1,
+      "sources": [
+        "wiki",
+        "wikidata"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 2,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "bars",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "title": "Height",
+            "values": [
+              48.0,
+              20.2,
+              19.0,
+              43.3
+            ],
+            "labels": [
+              "Colosseum",
+              "The Great Sphinx",
+              "Western Wall",
+              "Pantheon"
+            ],
+            "unit": "m",
+            "focus": 0
+          }
+        },
+        {
+          "scene": "great_bath",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c5",
+      "title_en": "The Underground Machine",
+      "lines": [
+        {
+          "ur": "Emperor Domitian نے ریت کے نیچے ایک structure بنانے کا حکم دیا۔",
+          "hi": "एम्परर डोमिटियन ने रेत के नीचे एक स्ट्रक्चर बनाने का हुक्म दिया।",
+          "en": "Emperor Domitian ordered a structure to be built beneath the sand."
+        },
+        {
+          "ur": "یہ hypogeum غلاموں کے لیے tunnels اور پنجروں کا دو-منزلہ network تھا۔",
+          "hi": "ये हाइपोगियम ग़ुलामों के लिए टनल्स और पिंजरों का दो-मंज़िला नेटवर्क था।",
+          "en": "This hypogeum was a two-level network of tunnels and cages for slaves."
+        },
+        {
+          "ur": "اسی vertical shafts پنجروں میں بند جانوروں کے لیے arena تک پہنچ دیتے تھے۔",
+          "hi": "अस्सी वर्टिकल शाफ्ट्स पिंजरों में बंद जानवरों के लिए अरीना तक पहुंच देते थे।",
+          "en": "Eighty vertical shafts provided access to the arena for caged animals."
+        },
+        {
+          "ur": "hegmata نام کے hinged platforms ہاتھیوں کے لیے راستہ دیتے تھے۔",
+          "hi": "हेग्मेटा नाम के हिंज्ड प्लेटफॉर्म्स हाथियों के लिए रास्ता देते थे।",
+          "en": "Hinged platforms called hegmata provided access for elephants."
+        },
+        {
+          "ur": "Elevators اور pulleys سے scenery اوپر-نیچے ہوتی تھی، اور hydraulic mechanisms بھی تھے۔",
+          "hi": "एलिवेटर्स और पुलिज़ से सीनरी ऊपर-नीचे होती थी, और हाइड्रोलिक मेकनिज़म्स भी थे।",
+          "en": "Elevators and pulleys raised and lowered scenery, and hydraulic mechanisms existed."
+        },
+        {
+          "ur": "اب سوچو: انہوں نے arena کو پانی سے کیسے بھر دیا؟",
+          "hi": "अब सोचो: उन्होंने अरीना को पानी से कैसे भर दिया?",
+          "en": "Now think: how did they flood the arena?"
+        },
+        {
+          "ur": "پاس کا ایک aqueduct Colosseum سے جڑا ہوا تھا۔",
+          "hi": "पास का एक एक्वाडक्ट कोलोसियम से जुड़ा हुआ था।",
+          "en": "A nearby aqueduct was connected to the Colosseum."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "excavation",
+          "cam": 1,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "timeline",
+          "cam": 0,
+          "weight": 1.5,
+          "params": {
+            "events": [
+              {
+                "when": "1349",
+                "label": "Earthquake damage"
+              },
+              {
+                "when": "1749",
+                "label": "Sacred site endorsement"
+              },
+              {
+                "when": "1998",
+                "label": "Major restoration programme"
+              },
+              {
+                "when": "2025",
+                "label": "Passage public opening"
+              }
+            ]
+          }
+        },
+        {
+          "scene": "mountains",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c6",
+      "title_en": "The Beasts and Blood",
+      "lines": [
+        {
+          "ur": "Architects اور painters نے arena کے floor پر جنگلوں کے simulations بنائے۔",
+          "hi": "आर्किटेक्ट्स और पेंटर्स ने अरीना के फ्लोर पर जंगलों के सिमुलेशंस बनाए।",
+          "en": "Architects and painters built simulations of forests on the arena floor."
+        },
+        {
+          "ur": "انہوں نے floor کی مٹی میں اصلی درخت اور جھاڑیاں لگا دیں۔",
+          "hi": "उन्होंने फ्लोर की मिट्टी में असली पेड़ और झाड़ियां लगा दीं।",
+          "en": "They planted real trees and bushes into the dirt of the floor."
+        },
+        {
+          "ur": "Arena میں rhinoceroses، hippopotamuses، elephants اور leopards رکھے جاتے تھے۔",
+          "hi": "अरीना में रिनोसरसेस, हिप्पोपोटामसेस, एलिफेंट्स और लेपर्ड्स रखे जाते थे।",
+          "en": "The arena held rhinoceroses, hippopotamuses, elephants, and leopards."
+        },
+        {
+          "ur": "Trajan نے ایک سو تئیس دنوں کے دوران arena میں گیارہ ہزار جانور چھوڑ کر اپنی جیت کا جشن منایا۔",
+          "hi": "ट्रैजन ने एक सौ तेईस दिनों के दौरान अरीना में ग्यारह हज़ार जानवर छोड़ कर अपनी जीत का जश्न मनाया।",
+          "en": "Trajan celebrated his victories by releasing 11,000 animals into the arena over 123 days."
+        },
+        {
+          "ur": "Lunch کے وقت، وہ ننگے مردوں کو arena میں بھیج دیتے تھے تاکہ وہ موت کے ان جانوروں کا سامنا کریں۔",
+          "hi": "लंच के वक़्त, वो नंगे मर्दों को अरीना में भेज देते थे ताकि वो मौत के इन जानवरों का सामना करें।",
+          "en": "During lunch, they sent naked men into the arena to face the beasts of death."
+        },
+        {
+          "ur": "وہ مردوں کو بہت ہی خوفناک طریقے سے مارتے تھے تاکہ وہ mythologically authentic لگ سکے۔",
+          "hi": "वो मुर्दों को बहुत ही खौफ़नाक तरीके से मारते थे ताकि वो मिथोलॉजिकली ऑथेंटिक लग सके।",
+          "en": "They killed condemned people in gruesome ways to be mythologically authentic."
+        }
+      ],
+      "grown": 1,
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ocean_ship",
+          "cam": 1,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "key": "c7",
+      "title_en": "The Sacred Quarry",
+      "lines": [
+        {
+          "ur": "Middle Ages میں، Colosseum کو کوئی monument نہیں مانا جاتا تھا۔",
+          "hi": "मिडल एजेस में, कोलोसियम को कोई मोनुमेंट नहीं माना जाता था।",
+          "en": "In the Middle Ages, the Colosseum was not regarded as a monument."
+        },
+        {
+          "ur": "Middle Ages میں، Colosseum کے پتھر دوسری sacred sites بنانے کے لیے اٹھا لیے گئے۔",
+          "hi": "मिडल एजेस में, कोलोसियम के पत्थर दूसरी सेक्रेड साइट्स बनाने के लिए उठा लिए गए।",
+          "en": "In the Middle Ages, stones from the Colosseum were taken to build other sacred sites."
+        },
+        {
+          "ur": "Pilgrims اپنے travel itinerary میں Colosseum کو شامل نہیں کرتے تھے۔",
+          "hi": "पिलग्रिम्स अपने ट्रैवल इटिनररी में कोलोसियम को शामिल नहीं करते थे।",
+          "en": "Pilgrims did not include the Colosseum on their travel itineraries."
+        },
+        {
+          "ur": "Pope Pius V نے صلاح دی تھی کہ pilgrims Colosseum کے arena سے ریت اکٹھا کریں۔",
+          "hi": "पोप पियस वी ने सलाह दी थी कि पिलग्रिम्स कोलोसियम के अरीना से रेत इकट्ठा करें।",
+          "en": "Pope Pius V recommended that pilgrims gather sand from the arena of the Colosseum."
+        },
+        {
+          "ur": "ان کا دعوی تھا کہ ریت میں شہیدوں کا خون ملا ہوا ہے۔",
+          "hi": "उनका दावा था कि रेत में शहीदों का ख़ून मिला हुआ है।",
+          "en": "He claimed the sand was impregnated with the blood of martyrs."
+        },
+        {
+          "ur": "Fioravante Martinelli نے بعد میں ان ruins کو ایک sacred list میں سب سے اوپر رکھا۔",
+          "hi": "फियोरावेंटे मार्टिनेली ने बाद में इन रुइन्स को एक सेक्रेड लिस्ट में सबसे ऊपर रखा।",
+          "en": "Fioravante Martinelli later put the ruins at the top of a sacred list."
+        },
+        {
+          "ur": "کیا ہوتا ہے جب Colosseum کو bullring بنانے کے proposal کا ورودھ ہوتا ہے؟",
+          "hi": "क्या होता है जब कोलोसियम को बुलरिंग बनाने के प्रपोजल का विरोध होता है?",
+          "en": "What happens when a proposal to turn the Colosseum into a bullring is met with protest?"
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "archive",
+          "cam": 3,
+          "weight": 1.2,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 4,
+          "weight": 1.0999999999999999,
+          "params": {}
+        },
+        {
+          "scene": "great_bath",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "slug": "the-blood-and-sand-of-ancient-rome",
+      "title_en": "The Blood and Sand of Ancient Rome",
+      "lines": [
+        {
+          "ur": "Amphitheatre کے پہلے games کے دوران نو ہزار سے زیادہ جنگلی جانور مارے گئے۔",
+          "hi": "एम्फीथिएटर के पहले गेम्स के दौरान नौ हज़ार से ज़्यादा जंगली जानवर मारे गए।",
+          "en": "Over nine thousand wild animals were killed during the inaugural games of the amphitheatre."
+        },
+        {
+          "ur": "Arena میں rhinoceroses، hippopotamuses، elephants اور leopards تھے۔",
+          "hi": "अरीना में रिनोसरसेस, हिप्पोपोटामसेस, एलिफेंट्स और लेपर्ड्स थे।",
+          "en": "The arena held rhinoceroses, hippopotamuses, elephants, and leopards."
+        },
+        {
+          "ur": "لوگ arena میں gladiatorial contests اور public spectacles دیکھتے تھے۔",
+          "hi": "लोग अरीना में ग्लैडिएटरियल कॉन्टेस्ट्स और पब्लिक स्पेक्टाकल्स देखते थे।",
+          "en": "Spectators watched the gladiatorial contests and public spectacles in the arena."
+        },
+        {
+          "ur": "Trajan نے ایک سو تئیس دنوں میں arena میں گیارہ ہزار اور جانور چھوڑ دیے۔",
+          "hi": "ट्रैजन ने एक सौ तेईस दिनों में अरीना में ग्यारह हज़ार और जानवर छोड़ दिए।",
+          "en": "Trajan released 11,000 more animals into the arena over 123 days."
+        },
+        {
+          "ur": "Lunch کے وقت، وہ ننگے مردوں کو arena میں بھیجتے تھے تاکہ وہ موت کے ان جانوروں کا سامنا کریں۔",
+          "hi": "लंच के वक़्त, वो नंगे मर्दों को अरीना में भेजते थे ताकि वो मौत के इन जानवरों का सामना करें।",
+          "en": "During lunch, they sent naked men into the arena to face the beasts of death."
+        },
+        {
+          "ur": "سزا پائے ہوئے لوگوں کو خوفناک طریقوں سے مارا جاتا تھا تاکہ وہ mythology کے حساب سے صحیح لگے۔",
+          "hi": "सज़ा पाए हुए लोगों को ख़ौफ़नाक तरीकों से मारा जाता था ताकि वो मिथोलॉजी के हिसाब से सही लगे।",
+          "en": "Condemned people were killed in gruesome ways to be mythologically authentic."
+        },
+        {
+          "ur": "اب سوچو: انہوں نے arena کو پانی سے کیسے بھرا؟",
+          "hi": "अब सोचो: उन्होंने अरीना को पानी से कैसे भरा?",
+          "en": "Now think: how did they flood the arena?"
+        },
+        {
+          "ur": "Architects اور painters نے arena کے floor پر جنگلوں کے simulations بنائے۔",
+          "hi": "आर्किटेक्ट्स और पेंटर्स ने अरीना के फ्लोर पर जंगलों के सिमुलेशंस बनाए।",
+          "en": "Architects and painters built simulations of forests on the arena floor."
+        },
+        {
+          "ur": "ایک پاس کا aqueduct Colosseum سے جڑا ہوا تھا۔",
+          "hi": "एक पास का एक्वाडक्ट कोलोसियम से जुड़ा हुआ था।",
+          "en": "A nearby aqueduct was connected to the Colosseum."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 5,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "map3d",
+          "cam": 0,
+          "weight": 1.0,
+          "params": {
+            "center": [
+              41.8903,
+              12.4922
+            ],
+            "span": 26,
+            "markers": [
+              {
+                "label": "Colosseum",
+                "lat": 41.8903,
+                "lon": 12.4922,
+                "main": true
+              }
+            ]
+          }
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 6,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "excavation",
+          "cam": 2,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    },
+    {
+      "slug": "the-secret-tunnels-beneath-the-roman-sand",
+      "title_en": "The Secret Tunnels Beneath the Roman Sand",
+      "lines": [
+        {
+          "ur": "Colosseum، Rome کے سب سے popular tourist attractions میں سے ایک ہے۔",
+          "hi": "कोलोसियम, रोम के सबसे पॉपुलर टूरिस्ट अट्रैक्शन्स में से एक है।",
+          "en": "The Colosseum is one of Rome's most popular tourist attractions."
+        },
+        {
+          "ur": "پتھر سے بنی اس بہت بڑا structure کو Colosseum کہتے ہیں۔",
+          "hi": "पत्थर से बनी इस बहुत बड़ा स्ट्रक्चर को कोलोसियम कहते हैं।",
+          "en": "This massive stone structure is called the Colosseum."
+        },
+        {
+          "ur": "Emperor Domitian نے ریت کے نیچے سرنگوں کا ایک چھپا ہوا network بنایا تھا۔",
+          "hi": "एम्परर डोमिटियन ने रेत के नीचे सुरंगों का एक छुपा हुआ नेटवर्क बनाया था।",
+          "en": "Emperor Domitian built a hidden network of tunnels beneath the sand."
+        },
+        {
+          "ur": "یہ hypogeum غلاموں کے لیے سرنگوں اور پنجروں کا ایک network تھا۔",
+          "hi": "ये हाइपोगियम ग़ुलामों के लिए सुरंगों और पिंजरों का एक नेटवर्क था।",
+          "en": "This hypogeum was a network of tunnels and cages for slaves."
+        },
+        {
+          "ur": "اسی vertical shafts تھے، جن سے پنجروں میں بند جانور arena تک پہنچ جاتے تھے۔",
+          "hi": "अस्सी वर्टिकल शाफ्ट्स थे, जिनसे पिंजरों में बंद जानवर अरीना तक पहुंच जाते थे।",
+          "en": "Eighty vertical shafts provided a way for caged animals to reach the arena."
+        },
+        {
+          "ur": "Hinged platforms اور pulleys کی مدد سے scenery اور ہاتھیوں کو روشنی میں اوپر اٹھایا جاتا تھا۔",
+          "hi": "हिंज्ड प्लेटफॉर्म्स और पुलिज़ की मदद से सीनरी और हाथियों को रोशनी में ऊपर उठाया जाता था।",
+          "en": "Hinged platforms and pulleys raised scenery and elephants into the light."
+        },
+        {
+          "ur": "کیا ہوتا ہے جب اس کھنڈہر کو bullring بنانے کے proposal کا ورودھ ہوتا ہے؟",
+          "hi": "क्या होता है जब इस खंडहर को बुलरिंग बनाने के प्रपोजल का विरोध होता है?",
+          "en": "What happens when a proposal to turn this ruin into a bullring is met with protest?"
+        },
+        {
+          "ur": "hegmata نام کے hinged platforms ہاتھیوں کے لیے راستہ دیتے تھے۔",
+          "hi": "हेग्मेटा नाम के हिंज्ड प्लेटफॉर्म्स हाथियों के लिए रास्ता देते थे।",
+          "en": "Hinged platforms called hegmata provided access for elephants."
+        },
+        {
+          "ur": "لوگوں کے ورودھ کی وجہ سے یہ idea ہمیشہ کے لیے جھٹپٹ چھوڑ دیا گیا۔",
+          "hi": "लोगों के विरोध की वजह से ये विचार हमेशा के लिए झटपट छोड़ दिया गया।",
+          "en": "A public outcry caused the idea to be hastily abandoned forever."
+        }
+      ],
+      "sources": [
+        "wiki"
+      ],
+      "shots": [
+        {
+          "scene": "ancient_city",
+          "cam": 7,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "globe",
+          "cam": 1,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "ancient_city",
+          "cam": 8,
+          "weight": 1.0,
+          "params": {}
+        },
+        {
+          "scene": "archive",
+          "cam": 4,
+          "weight": 1.0,
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "origin": "local_model"
+}
