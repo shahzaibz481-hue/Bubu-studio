@@ -862,5 +862,31 @@
     "category_slug": "hidden-world-geography",
     "updated_at": "2027-01-01T22:08:12.250564+00:00",
     "slices": 42
+  },
+  {
+    "production_id": "doc2-20270102-hidden-world-334fd27a",
+    "started_at": "2027-01-02T15:21:12.385552+00:00",
+    "status": "running",
+    "attempts": 1,
+    "stages": {
+      "research": {
+        "status": "done",
+        "at": "2027-01-02T15:21:12.385576+00:00"
+      },
+      "script": {
+        "status": "done",
+        "at": "2027-01-02T15:21:12.388214+00:00"
+      },
+      "fact_check": {
+        "status": "done",
+        "at": "2027-01-02T15:21:12.390175+00:00"
+      }
+    },
+    "log": [],
+    "title": "Area 51: What They Really Hid There",
+    "pack_id": "area-51-the-secret-base",
+    "category_slug": "hidden-world-geography",
+    "long": true,
+    "updated_at": "2027-01-02T15:21:12.390166+00:00"
   }
 ]

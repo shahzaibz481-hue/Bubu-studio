@@ -507,5 +507,51 @@
         "url": "https://whc.unesco.org/en/tentativelists/6118/"
       }
     ]
+  },
+  {
+    "production_id": "doc2-20270102-hidden-world-334fd27a",
+    "pack_id": "area-51-the-secret-base",
+    "topic": "Area 51: What They Really Hid There",
+    "category_slug": "hidden-world-geography",
+    "subject": "Area 51",
+    "series_topic_id": null,
+    "status": "in_production",
+    "sources": [
+      {
+        "id": "wiki",
+        "title": "Wikipedia: Area 51",
+        "url": "https://en.wikipedia.org/wiki/Area_51"
+      },
+      {
+        "id": "nsa",
+        "title": "National Security Archive: The Area 51 File",
+        "url": "https://nsarchive.gwu.edu/briefing-book/intelligence/2013-10-29/area-51-file-secret-aircraft-soviet-migs"
+      },
+      {
+        "id": "npr",
+        "title": "NPR: Did You Know Area 51 Nearly Killed 4 Important Visitors?",
+        "url": "https://www.npr.org/sections/thetwo-way/2013/08/16/212582182/did-you-know-area-51-nearly-killed-4-important-visitors"
+      },
+      {
+        "id": "u2",
+        "title": "Wikipedia: Lockheed U-2",
+        "url": "https://en.wikipedia.org/wiki/Lockheed_U-2"
+      },
+      {
+        "id": "powers",
+        "title": "Wikipedia: 1960 U-2 incident",
+        "url": "https://en.wikipedia.org/wiki/1960_U-2_incident"
+      },
+      {
+        "id": "a12",
+        "title": "Wikipedia: Lockheed A-12",
+        "url": "https://en.wikipedia.org/wiki/Lockheed_A-12"
+      },
+      {
+        "id": "lazar",
+        "title": "Wikipedia: Bob Lazar",
+        "url": "https://en.wikipedia.org/wiki/Bob_Lazar"
+      }
+    ]
   }
 ]
