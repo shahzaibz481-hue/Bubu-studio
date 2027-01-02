@@ -8315,7 +8315,7 @@
     "approved_at": "2027-01-02T03:06:27.518728+00:00",
     "approved_by": "shahzaibz481-hue",
     "created_at": "2027-01-02T03:06:48.094186+00:00",
-    "updated_at": "2027-01-02T11:39:16.837287+00:00",
+    "updated_at": "2027-01-02T11:39:19.808027+00:00",
     "history": [
       {
         "at": "2027-01-02T11:39:07.369604+00:00",
@@ -8335,12 +8335,16 @@
       },
       {
         "at": "2027-01-02T11:39:16.837302+00:00"
+      },
+      {
+        "at": "2027-01-02T11:39:19.808042+00:00"
       }
     ],
     "audience_checked": true,
     "seen_public": true,
     "finished": true,
-    "localized": true
+    "localized": true,
+    "listed": true
   },
   {
     "key": "doc2-20270101-hidden-world-7f87cbda|facebook",
