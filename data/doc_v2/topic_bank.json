@@ -6027,7 +6027,8 @@
         "about": "Volcanic eruption in Italy",
         "kind": "Volcanic eruptions",
         "readers": 21853,
-        "languages": 36
+        "languages": 36,
+        "refused": "2027-01-02"
       },
       {
         "title": "Great Chicago Fire",
@@ -6461,7 +6462,8 @@
         "about": "1980 rescue of US diplomats from Iran",
         "kind": "Rescue operations",
         "readers": 10813,
-        "languages": 18
+        "languages": 18,
+        "refused": "2027-01-02"
       },
       {
         "title": "Lauda Air Flight 004",
@@ -6489,7 +6491,8 @@
         "about": "Uncontrolled fire in forests or open spaces",
         "kind": "Natural disasters",
         "readers": 10325,
-        "languages": 61
+        "languages": 61,
+        "refused": "2027-01-02"
       },
       {
         "title": "SS Normandie",
@@ -6545,7 +6548,8 @@
         "about": "Elite tactical unit of the Federal Bureau of Investigation",
         "kind": "Rescue operations",
         "readers": 9876,
-        "languages": 17
+        "languages": 17,
+        "refused": "2027-01-02"
       },
       {
         "title": "Spanair Flight 5022",
@@ -6559,7 +6563,8 @@
         "about": "Act of deliberately sinking a ship by allowing water to flow into the hull",
         "kind": "Shipwrecks",
         "readers": 9794,
-        "languages": 15
+        "languages": 15,
+        "refused": "2027-01-02"
       },
       {
         "title": "Windscale fire",
@@ -6615,7 +6620,8 @@
         "about": "Geologically-formed topological depression",
         "kind": "Natural disasters",
         "readers": 8718,
-        "languages": 59
+        "languages": 59,
+        "refused": "2027-01-02"
       },
       {
         "title": "Corium (nuclear reactor)",
@@ -6762,7 +6768,8 @@
         "about": "Physical remains of a beached or sunk ship",
         "kind": "Shipwrecks",
         "readers": 6569,
-        "languages": 32
+        "languages": 32,
+        "refused": "2027-01-02"
       },
       {
         "title": "Corn Laws",
