@@ -226,7 +226,8 @@
         "about": "1961 failed landing operation of Cuba",
         "kind": "Trade routes",
         "readers": 57703,
-        "languages": 52
+        "languages": 52,
+        "refused": "2027-01-02"
       },
       {
         "title": "Sumer",
@@ -609,7 +610,8 @@
         "about": "Babylonian legal text",
         "kind": "Archaeological sites in Iraq",
         "readers": 28541,
-        "languages": 84
+        "languages": 84,
+        "refused": "2027-01-02"
       },
       {
         "title": "Peninsular War",
@@ -688,7 +690,8 @@
         "about": "One of the Seven Wonders of the Ancient World",
         "kind": "Seven Wonders of the Ancient World",
         "readers": 24620,
-        "languages": 88
+        "languages": 88,
+        "refused": "2027-01-02"
       },
       {
         "title": "Red Sea",
@@ -776,7 +779,8 @@
         "about": "Ancient Greek mathematician (fl. 300 BC)",
         "kind": "Archaeological sites in Egypt",
         "readers": 20446,
-        "languages": 169
+        "languages": 169,
+        "refused": "2027-01-02"
       },
       {
         "title": "Qutb Minar",
@@ -826,7 +830,8 @@
         "about": "Instrument used for navigation and orientation",
         "kind": "Ancient inventions",
         "readers": 19105,
-        "languages": 123
+        "languages": 123,
+        "refused": "2027-01-02"
       },
       {
         "title": "French Revolutionary Wars",
@@ -1631,7 +1636,8 @@
         "about": "Mechanism for regulating the speed of clocks",
         "kind": "Ancient inventions",
         "readers": 5235,
-        "languages": 28
+        "languages": 28,
+        "refused": "2027-01-02"
       },
       {
         "title": "Elephantine",
@@ -1673,7 +1679,8 @@
         "about": "Artistic syncretism between Classical Greece and Buddhist India",
         "kind": "Archaeological cultures of South Asia",
         "readers": 4884,
-        "languages": 32
+        "languages": 32,
+        "refused": "2027-01-02"
       },
       {
         "title": "1960 Summer Olympics",
@@ -1835,7 +1842,8 @@
         "about": "Iraqi- Kurdish site of Neanderthal remains",
         "kind": "Archaeological sites in Iraq",
         "readers": 3878,
-        "languages": 40
+        "languages": 40,
+        "refused": "2027-01-02"
       },
       {
         "title": "Lagash",
